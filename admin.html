@@ -10,6 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=fix4">
+  <style>
+    .seo-box{border:1px solid var(--line,#e3d9c8);border-radius:10px;padding:12px 14px;margin:6px 0 14px;background:rgba(0,0,0,.015)}
+    .seo-box-title{margin:0 0 8px;font-size:1rem}
+    #p-translate-this[hidden],.seo-lang[hidden]{display:none}
+    @media (max-width:640px){.seo-box{padding:10px}}
+  </style>
 </head>
 <body class="admin-body">
 <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
@@ -111,6 +117,7 @@
 
               <div class="translate-row">
                 <button class="btn btn-outline btn-sm" id="p-autotranslate" type="button">🌐 Türkçeden otomatik çevir</button>
+                <button class="btn btn-outline btn-sm" id="p-translate-this" type="button" hidden>🌐 Dile çevir</button>
                 <label class="check-row translate-overwrite">
                   <input type="checkbox" id="p-translate-overwrite">
                   <span>Dolu çevirilerin üzerine yaz</span>
@@ -157,6 +164,138 @@
               <div class="field" id="pf-desc-fr" hidden>
                 <label for="p-desc-fr">Description <span class="lang-badge">FR</span></label>
                 <textarea class="textarea" id="p-desc-fr" maxlength="1200" placeholder="Description en français…"></textarea>
+              </div>
+
+              <div class="seo-box" id="seo-box">
+                <h3 class="seo-box-title">SEO <span class="hint" style="font-weight:400">(seçili dil sekmesine göre gösterilir)</span></h3>
+                <div class="translate-row">
+                  <button class="btn btn-outline btn-sm" id="p-autoseo" type="button">✨ SEO bilgilerini otomatik oluştur</button>
+                  <label class="check-row translate-overwrite">
+                    <input type="checkbox" id="p-seo-overwrite">
+                    <span>Elle girdiklerimin üzerine yaz</span>
+                  </label>
+                </div>
+                <p class="hint" style="margin:4px 0 10px">Elle yazdığınız alanlar korunur; boş veya otomatik alanlar ürün adı/açıklaması değişince güncellenir. URL adı yalnızca boşsa üretilir (değişirse sayfa adresi değişir). Kaydettiğinizde boş SEO alanları otomatik doldurulur.</p>
+              <div class="seo-lang" id="pf-seo-tr">
+                <div class="field">
+                  <label for="p-seotitle-tr">SEO başlığı <span class="lang-badge">TR</span></label>
+                  <input class="input" id="p-seotitle-tr" type="text" maxlength="120" placeholder="Boşsa ürün adından otomatik oluşur">
+                </div>
+                <div class="field">
+                  <label for="p-seodesc-tr">SEO açıklaması <span class="lang-badge">TR</span></label>
+                  <textarea class="textarea" id="p-seodesc-tr" maxlength="320" rows="3" placeholder="Arama sonuçlarında görünen kısa açıklama (~155 karakter)"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="p-slug-tr">URL adı (slug) <span class="lang-badge">TR</span></label>
+                    <input class="input" id="p-slug-tr" type="text" maxlength="80" placeholder="ornek-urun-adi" dir="ltr" autocapitalize="off" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="p-seokw-tr">Anahtar kelimeler <span class="hint" style="font-weight:400">(isteğe bağlı)</span></label>
+                    <input class="input" id="p-seokw-tr" type="text" maxlength="200" placeholder="virgülle ayırın">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-imgalt-tr">Görsel ALT metni <span class="lang-badge">TR</span></label>
+                  <input class="input" id="p-imgalt-tr" type="text" maxlength="160" placeholder="Görseli kısaca tanımlayın">
+                </div>
+              </div>
+              <div class="seo-lang" id="pf-seo-en" hidden>
+                <div class="field">
+                  <label for="p-seotitle-en">SEO başlığı <span class="lang-badge">EN</span></label>
+                  <input class="input" id="p-seotitle-en" type="text" maxlength="120" placeholder="Boşsa ürün adından otomatik oluşur">
+                </div>
+                <div class="field">
+                  <label for="p-seodesc-en">SEO açıklaması <span class="lang-badge">EN</span></label>
+                  <textarea class="textarea" id="p-seodesc-en" maxlength="320" rows="3" placeholder="Arama sonuçlarında görünen kısa açıklama (~155 karakter)"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="p-slug-en">URL adı (slug) <span class="lang-badge">EN</span></label>
+                    <input class="input" id="p-slug-en" type="text" maxlength="80" placeholder="ornek-urun-adi" dir="ltr" autocapitalize="off" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="p-seokw-en">Anahtar kelimeler <span class="hint" style="font-weight:400">(isteğe bağlı)</span></label>
+                    <input class="input" id="p-seokw-en" type="text" maxlength="200" placeholder="virgülle ayırın">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-imgalt-en">Görsel ALT metni <span class="lang-badge">EN</span></label>
+                  <input class="input" id="p-imgalt-en" type="text" maxlength="160" placeholder="Görseli kısaca tanımlayın">
+                </div>
+              </div>
+              <div class="seo-lang" id="pf-seo-ar" hidden>
+                <div class="field">
+                  <label for="p-seotitle-ar">SEO başlığı <span class="lang-badge">AR</span></label>
+                  <input class="input" id="p-seotitle-ar" type="text" maxlength="120" placeholder="Boşsa ürün adından otomatik oluşur" dir="rtl">
+                </div>
+                <div class="field">
+                  <label for="p-seodesc-ar">SEO açıklaması <span class="lang-badge">AR</span></label>
+                  <textarea class="textarea" id="p-seodesc-ar" maxlength="320" rows="3" placeholder="Arama sonuçlarında görünen kısa açıklama (~155 karakter)" dir="rtl"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="p-slug-ar">URL adı (slug) <span class="lang-badge">AR</span></label>
+                    <input class="input" id="p-slug-ar" type="text" maxlength="80" placeholder="ornek-urun-adi" dir="ltr" autocapitalize="off" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="p-seokw-ar">Anahtar kelimeler <span class="hint" style="font-weight:400">(isteğe bağlı)</span></label>
+                    <input class="input" id="p-seokw-ar" type="text" maxlength="200" placeholder="virgülle ayırın" dir="rtl">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-imgalt-ar">Görsel ALT metni <span class="lang-badge">AR</span></label>
+                  <input class="input" id="p-imgalt-ar" type="text" maxlength="160" placeholder="Görseli kısaca tanımlayın" dir="rtl">
+                </div>
+              </div>
+              <div class="seo-lang" id="pf-seo-de" hidden>
+                <div class="field">
+                  <label for="p-seotitle-de">SEO başlığı <span class="lang-badge">DE</span></label>
+                  <input class="input" id="p-seotitle-de" type="text" maxlength="120" placeholder="Boşsa ürün adından otomatik oluşur">
+                </div>
+                <div class="field">
+                  <label for="p-seodesc-de">SEO açıklaması <span class="lang-badge">DE</span></label>
+                  <textarea class="textarea" id="p-seodesc-de" maxlength="320" rows="3" placeholder="Arama sonuçlarında görünen kısa açıklama (~155 karakter)"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="p-slug-de">URL adı (slug) <span class="lang-badge">DE</span></label>
+                    <input class="input" id="p-slug-de" type="text" maxlength="80" placeholder="ornek-urun-adi" dir="ltr" autocapitalize="off" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="p-seokw-de">Anahtar kelimeler <span class="hint" style="font-weight:400">(isteğe bağlı)</span></label>
+                    <input class="input" id="p-seokw-de" type="text" maxlength="200" placeholder="virgülle ayırın">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-imgalt-de">Görsel ALT metni <span class="lang-badge">DE</span></label>
+                  <input class="input" id="p-imgalt-de" type="text" maxlength="160" placeholder="Görseli kısaca tanımlayın">
+                </div>
+              </div>
+              <div class="seo-lang" id="pf-seo-fr" hidden>
+                <div class="field">
+                  <label for="p-seotitle-fr">SEO başlığı <span class="lang-badge">FR</span></label>
+                  <input class="input" id="p-seotitle-fr" type="text" maxlength="120" placeholder="Boşsa ürün adından otomatik oluşur">
+                </div>
+                <div class="field">
+                  <label for="p-seodesc-fr">SEO açıklaması <span class="lang-badge">FR</span></label>
+                  <textarea class="textarea" id="p-seodesc-fr" maxlength="320" rows="3" placeholder="Arama sonuçlarında görünen kısa açıklama (~155 karakter)"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="p-slug-fr">URL adı (slug) <span class="lang-badge">FR</span></label>
+                    <input class="input" id="p-slug-fr" type="text" maxlength="80" placeholder="ornek-urun-adi" dir="ltr" autocapitalize="off" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="p-seokw-fr">Anahtar kelimeler <span class="hint" style="font-weight:400">(isteğe bağlı)</span></label>
+                    <input class="input" id="p-seokw-fr" type="text" maxlength="200" placeholder="virgülle ayırın">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="p-imgalt-fr">Görsel ALT metni <span class="lang-badge">FR</span></label>
+                  <input class="input" id="p-imgalt-fr" type="text" maxlength="160" placeholder="Görseli kısaca tanımlayın">
+                </div>
+              </div>
               </div>
 
               <div class="form-row">
@@ -528,6 +667,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=fix5"></script>
+<script src="admin.js?v=seo1"></script>
 </body>
 </html>

@@ -28,6 +28,12 @@
   var gallery = [];          /* [{path:'products/x.jpg'} | {file:File, url:'blob:...'}] — sıra = vitrin sırası */
   var originalPaths = [];    /* düzenlenen ürünün kayıtlı görselleri (temizlik için) */
   var hasImg2Col = true, hasImagesCol = true;
+  /* SEO alanları (supabase/migrations/001_seo_fields.sql). seoManual: elle girilen alanların işareti. */
+  var SEO_FIELDS = ['seotitle','seodesc','slug','seokw','imgalt'];
+  var SEO_COL = { seotitle:'seo_title', seodesc:'seo_description', slug:'slug', seokw:'seo_keywords', imgalt:'image_alt' };
+  var SEO_SELECT = 'updated_at,seo_manual,'+['slug','seo_title','seo_description','seo_keywords','image_alt'].map(function(c){ return LANGS_SQL(c); }).join(',');
+  var hasSeoCols = true, seoManual = {};
+  function LANGS_SQL(c){ return ['tr','en','ar','de','fr'].map(function(l){ return c+'_'+l; }).join(','); }
   var catEditingId = null, catLang = 'tr';
   var bannerLang = 'tr', bannerPendingFile = null;
   var logoPendingFile = null;
@@ -291,7 +297,12 @@
     var COLS='id,name,description,price,category,category_id,image_url,stock,active,sort_order,created_at,name_tr,name_en,name_ar,name_de,name_fr,desc_tr,desc_en,desc_ar,desc_de,desc_fr';
     function q(cols){ return sb.from('products').select(cols).order('created_at',{ascending:false}); }
     function isSchemaErr(err){ return /image_url_2|images|does not exist|schema cache/i.test(String(err.message||'')) || String(err.code||'')==='42703'; }
-    return q(COLS+',image_url_2,images').then(function(res){
+    return q(COLS+',image_url_2,images,'+SEO_SELECT).then(function(res0){
+      if (!res0.error){ hasSeoCols=true; return res0; }
+      if (!isSchemaErr(res0.error)) return res0;
+      hasSeoCols=false;                         /* 001_seo_fields.sql çalıştırılmamış: eski davranış */
+      return q(COLS+',image_url_2,images');
+    }).then(function(res){
       if (!res.error){ hasImg2Col=true; hasImagesCol=true; return res; }
       if (!isSchemaErr(res.error)) return res;
       return q(COLS+',image_url_2').then(function(r2){
@@ -418,6 +429,7 @@
       var n = byId('p-name-'+l), d = byId('p-desc-'+l);
       if (n) els['pName_'+l] = n.value;
       if (d) els['pDesc_'+l] = d.value;
+      SEO_FIELDS.forEach(function(f){ var i = byId('p-'+f+'-'+l); if (i) els['pSeo_'+f+'_'+l] = i.value; });
     });
   }
   function loadProductLangToFields(lang){
@@ -428,7 +440,78 @@
       var nf = byId('pf-name-'+l), df = byId('pf-desc-'+l);
       if (nf) nf.hidden = (l!==lang);
       if (df) df.hidden = (l!==lang);
+      SEO_FIELDS.forEach(function(f){ var i = byId('p-'+f+'-'+l); if (i) i.value = els['pSeo_'+f+'_'+l] || ''; });
+      var sf = byId('pf-seo-'+l);
+      if (sf) sf.hidden = (l!==lang);
     });
+    var tb = els.translateThis;
+    if (tb){
+      tb.hidden = (lang==='tr');
+      tb.textContent = '🌐 Türkçeden '+lang.toUpperCase()+' diline çevir';
+    }
+  }
+  /* Elle düzenlenen SEO alanını işaretle (otomatik üretim bunlara dokunmaz). */
+  function bindSeoManualFlags(){
+    LANGS.forEach(function(l){
+      SEO_FIELDS.forEach(function(f){
+        var i = byId('p-'+f+'-'+l);
+        if (!i) return;
+        i.addEventListener('input', function(){
+          var key = SEO_COL[f]+'_'+l;
+          if (i.value.trim()) seoManual[key] = true; else delete seoManual[key];
+        });
+      });
+    });
+  }
+  function seoSlugify(str){
+    var map = { 'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','Ç':'c','Ğ':'g','İ':'i','I':'i','Ö':'o','Ş':'s','Ü':'u' };
+    return String(str||'').replace(/[çğıöşüÇĞİIÖŞÜ]/g, function(c){ return map[c]; })
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+  }
+  function seoTrunc(str, n){
+    str = String(str||'').replace(/\s+/g,' ').trim();
+    if (str.length <= n) return str;
+    return str.slice(0, n-1).replace(/\s+\S*$/, '')+'…';
+  }
+  function seoBrand(l){
+    var nm = settings && settings.store_name_i18n && typeof settings.store_name_i18n==='object' ? settings.store_name_i18n : null;
+    return (nm && (nm[l]||nm.tr)) || (settings && settings.store_name) || 'Şark Dokusu';
+  }
+  function seoCategoryName(l){
+    var id = els.categoryId ? els.categoryId.value : '';
+    if (!id) return '';
+    for (var i=0;i<categories.length;i++){
+      if (String(categories[i].id)===String(id)) return categories[i]['name_'+l] || categories[i].name_tr || '';
+    }
+    return '';
+  }
+  /* Boş / otomatik alanları doldurur. overwriteManual=true ise elle girilenler de yenilenir (slug hariç, bkz. ipucu). */
+  function autoSeoProduct(overwriteManual, silent){
+    saveProductLangFromFields(prodLang);
+    var filled = 0;
+    var slugs = {};
+    LANGS.forEach(function(l){ slugs[l] = seoSlugify(els['pName_'+l]); });
+    LANGS.forEach(function(l){
+      var name = (els['pName_'+l]||'').trim();
+      if (!name) return;                       /* çevirisi olmayan dil için SEO üretme */
+      var desc = (els['pDesc_'+l]||'').trim(), cat = seoCategoryName(l), brand = seoBrand(l);
+      function put(f, value){
+        var key = SEO_COL[f]+'_'+l, cur = (els['pSeo_'+f+'_'+l]||'').trim();
+        if (!value) return;
+        if (cur && seoManual[key] && !overwriteManual) return;     /* elle girilen korunur */
+        if (f==='slug' && cur) return;                              /* slug yalnızca boşsa üretilir */
+        if (cur===value) return;
+        els['pSeo_'+f+'_'+l] = value; delete seoManual[key]; filled++;
+      }
+      put('seotitle', seoTrunc(name, 52)+' | '+brand);
+      put('seodesc', seoTrunc(desc || (name + (cat ? ' — '+cat : '') + ' | ' + brand), 155));
+      put('slug', slugs[l] || slugs.en || slugs.tr);
+      put('imgalt', seoTrunc(name + (cat ? ' — '+cat : ''), 125));
+    });
+    loadProductLangToFields(prodLang);
+    if (!silent) toast(filled ? 'SEO alanları oluşturuldu ('+filled+'). Kontrol edip kaydedin.' : 'Doldurulacak SEO alanı yok (elle girilenler korunur).', filled ? 'success' : 'info');
+    return filled;
   }
 
   /* ---- Otomatik çeviri (TR → EN/AR/DE/FR) ----
@@ -475,14 +558,15 @@
     return translateViaGoogle(text, target).catch(function(){ return translateViaMyMemory(text, target); });
   }
 
-  function autoTranslateProduct(){
+  function autoTranslateProduct(onlyLang){
+    if (typeof onlyLang !== 'string') onlyLang = null;
     if (translating) return;
     saveProductLangFromFields(prodLang);
     var nameTr = (els['pName_tr']||'').trim();
     var descTr = (els['pDesc_tr']||'').trim();
     if (!nameTr && !descTr){ toast('Önce Türkçe ad / açıklama yazın.','error'); return; }
     var overwrite = !!(els.translateOverwrite && els.translateOverwrite.checked);
-    var targets = LANGS.filter(function(l){ return l!=='tr'; });
+    var targets = onlyLang ? [onlyLang] : LANGS.filter(function(l){ return l!=='tr'; });
     var jobs = [];
     targets.forEach(function(l){
       if (nameTr && (overwrite || !(els['pName_'+l]||'').trim())) jobs.push({ key:'pName_'+l, lang:l, text:nameTr, max:120 });
@@ -491,7 +575,7 @@
     if (!jobs.length){ toast('Çevrilecek boş alan yok (üzerine yazmayı işaretleyebilirsiniz).','info'); return; }
 
     translating = true;
-    var btn = els.autoTranslate, oldLabel = btn ? btn.textContent : '';
+    var btn = onlyLang ? els.translateThis : els.autoTranslate, oldLabel = btn ? btn.textContent : '';
     if (btn){ btn.disabled = true; btn.textContent = 'Çevriliyor…'; }
 
     var failed = 0;
@@ -546,7 +630,8 @@
 
   function clearProductForm(){
     editingId = null; setGallery([], []);
-    LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; });
+    LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l]=''; }); });
+    seoManual = {};
     if (els.productForm) els.productForm.reset();
     if (els.productId) els.productId.value='';
     if (els.active) els.active.checked=true;
@@ -565,7 +650,11 @@
     LANGS.forEach(function(l){
       els['pName_'+l] = p['name_'+l] || (l==='tr' ? (p.name||'') : '');
       els['pDesc_'+l] = p['desc_'+l] || (l==='tr' ? (p.description||'') : '');
+      SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l] = p[SEO_COL[f]+'_'+l] || ''; });
     });
+    var sm = p.seo_manual;
+    if (typeof sm === 'string'){ try { sm = JSON.parse(sm); } catch(e){ sm = null; } }
+    seoManual = (sm && typeof sm==='object' && !Array.isArray(sm)) ? JSON.parse(JSON.stringify(sm)) : {};
     if (els.price) els.price.value = p.price==null?'':String(p.price);
     if (els.stock) els.stock.value = p.stock==null?'':String(p.stock);
     if (els.categoryId) els.categoryId.value = p.category_id || '';
@@ -690,6 +779,19 @@
     payload.desc_ar = (els['pDesc_ar']||'').trim() || null;
     payload.desc_de = (els['pDesc_de']||'').trim() || null;
     payload.desc_fr = (els['pDesc_fr']||'').trim() || null;
+    if (hasSeoCols){
+      autoSeoProduct(false, true);              /* boş SEO alanlarını kayıt anında doldur (elle girilenler korunur) */
+      LANGS.forEach(function(l){
+        SEO_FIELDS.forEach(function(f){
+          var v = String(els['pSeo_'+f+'_'+l]||'').trim();
+          if (f==='slug') v = seoSlugify(v);    /* elle yazılsa bile güvenli URL biçimine getir */
+          payload[SEO_COL[f]+'_'+l] = v || null;
+        });
+      });
+      var cleanManual = {};
+      Object.keys(seoManual).forEach(function(k){ if (seoManual[k] && payload[k]) cleanManual[k] = true; });
+      payload.seo_manual = cleanManual;
+    }
     var catId = payload.category_id;
     if (catId){ for (var i=0;i<categories.length;i++){ if (categories[i].id===catId){ payload.category = categories[i].name_tr || null; break; } } }
     else payload.category = null;
@@ -1500,7 +1602,10 @@
   function bind(){
     if (els.loginForm) els.loginForm.addEventListener('submit', signIn);
     if (els.productForm) els.productForm.addEventListener('submit', saveProduct);
-    if (els.autoTranslate) els.autoTranslate.addEventListener('click', autoTranslateProduct);
+    if (els.autoTranslate) els.autoTranslate.addEventListener('click', function(){ autoTranslateProduct(); });
+    if (els.translateThis) els.translateThis.addEventListener('click', function(){ autoTranslateProduct(prodLang); });
+    if (els.autoSeo) els.autoSeo.addEventListener('click', function(){ autoSeoProduct(!!(els.seoOverwrite && els.seoOverwrite.checked), false); });
+    bindSeoManualFlags();
     if (els.catAutoTranslate) els.catAutoTranslate.addEventListener('click', autoTranslateCategory);
     var exportBtn = byId('export-xlsx-btn');
     if (exportBtn) exportBtn.addEventListener('click', exportProductsExcel);
@@ -1577,7 +1682,8 @@
     els.productForm=byId('product-form'); els.productId=byId('product-id');
     els.productLangTabs=byId('product-lang-tabs');
     els.autoTranslate=byId('p-autotranslate'); els.translateOverwrite=byId('p-translate-overwrite');
-    LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; });
+    els.translateThis=byId('p-translate-this'); els.autoSeo=byId('p-autoseo'); els.seoOverwrite=byId('p-seo-overwrite');
+    LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l]=''; }); });
     els.price=byId('p-price'); els.stock=byId('p-stock'); els.categoryId=byId('p-category-id');
     els.images=byId('p-images'); els.camera=byId('p-camera'); els.cameraBtn=byId('p-camera-btn'); els.galleryGrid=byId('gallery-grid'); els.img2Warn=byId('img2-warn');
     els.active=byId('p-active'); els.saveBtn=byId('save-btn'); els.saveLabel=byId('save-label');

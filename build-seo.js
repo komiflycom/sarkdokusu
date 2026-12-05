@@ -17,7 +17,8 @@
    Ürün ekleyip/değiştirdikten sonra tekrar çalıştırıp yayınlayın.
 
    Ortam değişkenleri (opsiyonel):
-     SITE_URL=https://sarkdokusu.com     SEO_DATA_FILE=veri.json (çevrimdışı test)
+     SITE_URL=https://www.sarkdokusu.com   SEO_DATA_FILE=veri.json (çevrimdışı test)
+     INCLUDE_UNTRANSLATED=1  → çevirisi olmayan dillerde de (Türkçe metinle) sayfa üret (varsayılan: üretme)
    ========================================================================== */
 'use strict';
 const fs = require('fs');
@@ -26,7 +27,7 @@ const vm = require('vm');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
-const SITE = (process.env.SITE_URL || 'https://sarkdokusu.com').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://www.sarkdokusu.com').replace(/\/+$/, '');
 const LANGS = ['tr', 'en', 'ar', 'de', 'fr'];
 const LOCALE = { tr: 'tr_TR', en: 'en_US', ar: 'ar_AR', de: 'de_DE', fr: 'fr_FR' };
 const LANG_NAME = { tr: 'Türkçe', en: 'English', ar: 'العربية', de: 'Deutsch', fr: 'Français' };
@@ -150,7 +151,7 @@ function absolutize(html) {
 }
 
 function hreflangLinks(altUrls) {
-  return LANGS.map((l) => '<link rel="alternate" hreflang="' + l + '" href="' + esc(altUrls[l]) + '">').join('\n  ') +
+  return LANGS.filter((l) => altUrls[l]).map((l) => '<link rel="alternate" hreflang="' + l + '" href="' + esc(altUrls[l]) + '">').join('\n  ') +
     '\n  <link rel="alternate" hreflang="x-default" href="' + esc(altUrls.tr) + '">';
 }
 
@@ -158,6 +159,7 @@ function headBlock(o) {
   const lines = [
     '<title>' + esc(o.title) + '</title>',
     '<meta name="description" content="' + esc(o.description) + '">',
+    o.keywords ? '<meta name="keywords" content="' + esc(o.keywords) + '">' : '',
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<meta name="theme-color" content="#f5efe6">',
     GSC_TOKEN ? '<meta name="google-site-verification" content="' + GSC_TOKEN + '">' : '',
@@ -182,7 +184,7 @@ function headBlock(o) {
 }
 
 function langNav(lang, altPaths) {
-  return '<nav class="seo-langs" aria-label="Languages">' + LANGS.map((l) =>
+  return '<nav class="seo-langs" aria-label="Languages">' + LANGS.filter((l) => altPaths[l]).map((l) =>
     '<a href="' + esc(altPaths[l]) + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="true"' : '') + '>' + LANG_NAME[l] + '</a>').join('') + '</nav>';
 }
 
@@ -212,6 +214,12 @@ function productImageList(cfg, p) {
   });
   return out.slice(0, 8);
 }
+const hasOwn = (p, l, f) => typeof p[f + '_' + l] === 'string' && p[f + '_' + l].trim() !== '';
+const INCLUDE_UNTRANSLATED = process.env.INCLUDE_UNTRANSLATED === '1';
+/* Türkçe her zaman; diğer diller yalnızca kendi adı girilmişse (kopya içerik üretmemek için) */
+const availLangs = (p) => LANGS.filter((l) => l === 'tr' || INCLUDE_UNTRANSLATED || hasOwn(p, l, 'name'));
+/* Önce yöneticinin slug'ı, sonra o dilin adı; Arapça gibi Latin harfe dönmeyenlerde EN, sonra TR */
+const pSlug = (p, l) => slugify(p['slug_' + l]) || slugify(p['name_' + l]) || slugify(p.slug_en) || slugify(p.name_en) || slugify(p.slug_tr) || slugify(p.name_tr || p.name) || 'urun';
 const pName = (p, l, dict) => p['name_' + l] || p.name || p.name_tr || dict[l]['product.unnamed'];
 const pDesc = (p, l) => p['desc_' + l] || p.description || p.desc_tr || '';
 
@@ -237,6 +245,7 @@ function socials(settings) {
   fs.mkdirSync(OUT, { recursive: true });
   ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
 
+  ['CNAME', '.nojekyll'].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); });
   fs.readdirSync(ROOT).filter((f) => /^google[0-9a-f]+\.html$/i.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
   const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const headerHtml = (template.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
@@ -248,19 +257,19 @@ function socials(settings) {
   const ppath = {};
   products.forEach((p) => {
     ppath[p.id] = {};
-    LANGS.forEach((l) => {
-      const slug = (slugify(pName(p, l, DICT)) || 'urun') + '-' + cleanId(p.id);
+    availLangs(p).forEach((l) => {
+      const slug = pSlug(p, l) + '-' + cleanId(p.id);
       ppath[p.id][l] = (l === 'tr' ? '' : '/' + l) + '/p/' + slug + '/';
     });
   });
   const homeAlt = {}; LANGS.forEach((l) => { homeAlt[l] = homePath(l); });
-  const abs = (obj) => { const o = {}; LANGS.forEach((l) => { o[l] = url(obj[l]); }); return o; };
+  const abs = (obj) => { const o = {}; LANGS.forEach((l) => { if (obj[l]) o[l] = url(obj[l]); }); return o; };
   const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 
   const sitemap = [];
-  const smEntry = (altPaths, lastmod, prio, freq) => LANGS.map((l) =>
+  const smEntry = (altPaths, lastmod, prio, freq) => LANGS.filter((l) => altPaths[l]).map((l) =>
     '  <url>\n    <loc>' + esc(url(altPaths[l])) + '</loc>\n    <lastmod>' + lastmod + '</lastmod>\n    <changefreq>' + freq + '</changefreq>\n    <priority>' + prio + '</priority>\n' +
-    LANGS.map((k) => '    <xhtml:link rel="alternate" hreflang="' + k + '" href="' + esc(url(altPaths[k])) + '"/>').join('\n') +
+    LANGS.filter((k) => altPaths[k]).map((k) => '    <xhtml:link rel="alternate" hreflang="' + k + '" href="' + esc(url(altPaths[k])) + '"/>').join('\n') +
     '\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(url(altPaths.tr)) + '"/>\n  </url>').join('\n');
 
   /* ===== Ana sayfalar ===== */
@@ -291,7 +300,7 @@ function socials(settings) {
     }
 
     /* Taranabilir ürün bağlantıları + dil bağlantıları */
-    const links = products.map((p) => '<li><a href="' + esc(ppath[p.id][lang]) + '">' + esc(pName(p, lang, DICT)) + '</a></li>').join('');
+    const links = products.filter((p) => ppath[p.id][lang]).map((p) => '<li><a href="' + esc(ppath[p.id][lang]) + '">' + esc(pName(p, lang, DICT)) + '</a></li>').join('');
     const seoSection = '<section class="seo-products" aria-labelledby="seo-products-h"><div class="wrap">' +
       (links ? '<h2 id="seo-products-h">' + esc(dict['catalog.title']) + '</h2><ul class="seo-links">' + links + '</ul>' : '') +
       langNav(lang, homeAlt) + '</div></section>';
@@ -305,7 +314,7 @@ function socials(settings) {
       { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: brand, inLanguage: lang, publisher: { '@id': SITE + '/#organization' } },
       { '@context': 'https://schema.org', '@type': 'WebPage', url: url(homePath(lang)), name: title, description: META_DESC[lang], inLanguage: lang, isPartOf: { '@id': SITE + '/#website' } }
     ];
-    if (products.length) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.slice(0, 50).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: url(ppath[p.id][lang]), name: pName(p, lang, DICT) })) });
+    if (products.some((p) => ppath[p.id][lang])) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.filter((p) => ppath[p.id][lang]).slice(0, 50).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: url(ppath[p.id][lang]), name: pName(p, lang, DICT) })) });
 
     const head = headBlock({ lang, title, description: META_DESC[lang], canonical: url(homePath(lang)), alt: abs(homeAlt), brand, image: logo, imageAlt: brand, ld });
     html = html.replace('</head>', '  ' + head + '\n</head>');
@@ -315,10 +324,12 @@ function socials(settings) {
   sitemap.push(smEntry(homeAlt, today, '1.0', 'weekly'));
 
   /* ===== Ürün sayfaları ===== */
+  const pageRecords = [];
   products.forEach((p) => {
     const altPaths = ppath[p.id];
     const lastmod = String(p.updated_at || p.created_at || today).slice(0, 10);
     LANGS.forEach((lang) => {
+      if (!altPaths[lang]) return;
       const dict = DICT[lang];
       const nm = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
       const brand = (nm && (nm[lang] || nm.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
@@ -330,8 +341,9 @@ function socials(settings) {
       const out = hasStock && stock <= 0;
       const price = formatPrice(p.price, lang);
       const pageUrl = url(altPaths[lang]);
-      const title = trunc(name, 55) + ' | ' + brand;
-      const description = trunc(desc || (name + ' — ' + META_DESC[lang]), 158);
+      const title = hasOwn(p, lang, 'seo_title') ? p['seo_title_' + lang].trim() : trunc(name, 55) + ' | ' + brand;
+      const alt = hasOwn(p, lang, 'image_alt') ? p['image_alt_' + lang].trim() : name;
+      const description = hasOwn(p, lang, 'seo_description') ? p['seo_description_' + lang].trim() : trunc(desc || (name + ' — ' + META_DESC[lang]), 158);
       const msg = [dict['wa.greeting'].replace('{store}', brand), '', dict['wa.product'].replace('{name}', name), price ? dict['wa.price'].replace('{price}', price) : '', pageUrl].filter((x, i) => x || i === 1).join('\n');
       const wa = 'https://wa.me/' + String(settings.whatsapp || cfg.whatsappNumber).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
 
@@ -347,7 +359,7 @@ function socials(settings) {
           { '@type': 'ListItem', position: 2, name: dict['catalog.title'], item: url(homePath(lang)) + '#koleksiyon' },
           { '@type': 'ListItem', position: 3, name: name, item: pageUrl }] }
       ];
-      const head = headBlock({ lang, title, description, canonical: pageUrl, alt: abs(altPaths), brand, image: img || logo, imageAlt: name, ogType: 'product', twCard: img ? 'summary_large_image' : 'summary', ld });
+      const head = headBlock({ lang, title, description, canonical: pageUrl, alt: abs(altPaths), brand, image: img || logo, imageAlt: alt, keywords: hasOwn(p, lang, 'seo_keywords') ? p['seo_keywords_' + lang].trim() : '', ogType: 'product', twCard: img ? 'summary_large_image' : 'summary', ld });
 
       const home = homePath(lang);
       let header = translate(absolutize(headerHtml.replace(/<div class="header-search"[\s\S]*?<\/button>\s*<\/div>\s*<\/div>/, '')), dict).replace(/(<span class="brand-sub">)[^<]*(<\/span>)/, '$1' + BRAND_SUB[lang] + '$2')
@@ -360,11 +372,12 @@ function socials(settings) {
       const page = '<!doctype html>\n<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  ' + head +
         '\n  <link rel="icon" href="/logo.png" type="image/png">\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/style.css?v=fix4">\n  <link rel="stylesheet" href="/storefront.css?v=ty1">\n</head>\n<body' + (lang === 'ar' ? ' class="is-rtl"' : '') + '>\n  ' + header +
         '\n  <main class="product-page"><div class="wrap">\n    <nav class="breadcrumb" aria-label="breadcrumb"><a href="' + home + '">' + esc(brand) + '</a> › <a href="' + home + '#koleksiyon">' + esc(dict['catalog.title']) + '</a> › <span>' + esc(name) + '</span></nav>\n    <article class="pp-grid">\n      ' +
-        (img ? '<img class="pp-img" src="' + esc(img) + '" alt="' + esc(name) + '" width="800" height="800" decoding="async">' : '<div class="pp-img" role="img" aria-label="' + esc(name) + '" style="aspect-ratio:1/1"></div>') +
+        (img ? '<img class="pp-img" src="' + esc(img) + '" alt="' + esc(alt) + '" width="800" height="800" decoding="async">' : '<div class="pp-img" role="img" aria-label="' + esc(alt) + '" style="aspect-ratio:1/1"></div>') +
         '\n      <div class="pp-info">\n        ' + (cat ? '<p class="pp-cat">' + esc(cat) + '</p>' : '') + '<h1>' + esc(name) + '</h1>\n        ' + (price ? '<p class="pp-price">' + esc(price) + '</p>' : '') +
         (stockTxt ? '<p class="pp-stock">' + esc(stockTxt) + '</p>' : '') + (desc ? '<p class="pp-desc">' + esc(desc) + '</p>' : '') +
         '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict['product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n</body>\n</html>\n';
       write(altPaths[lang].replace(/^\//, '') + 'index.html', page);
+      pageRecords.push({ id: p.id, lang, file: altPaths[lang].replace(/^\//, '') + 'index.html', url: pageUrl, title, description, hasImg: !!img });
     });
     sitemap.push(smEntry(altPaths, lastmod, '0.8', 'weekly'));
   });
@@ -372,6 +385,58 @@ function socials(settings) {
   write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + sitemap.join('\n') + '\n</urlset>\n');
   write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 
-  console.log('✓ dist/ hazır: ' + LANGS.length + ' ana sayfa + ' + products.length * LANGS.length + ' ürün sayfası, sitemap.xml, robots.txt');
+
+  /* ===== Doğrulama raporu (üretilen dosyalar diskten geri okunur) ===== */
+  const errors = [], warnings = [];
+  const seenUrls = new Set();
+  const smXml = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
+  const smLocs = new Set((smXml.match(/<loc>[^<]*<\/loc>/g) || []).map((x) => x.slice(5, -6).replace(/&amp;/g, '&')));
+  pageRecords.forEach((r) => {
+    const tag = r.lang + ':' + r.id;
+    if (seenUrls.has(r.url)) errors.push('Yinelenen URL: ' + r.url); seenUrls.add(r.url);
+    const f = path.join(OUT, r.file);
+    if (!fs.existsSync(f)) { errors.push('Dosya yok: ' + r.file); return; }
+    const html = fs.readFileSync(f, 'utf8');
+    if (html.indexOf('<link rel="canonical" href="' + esc(r.url) + '">') < 0) errors.push('Canonical hatalı/eksik (' + tag + ')');
+    if (!/<h1>[^<]+<\/h1>/.test(html)) errors.push('H1 yok (' + tag + ')');
+    if (!/"@type":"Product"/.test(html)) errors.push('Product şeması yok (' + tag + ')');
+    if (!/"@type":"BreadcrumbList"/.test(html)) errors.push('BreadcrumbList yok (' + tag + ')');
+    if (!smLocs.has(r.url)) errors.push('Sitemap\'te yok: ' + r.url);
+    const hl = (html.match(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">/g) || []).map((x) => x.match(/hreflang="([a-z-]+)" href="([^"]+)"/).slice(1));
+    const expected = LANGS.filter((l) => ppath[r.id][l]);
+    const got = hl.filter((h) => h[0] !== 'x-default').map((h) => h[0]);
+    if (expected.join() !== got.join()) errors.push('hreflang kümesi uyuşmuyor (' + tag + '): beklenen ' + expected.join('/') + ' bulunan ' + got.join('/'));
+    const self = hl.find((h) => h[0] === r.lang);
+    if (!self || self[1] !== r.url) errors.push('hreflang kendi dilini göstermiyor (' + tag + ')');
+    if (!hl.some((h) => h[0] === 'x-default')) errors.push('x-default yok (' + tag + ')');
+    if (r.title.length > 70) warnings.push('Başlık uzun (' + r.title.length + ') ' + tag);
+    if (r.description.length > 170) warnings.push('Açıklama uzun (' + r.description.length + ') ' + tag);
+    if (!r.hasImg) warnings.push('Görsel yok ' + tag);
+  });
+  const missing = { seo_title: [], seo_description: [], translation: {} };
+  LANGS.forEach((l) => { missing.translation[l] = []; });
+  products.forEach((p) => {
+    availLangs(p).forEach((l) => {
+      if (!hasOwn(p, l, 'seo_title')) missing.seo_title.push(p.id + ':' + l);
+      if (!hasOwn(p, l, 'seo_description')) missing.seo_description.push(p.id + ':' + l);
+    });
+    LANGS.forEach((l) => { if (l !== 'tr' && (!hasOwn(p, l, 'name') || !hasOwn(p, l, 'desc'))) missing.translation[l].push(p.id); });
+  });
+  const report = {
+    generated_at: new Date().toISOString(), site: SITE,
+    products: products.length, product_pages: pageRecords.length,
+    pages_per_language: LANGS.reduce((o, l) => { o[l] = pageRecords.filter((r) => r.lang === l).length; return o; }, {}),
+    sitemap_urls: smLocs.size,
+    missing_stored_seo_title: missing.seo_title.length, missing_stored_seo_description: missing.seo_description.length,
+    missing_translation_products: Object.fromEntries(Object.entries(missing.translation).map(([l, a]) => [l, a.length])),
+    errors, warnings
+  };
+  try { fs.writeFileSync(path.join(ROOT, 'seo-report.json'), JSON.stringify(report, null, 2)); } catch (e) { /* salt okunur ortam */ }
+
+  console.log('✓ dist/ hazır: ' + LANGS.length + ' ana sayfa + ' + pageRecords.length + ' ürün sayfası, sitemap.xml, robots.txt');
   if (!products.length) console.log('  (Uyarı: ürün bulunamadı — yalnızca ana sayfalar üretildi.)');
+  console.log('  Sitemap URL: ' + smLocs.size + ' · eksik SEO başlığı (otomatik üretilecek): ' + report.missing_stored_seo_title + ' · çevirisi eksik ürün: ' + JSON.stringify(report.missing_translation_products));
+  warnings.slice(0, 20).forEach((w) => console.log('  ! ' + w));
+  if (errors.length) { errors.forEach((e) => console.error('  ✗ ' + e)); console.error('HATA: ' + errors.length + ' doğrulama hatası — yayın durduruldu.'); process.exit(1); }
+  console.log('  ✓ doğrulama: canonical, hreflang, sitemap ve şema kontrolleri geçti');
 })().catch((e) => { console.error('HATA:', e); process.exit(1); });
