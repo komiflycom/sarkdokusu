@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-# Yerel doğrulama: örnek veriyle derleme + admin formu testi (gerçek veritabanına dokunmaz)
-set -e
-cd "$(dirname "$0")/.."
-SEO_DATA_FILE=test/seed.json node build-seo.js
-rm -rf dist seo-report.json
-python3 test/test_admin_seo.py
