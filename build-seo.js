@@ -147,7 +147,7 @@ const translate = (html, dict) => translateText(translateAttrs(html, dict), dict
 /* ---------- ortak parçalar ---------- */
 function absolutize(html) {
   return html
-    .replace(/(href|src)="(style\.css|storefront\.css|config\.js|i18n\.js|store\.js|logo\.png)(\?[^"]*)?"/g, (m, a, f, q) => a + '="/' + f + (q || '') + '"')
+    .replace(/(href|src)="(style\.css|storefront\.css|heritage\.css|lite-supabase\.js|config\.js|i18n\.js|store\.js|logo\.png)(\?[^"]*)?"/g, (m, a, f, q) => a + '="/' + f + (q || '') + '"')
     .replace(/href="admin\.html"/g, 'href="/admin.html"')
     .replace(/<link rel="icon" href="logo.png"/, '<link rel="icon" href="/logo.png"');
 }
