@@ -332,22 +332,6 @@
     if (!Array.isArray(items) || items.length===0) return;
     container.textContent='';
     var l = curLang();
-    var story = items.find(function(item){ return item && item.type==='story'; });
-    var oldStory = document.getElementById('about-story-content');
-    if (oldStory) oldStory.remove();
-    if (story) {
-      var stTitle = story['title_'+l] || story.title_tr || '';
-      var stBody = story['desc_'+l] || story.desc_tr || '';
-      if (stTitle || stBody) {
-        var section = document.createElement('section'); section.id='about-story-content'; section.className='about-story-content';
-        var inner = document.createElement('div'); inner.className='wrap about-story-inner';
-        var kicker = document.createElement('p'); kicker.className='about-story-kicker'; kicker.textContent=(l==='tr'?'ŞARK DOKUSU’NUN HİKÂYESİ':l==='ar'?'حكاية ŞARK DOKUSU':l==='de'?'DIE GESCHICHTE VON ŞARK DOKUSU':l==='fr'?'L’HISTOIRE DE ŞARK DOKUSU':'THE STORY OF ŞARK DOKUSU');
-        var heading = document.createElement('h2'); heading.textContent=stTitle;
-        var body = document.createElement('p'); body.textContent=stBody;
-        inner.appendChild(kicker); if(stTitle) inner.appendChild(heading); if(stBody) inner.appendChild(body); section.appendChild(inner);
-        var trust = document.querySelector('.trust'); if(trust && trust.parentNode) trust.parentNode.insertBefore(section, trust);
-      }
-    }
     var ICONS = ['leaf','check','shield'];
     items.filter(function(item){ return !item || item.type!=='story'; }).forEach(function(item, i){
       var title = item['title_'+l] || item.title_tr || '';
@@ -364,7 +348,6 @@
       div.appendChild(mark); div.appendChild(body);
       container.appendChild(div);
     });
-    renderCompanyMedia(items,l);
   }
 
   /* ---- Ürün kartı ---- */

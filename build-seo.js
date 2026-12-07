@@ -63,6 +63,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</
 const jsonLd = (obj) => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
 const trunc = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
 const homePath = (l) => (l === 'tr' ? '/' : '/' + l + '/');
+const aboutPath = (l) => ({ tr: '/hakkimizda/', en: '/en/about/', ar: '/ar/about/', de: '/de/ueber-uns/', fr: '/fr/a-propos/' })[l];
 const url = (p) => SITE + p;
 
 function slugify(s) {
@@ -354,6 +355,9 @@ function socials(settings) {
       .replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s*<meta name="theme-color"[^>]*>/, '')
       .replace(/\s*<meta property="og:[^>]*>/g, '').replace(/\s*<link rel="canonical"[^>]*>/, '');
     html = translate(html, dict);
+    /* Hakkımızda bağlantıları artık diline uygun bağımsız sayfaya gider. */
+    html = html.replace(/href="#hakkimizda"/g, 'href="' + aboutPath(lang) + '"')
+      .replace(/href="hakkimizda\/"/g, 'href="' + aboutPath(lang) + '"');
     html = html.replace(/(<span class="brand-sub">)[^<]*(<\/span>)/g, '$1' + BRAND_SUB[lang] + '$2');
     if (lang === 'ar') html = html.replace('<body>', '<body class="is-rtl">');
 
@@ -377,8 +381,7 @@ function socials(settings) {
       (catLinks ? '<h2 id="seo-categories-h">' + esc(dict['cat.menu']) + '</h2><ul class="seo-links seo-cat-links">' + catLinks + '</ul>' : '') +
       (links ? '<h2 id="seo-products-h" style="margin-top:28px">' + esc(dict['catalog.title']) + '</h2><ul class="seo-links">' + links + '</ul>' : '') +
       langNav(lang, homeAlt) + '</div></section>';
-    html = html.replace(/(<section class=\"trust\" id=\"hakkimizda\")/, aboutStoryHtml(items, lang) + '$1');
-    html = html.replace('</main>', companyMediaHtml(items, lang) + seoSection + '\n  </main>');
+    html = html.replace('</main>', seoSection + '\n  </main>');
 
     const title = dict['page.title'].replace(/Şark Dokusu/g, brand);
     const ld = [
@@ -396,6 +399,59 @@ function socials(settings) {
     write(lang === 'tr' ? 'index.html' : lang + '/index.html', html);
   });
   sitemap.push(smEntry(homeAlt, today, '1.0', 'weekly'));
+
+  /* ===== Bağımsız Hakkımızda sayfaları (5 dil) ===== */
+  const aboutAlt = {}; LANGS.forEach((l) => { aboutAlt[l] = aboutPath(l); });
+  const aboutItems = (() => {
+    let v = settings.about_items;
+    try { if (typeof v === 'string') v = JSON.parse(v); } catch (e) { v = []; }
+    return Array.isArray(v) ? v : [];
+  })();
+  const storyItem = aboutItems.find((it) => it && it.type === 'story') || {};
+  const aboutTitles = {
+    tr: 'Hakkımızda', en: 'About Us', ar: 'من نحن', de: 'Über uns', fr: 'À propos'
+  };
+  const aboutDescriptions = {
+    tr: 'Şark Dokusu’nu, hikâyemizi ve firmamızı yakından tanıyın.',
+    en: 'Discover Şark Dokusu, our story and our company.',
+    ar: 'تعرّف على Şark Dokusu وقصتنا وشركتنا.',
+    de: 'Lernen Sie Şark Dokusu, unsere Geschichte und unser Unternehmen kennen.',
+    fr: 'Découvrez Şark Dokusu, notre histoire et notre entreprise.'
+  };
+  const aboutHomeLabels = { tr: 'Ana sayfa', en: 'Home', ar: 'الرئيسية', de: 'Startseite', fr: 'Accueil' };
+  const aboutCollectionLabels = { tr: 'Koleksiyon', en: 'Collection', ar: 'المجموعة', de: 'Kollektion', fr: 'Collection' };
+  const aboutStoryTitles = { tr: 'Hikâyemiz', en: 'Our Story', ar: 'قصتنا', de: 'Unsere Geschichte', fr: 'Notre histoire' };
+  const aboutTrust = aboutItems.filter((it) => it && it.type !== 'story' && it.type !== 'hero_background').map((it) => ({
+    title: (it['title_' + 'tr'] || it.title_tr || ''),
+    item: it
+  }));
+  LANGS.forEach((lang) => {
+    const brandMap = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
+    const brand = (brandMap && (brandMap[lang] || brandMap.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
+    const storyTitle = storyItem['title_' + lang] || storyItem.title_tr || '';
+    const storyDesc = storyItem['desc_' + lang] || storyItem.desc_tr || '';
+    const cards = aboutTrust.map(({ item }, i) => {
+      const title = item['title_' + lang] || item.title_tr || '';
+      const desc = item['desc_' + lang] || item.desc_tr || '';
+      if (!title && !desc) return '';
+      return '<article class="about-card"><h2>' + esc(title) + '</h2>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</article>';
+    }).join('');
+    const media = companyMediaHtml(aboutItems, lang);
+    const pageUrl = url(aboutPath(lang));
+    const pageTitle = aboutTitles[lang] + ' | ' + brand;
+    const ld = [
+      { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': pageUrl + '#about', url: pageUrl, name: pageTitle, description: aboutDescriptions[lang], inLanguage: lang, isPartOf: { '@id': SITE + '/#website' }, about: { '@id': SITE + '/#organization' } }
+    ];
+    const head = headBlock({ lang, title: pageTitle, description: aboutDescriptions[lang], canonical: pageUrl, alt: abs(aboutAlt), brand, image: logo, imageAlt: brand, ld });
+    const rtl = lang === 'ar';
+    const home = homePath(lang);
+    const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"' + (rtl ? ' class="is-rtl"' : '') + '>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head + '\n<link rel="icon" href="/logo.png" type="image/png">\n<link rel="stylesheet" href="/style.css?v=fix5">\n<link rel="stylesheet" href="/storefront.css?v=heritage2">\n<link rel="stylesheet" href="/heritage.css?v=7">\n<style>body{background:#f8f5ef}.about-page{min-height:65vh;padding:56px 0 72px}.about-page-head{text-align:center;max-width:850px;margin:0 auto 38px}.about-page-head .eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#9b7b4c}.about-page-head h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,6vw,66px);margin:10px 0;color:#20382d}.about-page-story{max-width:900px;margin:0 auto 34px;padding:34px 38px;background:#fff;border:1px solid #e8dfd1;border-radius:18px;box-shadow:0 14px 40px rgba(48,38,23,.06)}.about-page-story h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;margin:0 0 14px}.about-page-story p,.about-card p{line-height:1.85;color:#5b625b;white-space:pre-line}.about-page-cards{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.about-card{background:#fff;border:1px solid #e8dfd1;border-radius:16px;padding:24px}.about-card h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0 0 8px;color:#20382d}.about-page .company-media-inner{max-width:900px;margin:32px auto 0}.about-page .company-video-frame{overflow:hidden;border-radius:18px}.about-page-nav{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #e8dfd1;background:#fff}.about-brand{display:inline-flex;align-items:center;gap:10px;margin-inline-end:auto;font-weight:700;color:#20382d!important}.about-brand img{width:44px;height:44px;object-fit:contain}.about-page-nav a,.about-page-langs a{color:#294437;text-decoration:none}.about-page-langs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px}.about-page-langs a[aria-current=true]{font-weight:700;text-decoration:underline}.about-back{display:inline-block;margin-top:28px}.about-page-footer{text-align:center;padding:24px;color:#73776f;border-top:1px solid #e8dfd1}@media(max-width:600px){.about-page{padding:34px 0 50px}.about-page-story{padding:24px 20px}}</style>\n</head>\n<body>\n<nav class="about-page-nav"><a class="about-brand" href="' + esc(home) + '"><img src="/logo.png" alt="" width="44" height="44"><span>' + esc(brand) + '</span></a><a href="' + esc(home) + '">' + esc(aboutHomeLabels[lang]) + '</a><a href="' + esc(home) + '#koleksiyon">' + esc(aboutCollectionLabels[lang]) + '</a></nav>\n<main class="about-page"><div class="wrap"><header class="about-page-head"><p class="eyebrow">' + esc(brand) + '</p><h1>' + esc(aboutTitles[lang]) + '</h1><p>' + esc(aboutDescriptions[lang]) + '</p></header>' +
+      ((storyTitle || storyDesc) ? '<section class="about-page-story"><h2>' + esc(storyTitle || aboutStoryTitles[lang]) + '</h2>' + (storyDesc ? '<p>' + esc(storyDesc) + '</p>' : '') + '</section>' : '') +
+      (cards ? '<section class="about-page-cards" aria-label="' + esc(aboutTitles[lang]) + '">' + cards + '</section>' : '') +
+      media + '<p style="text-align:center"><a class="btn about-back" href="' + esc(home) + '">' + esc(aboutHomeLabels[lang]) + '</a></p></div></main>\n<nav class="about-page-langs" aria-label="Languages">' + LANGS.map((l) => '<a href="' + esc(aboutPath(l)) + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="true"' : '') + '>' + LANG_NAME[l] + '</a>').join('') + '</nav>\n<footer class="about-page-footer">© ' + new Date().getFullYear() + ' ' + esc(brand) + '</footer>\n</body>\n</html>';
+    write(aboutPath(lang).replace(/^\//, '') + 'index.html', html);
+  });
+  sitemap.push(smEntry(aboutAlt, today, '0.7', 'monthly'));
 
   /* Mağaza (store.js) kart tıklamasında doğru ürün adresine gitsin diye: ürün id -> dil -> yol */
   write('product-urls.json', JSON.stringify(ppath));
@@ -443,9 +499,9 @@ function socials(settings) {
 
       const home = homePath(lang);
       let header = translate(absolutize(headerHtml.replace(/<div class="header-search"[\s\S]*?<\/button>\s*<\/div>\s*<\/div>/, '')), dict).replace(/(<span class="brand-sub">)[^<]*(<\/span>)/, '$1' + BRAND_SUB[lang] + '$2')
-        .replace(/href="\.\/"/, 'href="' + home + '"').replace(/href="#koleksiyon"/g, 'href="' + home + '#koleksiyon"').replace(/href="#hakkimizda"/g, 'href="' + home + '#hakkimizda"');
+        .replace(/href="\.\/"/, 'href="' + home + '"').replace(/href="#koleksiyon"/g, 'href="' + home + '#koleksiyon"').replace(/href="#hakkimizda"/g, 'href="' + aboutPath(lang) + '"').replace(/href="hakkimizda\/"/g, 'href="' + aboutPath(lang) + '"');
       let footer = translate(absolutize(footerHtml), dict).replace(/(<span class="brand-sub">)[^<]*(<\/span>)/, '$1' + BRAND_SUB[lang] + '$2')
-        .replace(/href="\.\/"/, 'href="' + home + '"').replace(/href="#koleksiyon"/g, 'href="' + home + '#koleksiyon"').replace(/href="#hakkimizda"/g, 'href="' + home + '#hakkimizda"')
+        .replace(/href="\.\/"/, 'href="' + home + '"').replace(/href="#koleksiyon"/g, 'href="' + home + '#koleksiyon"').replace(/href="#hakkimizda"/g, 'href="' + aboutPath(lang) + '"').replace(/href="hakkimizda\/"/g, 'href="' + aboutPath(lang) + '"')
         .replace(/<span id="year">[^<]*<\/span>/, new Date().getFullYear());
       const stockTxt = hasStock ? (out ? dict['stock.out'] : dict['stock.in']) : '';
 
@@ -494,7 +550,7 @@ function socials(settings) {
       const head = headBlock({ lang, title, description, canonical: pageUrl, alt: abs(altPaths), brand, image: firstImg || logo, imageAlt: name, ld, twCard: firstImg ? 'summary_large_image' : 'summary' });
 
       const fixLinks = (h) => h.replace(/(<span class="brand-sub">)[^<]*(<\/span>)/, '$1' + BRAND_SUB[lang] + '$2')
-        .replace(/href="\.\/"/, 'href="' + home + '"').replace(/href="#koleksiyon"/g, 'href="' + home + '#koleksiyon"').replace(/href="#hakkimizda"/g, 'href="' + home + '#hakkimizda"');
+        .replace(/href="\.\/"/, 'href="' + home + '"').replace(/href="#koleksiyon"/g, 'href="' + home + '#koleksiyon"').replace(/href="#hakkimizda"/g, 'href="' + aboutPath(lang) + '"').replace(/href="hakkimizda\/"/g, 'href="' + aboutPath(lang) + '"');
       const header = fixLinks(translate(absolutize(headerHtml.replace(/<div class="header-search"[\s\S]*?<\/button>\s*<\/div>\s*<\/div>/, '')), dict));
       const footer = fixLinks(translate(absolutize(footerHtml), dict)).replace(/<span id="year">[^<]*<\/span>/, new Date().getFullYear());
 
@@ -560,6 +616,22 @@ function socials(settings) {
     if (!self || self[1] !== r.url) errors.push('hreflang kendi dilini göstermiyor (' + tag + ')');
     if (!hl.some((h) => h[0] === 'x-default')) errors.push('x-default yok (' + tag + ')');
   });
+  LANGS.forEach((lang) => {
+    const rel = aboutPath(lang).replace(/^\//, '') + 'index.html';
+    const pageUrl = url(aboutPath(lang));
+    const tag = 'Hakkımızda ' + lang;
+    const file = path.join(OUT, rel);
+    if (!fs.existsSync(file)) { errors.push('Dosya yok: ' + rel); return; }
+    const html = fs.readFileSync(file, 'utf8');
+    if (html.indexOf('<link rel="canonical" href="' + esc(pageUrl) + '">') < 0) errors.push('Canonical hatalı/eksik (' + tag + ')');
+    if (!/<h1>[^<]+<\/h1>/.test(html)) errors.push('H1 yok (' + tag + ')');
+    if (!/"@type":"AboutPage"/.test(html)) errors.push('AboutPage şeması yok (' + tag + ')');
+    if (!smLocs.has(pageUrl)) errors.push("Sitemap'te yok: " + pageUrl);
+    const hl = (html.match(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">/g) || []).map((x) => x.match(/hreflang="([a-z-]+)" href="([^"]+)"/).slice(1));
+    const self = hl.find((h) => h[0] === lang);
+    if (!self || self[1] !== pageUrl) errors.push('hreflang kendi dilini göstermiyor (' + tag + ')');
+    if (!hl.some((h) => h[0] === 'x-default')) errors.push('x-default yok (' + tag + ')');
+  });
   const emptyCats = catList.filter((c) => !catProducts[c.id].length).map((c) => cName(c, 'tr'));
   const missing = { seo_title: [], seo_description: [], translation: {} };
   LANGS.forEach((l) => { missing.translation[l] = []; });
@@ -584,7 +656,7 @@ function socials(settings) {
   };
   try { fs.writeFileSync(path.join(ROOT, 'seo-report.json'), JSON.stringify(report, null, 2)); } catch (e) { /* salt okunur ortam */ }
 
-  console.log('✓ dist/ hazır: ' + LANGS.length + ' ana sayfa + ' + pageRecords.length + ' ürün sayfası + ' + catRecords.length + ' kategori sayfası, sitemap.xml, robots.txt');
+  console.log('✓ dist/ hazır: ' + LANGS.length + ' ana sayfa + ' + LANGS.length + ' Hakkımızda sayfası + ' + pageRecords.length + ' ürün sayfası + ' + catRecords.length + ' kategori sayfası, sitemap.xml, robots.txt');
   if (emptyCats.length) console.log('  (Ürünü olmayan kategoriler atlandı: ' + emptyCats.join(', ') + ' — ürün eklenince otomatik oluşur)');
   if (!products.length) console.log('  (Uyarı: ürün bulunamadı — yalnızca ana sayfalar üretildi.)');
   console.log('  Sitemap URL: ' + smLocs.size + ' · eksik SEO başlığı (otomatik üretilecek): ' + report.missing_stored_seo_title + ' · çevirisi eksik ürün: ' + JSON.stringify(report.missing_translation_products));

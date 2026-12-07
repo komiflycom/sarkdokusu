@@ -10,6 +10,7 @@ node build-seo.js
 **içeriğini** sitenin köküne yayınlayın. Üretilenler:
 
 - 5 dilde ana sayfa: `/`, `/en/`, `/ar/`, `/de/`, `/fr/`
+- 5 dilde bağımsız Hakkımızda sayfası: `/hakkimizda/`, `/en/about/`, `/ar/about/`, `/de/ueber-uns/`, `/fr/a-propos/`
 - Her ürün için her dilde ayrı sayfa: `/p/...`, `/en/p/...` (Product şeması dahil)
 - Her kategori (alt kategoriler dahil) için her dilde ayrı sayfa: `/k/...`, `/en/k/...`
   (CollectionPage + BreadcrumbList şeması; alt kategorideki ürünler üst kategoride de listelenir)
@@ -41,6 +42,7 @@ Yönetici panelinde **Site Ayarları → Hero Bölümü** sekmesini açın. 1920
 
 ## Hakkımızda: firma videosu ve konumu
 
-Yönetici paneli → Hakkımızda → Ana Hakkımızda Hikâyesi alanında YouTube/Vimeo video bağlantısını
+Yönetici paneli → Hakkımızda → Ana Hakkımızda Hikâyesi alanında firma açıklamasını, YouTube/Vimeo video bağlantısını
 ve Google Maps/Apple Haritalar konum bağlantısını girebilirsiniz. Bunlar mevcut `site_settings.about_items`
-JSON alanında saklanır; yeni SQL migration veya tablo/kolon gerekmez.
+JSON alanında saklanır; yeni SQL migration veya tablo/kolon gerekmez. Bağımsız Hakkımızda sayfaları her SEO derlemesinde
+5 dilde oluşturulur; ana sayfa menüsü ve alt bilgi ilgili dildeki Hakkımızda sayfasına gider.
