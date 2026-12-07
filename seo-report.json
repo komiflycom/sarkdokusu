@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-07T14:49:15.071Z",
+  "site": "https://www.sarkdokusu.com",
+  "products": 3,
+  "product_pages": 15,
+  "pages_per_language": {
+    "tr": 3,
+    "en": 3,
+    "ar": 3,
+    "de": 3,
+    "fr": 3
+  },
+  "categories_total": 1,
+  "category_pages": 5,
+  "category_pages_per_language": {
+    "tr": 1,
+    "en": 1,
+    "ar": 1,
+    "de": 1,
+    "fr": 1
+  },
+  "empty_categories_skipped": [],
+  "sitemap_urls": 25,
+  "missing_stored_seo_title": 14,
+  "missing_stored_seo_description": 14,
+  "missing_translation_products": {
+    "tr": 0,
+    "en": 2,
+    "ar": 2,
+    "de": 2,
+    "fr": 2
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -20,9 +20,14 @@ node build-seo.js
 Ürünü olmayan kategori için sayfa üretilmez; ilk ürün eklenince otomatik oluşur.
 
 ### Otomatik yayın
-`.github/workflows/seo-build.yml` her 30 dakikada bir (ve her push'ta) `node build-seo.js` çalıştırıp
-siteyi yeniden yayınlar. Yani panelden ürün/kategori ekledikten sonra elle bir şey yapmanız gerekmez.
-Anında yenilemek için GitHub > Actions > seo-build > **Run workflow**.
+`.github/workflows/seo-build.yml` her 30 dakikada bir (ve `main` dalına kaynak kodu gönderildiğinde)
+`node build-seo.js` çalıştırır ve yeni `dist/` dosyalarını depoya kaydeder. GitHub ile bağlı Vercel
+projesinde Framework Preset `Other`, **Build Command** `node build-seo.js` ve **Output Directory**
+`dist` olmalıdır. `dist/` değişince Vercel yeni dağıtımı başlatır ve sayfaları tekrar üretir.
+İsterseniz Vercel'de bir Deploy Hook oluşturup GitHub deposunda
+`Settings → Secrets and variables → Actions` bölümüne `VERCEL_DEPLOY_HOOK_URL` adıyla ekleyin.
+Ürün ekleme sonrası otomatik tarama en geç yaklaşık 30 dakika içinde güncellenir. Anında yenilemek
+için GitHub → Actions → **SEO sayfalarını güncelle** → **Run workflow**.
 
 ### Google'da `site:sarkdokusu.com` kontrolü
 Google'ın yeni sayfaları dizine alması günler sürebilir; hızlandırmak için Search Console'da
@@ -33,3 +38,9 @@ Alan adı farklıysa: `SITE_URL=https://alanadiniz.com node build-seo.js`
 
 ## Ana sayfa Hero görseli
 Yönetici panelinde **Site Ayarları → Hero Bölümü** sekmesini açın. 1920 × 800 px yatay JPG, PNG veya WebP görsel seçin; önizlemenin ardından **Arka planı kaydet** düğmesine basın. Görsel `site-assets` Supabase Storage alanına yüklenir ve `site_settings.about_items` içinde `type: hero_background` kaydı olarak saklanır. Supabase Storage bucket ve RLS/yükleme izinleri mevcut kurulumda yönetici yüklemelerine izin vermelidir.
+
+## Hakkımızda: firma videosu ve konumu
+
+Yönetici paneli → Hakkımızda → Ana Hakkımızda Hikâyesi alanında YouTube/Vimeo video bağlantısını
+ve Google Maps/Apple Haritalar konum bağlantısını girebilirsiniz. Bunlar mevcut `site_settings.about_items`
+JSON alanında saklanır; yeni SQL migration veya tablo/kolon gerekmez.

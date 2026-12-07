@@ -229,6 +229,40 @@ const cName = (c, l) => (typeof c['name_' + l] === 'string' && c['name_' + l].tr
 const cSlug = (c, l) => slugify(c['slug_' + l]) || slugify(c['name_' + l]) || slugify(c.name_en) || slugify(c.name_tr || c.name) || 'kategori';
 const sameId = (a, b) => a !== null && a !== undefined && b !== null && b !== undefined && String(a) === String(b);
 
+function safeHttpUrl(value) {
+  try { const u = new URL(String(value || '').trim()); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : ''; }
+  catch (e) { return ''; }
+}
+function videoEmbedUrl(value) {
+  const raw = safeHttpUrl(value); if (!raw) return '';
+  try {
+    const u = new URL(raw), host = u.hostname.toLowerCase(); let id = '';
+    if (host === 'youtu.be' || host.endsWith('.youtu.be')) id = u.pathname.split('/').filter(Boolean)[0] || '';
+    else if (host.includes('youtube.com')) id = u.searchParams.get('v') || ((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/) || [])[1] || '');
+    else if (host.includes('vimeo.com')) { id = (u.pathname.match(/\/(?:video\/)?(\d+)/) || [])[1] || ''; if (id) return 'https://player.vimeo.com/video/' + id; }
+    if (id && /^[A-Za-z0-9_-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id;
+  } catch (e) {}
+  return '';
+}
+function aboutStoryHtml(items, lang) {
+  const story = (items || []).find((it) => it && it.type === 'story');
+  if (!story) return '';
+  const title = story['title_' + lang] || story.title_tr || '';
+  const desc = story['desc_' + lang] || story.desc_tr || '';
+  if (!title && !desc) return '';
+  const kicker = lang === 'tr' ? 'ŞARK DOKUSU’NUN HİKÂYESİ' : lang === 'ar' ? 'حكاية ŞARK DOKUSU' : lang === 'de' ? 'DIE GESCHICHTE VON ŞARK DOKUSU' : lang === 'fr' ? 'L’HISTOIRE DE ŞARK DOKUSU' : 'THE STORY OF ŞARK DOKUSU';
+  return '<section id="about-story-content" class="about-story-content"><div class="wrap about-story-inner"><p class="about-story-kicker">' + esc(kicker) + '</p>' + (title ? '<h2>' + esc(title) + '</h2>' : '') + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div></section>';
+}
+function companyMediaHtml(items, lang) {
+  const story = (items || []).find((it) => it && it.type === 'story'); if (!story) return '';
+  const video = videoEmbedUrl(story.video_url), map = safeHttpUrl(story.location_url); if (!video && !map) return '';
+  const title = lang === 'en' ? 'Visit our store' : lang === 'ar' ? 'زيارة متجرنا' : lang === 'de' ? 'Besuchen Sie unser Geschäft' : lang === 'fr' ? 'Visitez notre boutique' : 'Mağazamızı Tanıyın';
+  const mapText = lang === 'en' ? 'View our location on the map' : lang === 'ar' ? 'عرض موقعنا على الخريطة' : lang === 'de' ? 'Standort auf der Karte anzeigen' : lang === 'fr' ? 'Voir notre emplacement sur la carte' : 'Firma Konumunu Haritada Gör';
+  return '<section id="company-media-section" class="company-media-section"><div class="wrap company-media-inner">' +
+    (video ? '<h2>' + esc(title) + '</h2><div class="company-video-frame"><iframe src="' + esc(video) + '" title="Firma ve mağaza tanıtım videosu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' : '') +
+    (map ? '<a class="btn company-map-link" href="' + esc(map) + '" target="_blank" rel="noopener noreferrer">' + esc(mapText) + '</a>' : '') + '</div></section>';
+}
+
 function socials(settings) {
   const out = [];
   const add = (v, base) => { if (!v) return; v = String(v).trim(); if (/^https?:\/\//i.test(v)) out.push(v); else if (base) out.push(base + v.replace(/^@/, '')); };
@@ -327,7 +361,7 @@ function socials(settings) {
     let items = settings.about_items;
     try { if (typeof items === 'string') items = JSON.parse(items); } catch (e) { items = null; }
     if (Array.isArray(items) && items.length) {
-      const cards = items.map((it, i) => {
+      const cards = items.filter((it) => !it || it.type !== 'story' && it.type !== 'hero_background').map((it, i) => {
         const t = it['title_' + lang] || it.title_tr || '', d = it['desc_' + lang] || it.desc_tr || '';
         if (!t && !d) return '';
         return '<div class="trust-item"><span class="ti-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
@@ -343,7 +377,8 @@ function socials(settings) {
       (catLinks ? '<h2 id="seo-categories-h">' + esc(dict['cat.menu']) + '</h2><ul class="seo-links seo-cat-links">' + catLinks + '</ul>' : '') +
       (links ? '<h2 id="seo-products-h" style="margin-top:28px">' + esc(dict['catalog.title']) + '</h2><ul class="seo-links">' + links + '</ul>' : '') +
       langNav(lang, homeAlt) + '</div></section>';
-    html = html.replace('</main>', seoSection + '\n  </main>');
+    html = html.replace(/(<section class=\"trust\" id=\"hakkimizda\")/, aboutStoryHtml(items, lang) + '$1');
+    html = html.replace('</main>', companyMediaHtml(items, lang) + seoSection + '\n  </main>');
 
     const title = dict['page.title'].replace(/Şark Dokusu/g, brand);
     const ld = [

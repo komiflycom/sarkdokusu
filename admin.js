@@ -1492,7 +1492,19 @@
       di.addEventListener('input', function(){ item['desc_'+aboutLang] = di.value; });
       if (aboutLang==='ar') di.dir='rtl';
       df.appendChild(di); block.appendChild(df);
-      if (item.type!=='story') {
+      if (item.type==='story') {
+        var mediaHead=document.createElement('h3'); mediaHead.className='about-item-head'; mediaHead.textContent='Firma tanıtım videosu ve konumu'; block.appendChild(mediaHead);
+        var vf=document.createElement('div'); vf.className='field';
+        var vl=document.createElement('label'); vl.textContent='Firma / mağaza tanıtım videosu bağlantısı'; vf.appendChild(vl);
+        var vi=document.createElement('input'); vi.className='input'; vi.type='url'; vi.maxLength=500; vi.placeholder='https://www.youtube.com/watch?v=...'; vi.value=item.video_url||'';
+        vi.addEventListener('input',function(){ item.video_url=vi.value.trim(); }); vf.appendChild(vi); block.appendChild(vf);
+        var vh=document.createElement('p'); vh.className='hint'; vh.textContent='YouTube veya Vimeo bağlantısı girin. Video, Hakkımızda bölümünde oynatılabilir.'; block.appendChild(vh);
+        var mf=document.createElement('div'); mf.className='field';
+        var ml=document.createElement('label'); ml.textContent='Firma konum bağlantısı (Google Maps veya Apple Haritalar)'; mf.appendChild(ml);
+        var mi=document.createElement('input'); mi.className='input'; mi.type='url'; mi.maxLength=1000; mi.placeholder='https://maps.google.com/... veya https://maps.apple.com/...'; mi.value=item.location_url||'';
+        mi.addEventListener('input',function(){ item.location_url=mi.value.trim(); }); mf.appendChild(mi); block.appendChild(mf);
+        var mh=document.createElement('p'); mh.className='hint'; mh.textContent='Ziyaretçiler bu bağlantıya dokunarak firmanızın konumunu telefonlarında Google Haritalar veya Apple Haritalar ile açabilir.'; block.appendChild(mh);
+      } else {
         var rm = document.createElement('button'); rm.type='button'; rm.className='btn btn-outline btn-sm';
         rm.textContent='Bu maddeyi kaldır';
         rm.addEventListener('click', function(){ aboutItems.splice(idx,1); renderAboutView(); });
@@ -1509,6 +1521,12 @@
     if (e) e.preventDefault();
     /* Türkçe başlık ve açıklaması boş olan maddeler kaydedilmez */
     var items = aboutItems.filter(function(it){ return it.type==='story' || (it.title_tr||'').trim() || (it.desc_tr||'').trim(); });
+    items.forEach(function(it){
+      if (it.type==='story') {
+        it.video_url=String(it.video_url||'').trim();
+        it.location_url=String(it.location_url||'').trim();
+      }
+    });
     var heroItem = getHeroBackgroundItem(); if (heroItem && heroItem.image_url) items.push(heroItem);
     var btn = els.aboutSaveBtn; if (btn) btn.disabled=true;
     upsertSettings({about_items: items, updated_at:new Date().toISOString()})

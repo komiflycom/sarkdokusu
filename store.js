@@ -287,6 +287,43 @@
     if (hero && hero.parentNode) hero.parentNode.insertBefore(banner, hero.nextSibling);
     else { var main=document.querySelector('main'); if (main) main.insertBefore(banner, main.firstChild); }
   }
+  function safeExternalUrl(value){
+    try { var u=new URL(String(value||''),location.href); return (u.protocol==='https:'||u.protocol==='http:')?u.href:''; }
+    catch(e){ return ''; }
+  }
+  function videoEmbedUrl(value){
+    var raw=safeExternalUrl(value); if(!raw) return '';
+    try {
+      var u=new URL(raw), host=u.hostname.toLowerCase(), id='';
+      if(host==='youtu.be'||host.endsWith('.youtu.be')) id=u.pathname.split('/').filter(Boolean)[0]||'';
+      else if(host.indexOf('youtube.com')>-1) id=u.searchParams.get('v')||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||'');
+      else if(host.indexOf('vimeo.com')>-1){ id=(u.pathname.match(/\/(?:video\/)?(\d+)/)||[])[1]||''; if(id) return 'https://player.vimeo.com/video/'+id; }
+      if(id&&/^[A-Za-z0-9_-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/'+id;
+    } catch(e){}
+    return '';
+  }
+  function renderCompanyMedia(items, lang){
+    var old=document.getElementById('company-media-section'); if(old) old.remove();
+    var story=items.find(function(it){return it&&it.type==='story';}); if(!story) return;
+    var video=videoEmbedUrl(story.video_url), map=safeExternalUrl(story.location_url);
+    if(!video&&!map) return;
+    var section=document.createElement('section'); section.id='company-media-section'; section.className='company-media-section';
+    var wrap=document.createElement('div'); wrap.className='wrap company-media-inner';
+    if(video){
+      var vh=document.createElement('h2'); vh.textContent=lang==='en'?'Visit our store':lang==='ar'?'زيارة متجرنا':lang==='de'?'Besuchen Sie unser Geschäft':lang==='fr'?'Visitez notre boutique':'Mağazamızı Tanıyın'; wrap.appendChild(vh);
+      var frameBox=document.createElement('div'); frameBox.className='company-video-frame';
+      var frame=document.createElement('iframe'); frame.src=video; frame.title='Firma ve mağaza tanıtım videosu'; frame.loading='lazy'; frame.referrerPolicy='strict-origin-when-cross-origin'; frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; frame.allowFullscreen=true; frameBox.appendChild(frame); wrap.appendChild(frameBox);
+    }
+    if(map){
+      var a=document.createElement('a'); a.className='btn company-map-link'; a.href=map; a.target='_blank'; a.rel='noopener noreferrer';
+      a.textContent=lang==='en'?'View our location on the map':lang==='ar'?'عرض موقعنا على الخريطة':lang==='de'?'Standort auf der Karte anzeigen':lang==='fr'?'Voir notre emplacement sur la carte':'Firma Konumunu Haritada Gör'; wrap.appendChild(a);
+    }
+    section.appendChild(wrap);
+    var trust=document.querySelector('.trust');
+    if(trust&&trust.parentNode) trust.parentNode.insertBefore(section,trust.nextSibling);
+    else { var main=document.querySelector('main'); if(main) main.appendChild(section); }
+  }
+
   function renderTrustItems(){
     var container = document.querySelector('.trust-grid');
     if (!container) return;
@@ -327,6 +364,7 @@
       div.appendChild(mark); div.appendChild(body);
       container.appendChild(div);
     });
+    renderCompanyMedia(items,l);
   }
 
   /* ---- Ürün kartı ---- */

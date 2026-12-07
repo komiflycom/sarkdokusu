@@ -664,3 +664,12 @@ body { background: #f6f2e9; color: #26352c; }
 }
 .products-load-more:hover { background: #f7f3ec; border-color: #8b7759; }
 .products-load-more:focus-visible { outline: 2px solid #8b7759; outline-offset: 3px; }
+
+
+/* Firma tanıtım videosu ve harita bağlantısı */
+.company-media-section{padding:clamp(28px,5vw,64px) 0;background:var(--surface,#f7f3ec)}
+.company-media-inner{display:grid;gap:18px;justify-items:center;text-align:center}
+.company-media-inner h2{margin:0;font-family:var(--font-display,Georgia,serif);font-size:clamp(1.7rem,3vw,2.5rem)}
+.company-video-frame{width:min(100%,900px);aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#111;box-shadow:0 12px 36px rgba(0,0,0,.12)}
+.company-video-frame iframe{display:block;width:100%;height:100%;border:0}
+.company-map-link{margin-top:4px}
