@@ -404,6 +404,18 @@
     }
   }
 
+  /* Ürün sayfası adresleri (build-seo.js üretir). Yoksa/yeni ürünse pencere (modal) açılır. */
+  var PRODUCT_URLS=null;
+  try { fetch('/product-urls.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ PRODUCT_URLS=j; }).catch(function(){}); } catch(e){}
+  function goProductPage(product){
+    try {
+      var m=PRODUCT_URLS&&product&&PRODUCT_URLS[product.id];
+      var p=m&&(m[curLang()]||m.tr);
+      if (p){ location.href=p; return true; }
+    } catch(e){}
+    return false;
+  }
+
   function buildProductCard(product){
     var li=document.createElement('li'); li.className='product-card';
     var name=getProdName(product), desc=getProdDesc(product);
@@ -459,11 +471,13 @@
     media.style.cursor='zoom-in';
     media.addEventListener('click',function(e){
       if (e.target && e.target.closest && e.target.closest('.card-fav')) return;
+      if (goProductPage(product)) return;
       openProductDetail(product);
     });
     li.appendChild(media);
     var body=document.createElement('div'); body.className='card-body';
     var title=document.createElement('h3'); title.className='card-title'; title.textContent=name||t('product.unnamed'); body.appendChild(title);
+    title.style.cursor='pointer'; title.addEventListener('click',function(){ if (!goProductPage(product)) openProductDetail(product); });
     if (desc){ var d=document.createElement('p'); d.className='card-desc'; d.textContent=String(desc); body.appendChild(d); }
     var foot=document.createElement('div'); foot.className='card-foot';
     var priceRow=document.createElement('div'); priceRow.className='price-row';

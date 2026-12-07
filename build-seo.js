@@ -362,6 +362,9 @@ function socials(settings) {
   });
   sitemap.push(smEntry(homeAlt, today, '1.0', 'weekly'));
 
+  /* Mağaza (store.js) kart tıklamasında doğru ürün adresine gitsin diye: ürün id -> dil -> yol */
+  write('product-urls.json', JSON.stringify(ppath));
+
   /* ===== Ürün sayfaları ===== */
   const pageRecords = [];
   products.forEach((p) => {
