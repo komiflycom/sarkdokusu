@@ -69,6 +69,7 @@ const RETURN_DAYS = parseInt(process.env.RETURN_DAYS || '14', 10);          // i
 const REFUND_DAYS = parseInt(process.env.REFUND_DAYS || '14', 10);          // ödeme iadesi süresi (gün)
 const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (örn. TRY)
 const FEED_PRICE_RATE = parseFloat(process.env.FEED_PRICE_RATE || '1') || 1; // siteyi USD tutup feed'i TRY yapmak için kur (örn. 35.5): feed fiyatı = site fiyatı × kur
+const FEED_INCLUDE_HIDDEN_PRICE = process.env.FEED_INCLUDE_HIDDEN_PRICE !== '0';  // fiyatı gizli ürünler de feed'e girsin (varsayılan: evet)
 const FEED_SHIP_COUNTRY = process.env.FEED_SHIP_COUNTRY || 'TR';            // kargo ülkesi (ISO kodu)
 const FEED_SHIP_SERVICE = process.env.FEED_SHIP_SERVICE || 'Standart';      // kargo hizmeti adı
 const FEED_SHIP_PRICE = parseFloat(process.env.FEED_SHIP_PRICE || '0') || 0; // kargo ücreti (feed para biriminde; 0 = ücretsiz)                   // feed para birimi (Merchant hedef ülkesiyle uyumlu olmalı)
@@ -761,7 +762,10 @@ function socials(settings) {
     products.forEach((p) => {
       if (!ppath[p.id][lang]) return;
       const price = Number(p.price), gallery = productImageList(cfg, p), name = pName(p, lang, DICT);
-      if (p.show_price === false || p.price === '' || p.price === null || p.price === undefined || !isFinite(price) || price <= 0) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat yok/gizli)'); return; }
+      /* Fiyatı sitede gizli ürünler de (kayıtlı bir fiyatı varsa) feed'e girer. Kapatmak için: FEED_INCLUDE_HIDDEN_PRICE=0 */
+      const hiddenOk = FEED_INCLUDE_HIDDEN_PRICE || p.show_price !== false;
+      if (p.price === '' || p.price === null || p.price === undefined || !isFinite(price) || price <= 0) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat girilmemiş veya 0)'); return; }
+      if (!hiddenOk) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat gizli)'); return; }
       if (!gallery.length) { if (lang === 'tr') feedSkipped.push(name + ' (görsel yok)'); return; }
       const stock = Number(p.stock), outOfStock = p.stock !== null && p.stock !== undefined && p.stock !== '' && isFinite(stock) && stock <= 0;
       const plain = String(pDesc(p, lang) || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
