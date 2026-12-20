@@ -67,7 +67,11 @@ const aboutPath = (l) => ({ tr: '/hakkimizda/', en: '/en/about/', ar: '/ar/about
 const returnPath = (l) => ({ tr: '/iade-politikasi/', en: '/en/return-policy/', ar: '/ar/return-policy/', de: '/de/rueckgabe/', fr: '/fr/politique-de-retour/' })[l];
 const RETURN_DAYS = parseInt(process.env.RETURN_DAYS || '14', 10);          // iade/cayma süresi (gün)
 const REFUND_DAYS = parseInt(process.env.REFUND_DAYS || '14', 10);          // ödeme iadesi süresi (gün)
-const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (Merchant hedef ülkesiyle uyumlu olmalı)
+const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (örn. TRY)
+const FEED_PRICE_RATE = parseFloat(process.env.FEED_PRICE_RATE || '1') || 1; // siteyi USD tutup feed'i TRY yapmak için kur (örn. 35.5): feed fiyatı = site fiyatı × kur
+const FEED_SHIP_COUNTRY = process.env.FEED_SHIP_COUNTRY || 'TR';            // kargo ülkesi (ISO kodu)
+const FEED_SHIP_SERVICE = process.env.FEED_SHIP_SERVICE || 'Standart';      // kargo hizmeti adı
+const FEED_SHIP_PRICE = parseFloat(process.env.FEED_SHIP_PRICE || '0') || 0; // kargo ücreti (feed para biriminde; 0 = ücretsiz)                   // feed para birimi (Merchant hedef ülkesiyle uyumlu olmalı)
 const url = (p) => SITE + p;
 
 function slugify(s) {
@@ -712,6 +716,7 @@ function socials(settings) {
       if (!gallery.length) { if (lang === 'tr') feedSkipped.push(name + ' (görsel yok)'); return; }
       const stock = Number(p.stock), outOfStock = p.stock !== null && p.stock !== undefined && p.stock !== '' && isFinite(stock) && stock <= 0;
       const plain = String(pDesc(p, lang) || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const gtin = (String(p.gtin || p.barcode || p.barkod || '').replace(/\D/g, '').match(/^(\d{8}|\d{12,14})$/) || [])[1] || '';
       const catObj = cats[p.category_id] || null;
       const ptype = catObj ? catPathOf(catObj).map((c) => cName(c, lang)).join(' > ') : String(p.category || '');
       items.push('    <item>\n' +
@@ -722,10 +727,11 @@ function socials(settings) {
         '      <g:image_link>' + xmlEsc(gallery[0]) + '</g:image_link>\n' +
         gallery.slice(1, 10).map((g) => '      <g:additional_image_link>' + xmlEsc(g) + '</g:additional_image_link>\n').join('') +
         '      <g:availability>' + (outOfStock ? 'out_of_stock' : 'in_stock') + '</g:availability>\n' +
-        '      <g:price>' + price.toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n' +
+        '      <g:price>' + (price * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n' +
+        '      <g:shipping>\n        <g:country>' + xmlEsc(FEED_SHIP_COUNTRY) + '</g:country>\n        <g:service>' + xmlEsc(FEED_SHIP_SERVICE) + '</g:service>\n        <g:price>' + FEED_SHIP_PRICE.toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n      </g:shipping>\n' +
         '      <g:condition>new</g:condition>\n' +
         '      <g:brand>' + xmlEsc(brand) + '</g:brand>\n' +
-        '      <g:identifier_exists>no</g:identifier_exists>\n' +
+        (gtin ? '      <g:gtin>' + gtin + '</g:gtin>\n' : '      <g:identifier_exists>no</g:identifier_exists>\n') +
         (ptype ? '      <g:product_type>' + xmlEsc(ptype) + '</g:product_type>\n' : '') +
         '    </item>');
     });
