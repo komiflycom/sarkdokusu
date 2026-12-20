@@ -32,7 +32,43 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NL</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -50,7 +86,133 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>IE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AU</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>IT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>ES</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NO</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DK</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -96,7 +258,43 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NL</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -114,7 +312,133 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>IE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AU</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>IT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>ES</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NO</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DK</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -160,7 +484,43 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NL</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -178,7 +538,133 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>IE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AU</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>IT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>ES</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NO</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DK</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -224,7 +710,43 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NL</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -242,7 +764,133 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>IE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AU</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>IT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>ES</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NO</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DK</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -288,7 +936,43 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>AT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NL</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
@@ -306,7 +990,133 @@
         <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:shipping>
+        <g:country>IE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
         <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AU</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>IT</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>ES</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>NO</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DK</g:country>
         <g:service>Standart</g:service>
         <g:price>25.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
