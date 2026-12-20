@@ -1675,7 +1675,8 @@
     }
     host.appendChild(box);
   }
-  function buildVideoControls(block, item){
+  function buildVideoControls(block, item, opts){
+    var uid = (opts && opts.uid) ? '-'+opts.uid : '';
     var head = document.createElement('h3'); head.className='about-item-head'; head.textContent='Video dosyası yükle (isteğe bağlı)'; block.appendChild(head);
     var uf = document.createElement('div'); uf.className='field';
     var fi = document.createElement('input'); fi.type='file'; fi.className='input'; fi.accept='video/mp4,video/webm';
@@ -1723,12 +1724,12 @@
     }
     select('Video hizalaması','video_align',[['left','Sola'],['center','Ortada'],['right','Sağa']], o.align);
     select('Video oranı (şekli)','video_ratio',[['auto','Videonun kendi oranı (dosya) / 16:9 (YouTube)'],['16:9','Yatay 16:9'],['4:3','Yatay 4:3'],['1:1','Kare 1:1'],['9:16','Dikey 9:16 (telefon videosu)']], o.ratio);
-    select('Videonun Hakkımızda sayfasındaki yeri','video_placement',[['top','Hikâye metninin üstünde'],['middle','Hikâye metninin altında, kartların üstünde'],['bottom','Sayfanın en altında']], o.placement,
+    if (!(opts && opts.extra)) select('Videonun Hakkımızda sayfasındaki yeri','video_placement',[['top','Hikâye metninin üstünde'],['middle','Hikâye metninin altında, kartların üstünde'],['bottom','Sayfanın en altında']], o.placement,
       'Video, 5 dildeki Hakkımızda sayfalarında (/hakkimizda/, /en/about/ …) gösterilir.');
     var ap = document.createElement('div'); ap.className='check-row';
-    var ac = document.createElement('input'); ac.type='checkbox'; ac.id='about-video-autoplay'; ac.checked = o.autoplay;
+    var ac = document.createElement('input'); ac.type='checkbox'; ac.id='about-video-autoplay'+uid; ac.checked = o.autoplay;
     ac.addEventListener('change', function(){ item.video_autoplay = ac.checked; });
-    var al = document.createElement('label'); al.setAttribute('for','about-video-autoplay'); al.textContent = 'Otomatik oynat (sessiz, döngülü — yalnızca yüklenen dosyada)';
+    var al = document.createElement('label'); al.setAttribute('for','about-video-autoplay'+uid); al.textContent = 'Otomatik oynat (sessiz, döngülü — yalnızca yüklenen dosyada)';
     ap.appendChild(ac); ap.appendChild(al); block.appendChild(ap);
     refresh();
   }
@@ -1771,6 +1772,23 @@
         vi.addEventListener('input',function(){ item.video_url=vi.value.trim(); }); vf.appendChild(vi); block.appendChild(vf);
         var vh=document.createElement('p'); vh.className='hint'; vh.textContent='YouTube veya Vimeo bağlantısı girin. Aşağıdan video dosyası da yükleyebilirsiniz; dosya yüklüyse o kullanılır.'; block.appendChild(vh);
         buildVideoControls(block, item);
+        var exHead=document.createElement('h3'); exHead.className='about-item-head'; exHead.textContent='Ek videolar (istediğiniz kadar ekleyebilirsiniz)'; block.appendChild(exHead);
+        if (!Array.isArray(item.videos)) item.videos=[];
+        item.videos.forEach(function(xv, xi){
+          var sub=document.createElement('div'); sub.className='about-item-block'; sub.style.margin='10px 0';
+          var sh=document.createElement('div'); sh.className='about-item-head'; sh.textContent='Ek video '+(xi+1); sub.appendChild(sh);
+          var xf=document.createElement('div'); xf.className='field';
+          var xl=document.createElement('label'); xl.textContent='YouTube / Vimeo bağlantısı'; xf.appendChild(xl);
+          var xin=document.createElement('input'); xin.className='input'; xin.type='url'; xin.maxLength=500; xin.placeholder='https://www.youtube.com/watch?v=...'; xin.value=xv.video_url||'';
+          xin.addEventListener('input',function(){ xv.video_url=xin.value.trim(); }); xf.appendChild(xin); sub.appendChild(xf);
+          buildVideoControls(sub, xv, {extra:true, uid:'x'+xi});
+          var xr=document.createElement('button'); xr.type='button'; xr.className='btn btn-outline btn-sm'; xr.textContent='Bu videoyu sil';
+          xr.addEventListener('click', function(){ if (xv.video_file) videoRemovals.push(xv.video_file); item.videos.splice(xi,1); renderAboutView(); });
+          sub.appendChild(xr); block.appendChild(sub);
+        });
+        var xa=document.createElement('button'); xa.type='button'; xa.className='btn btn-outline btn-sm'; xa.textContent='+ Video ekle'; xa.style.margin='6px 0 14px';
+        xa.addEventListener('click', function(){ item.videos.push({}); renderAboutView(); });
+        block.appendChild(xa);
         var mf=document.createElement('div'); mf.className='field';
         var ml=document.createElement('label'); ml.textContent='Firma konum bağlantısı (Google Maps veya Apple Haritalar)'; mf.appendChild(ml);
         var mi=document.createElement('input'); mi.className='input'; mi.type='url'; mi.maxLength=1000; mi.placeholder='https://maps.google.com/... veya https://maps.apple.com/...'; mi.value=item.location_url||'';
@@ -1801,6 +1819,12 @@
         it.video_width=vo.w; it.video_align=vo.align; it.video_ratio=vo.ratio; it.video_placement=vo.placement; it.video_autoplay=vo.autoplay;
         it.video_file=String(it.video_file||'').trim();
         if (!it.video_file) delete it.video_file;
+        it.videos = (Array.isArray(it.videos) ? it.videos : []).filter(function(x){ return x && (String(x.video_url||'').trim() || String(x.video_file||'').trim()); }).map(function(x){
+          var xo=videoOptsOf(x), o2={ video_url:String(x.video_url||'').trim(), video_width:xo.w, video_align:xo.align, video_ratio:xo.ratio, video_autoplay:xo.autoplay };
+          if (String(x.video_file||'').trim()) o2.video_file=String(x.video_file).trim();
+          return o2;
+        });
+        if (!it.videos.length) delete it.videos;
       }
     });
     var heroItem = getHeroBackgroundItem(); if (heroItem && heroItem.image_url) items.push(heroItem);
@@ -1809,7 +1833,7 @@
       .then(function(res){
         if (res.error) throw res.error;
         toast('Hakkımızda içeriği kaydedildi.','success');
-        var keep = {}; items.forEach(function(it){ if (it && it.video_file) keep[it.video_file]=1; });
+        var keep = {}; items.forEach(function(it){ if (it && it.video_file) keep[it.video_file]=1; (it && it.videos || []).forEach(function(x){ if (x && x.video_file) keep[x.video_file]=1; }); });
         var drop = videoRemovals.filter(function(p){ return p && !keep[p]; }); videoRemovals = [];
         if (drop.length) sb.storage.from(ASSETS_BUCKET).remove(drop.map(function(p){ return String(p).replace(/^\/+/,''); })).then(function(){},function(){});
         return loadSettings();
