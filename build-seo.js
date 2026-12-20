@@ -106,17 +106,40 @@ function readConfig() {
 
 async function loadData(cfg) {
   if (process.env.SEO_DATA_FILE) return JSON.parse(fs.readFileSync(process.env.SEO_DATA_FILE, 'utf8'));
-  const headers = { apikey: cfg.supabaseKey, Authorization: 'Bearer ' + cfg.supabaseKey };
-  const get = async (q) => {
+  if (!cfg.supabaseUrl || !cfg.supabaseKey) throw new Error('Supabase URL/anon anahtarı config.js içinde bulunamadı.');
+  const headers = {
+    apikey: cfg.supabaseKey,
+    Authorization: 'Bearer ' + cfg.supabaseKey,
+    'Range-Unit': 'items'
+  };
+  const PAGE_SIZE = 1000;
+  const getAll = async (q) => {
+    const rows = [];
+    for (let start = 0; ; start += PAGE_SIZE) {
+      const pageHeaders = { ...headers, Range: start + '-' + (start + PAGE_SIZE - 1) };
+      const r = await fetch(cfg.supabaseUrl + '/rest/v1/' + q, { headers: pageHeaders });
+      if (!r.ok) throw new Error(q + ' → HTTP ' + r.status);
+      const page = await r.json();
+      if (!Array.isArray(page)) throw new Error(q + ' → Supabase yanıtı liste değil.');
+      rows.push(...page);
+      if (page.length < PAGE_SIZE) break;
+    }
+    return rows;
+  };
+  const getOne = async (q) => {
     const r = await fetch(cfg.supabaseUrl + '/rest/v1/' + q, { headers });
     if (!r.ok) throw new Error(q + ' → HTTP ' + r.status);
     return r.json();
   };
-  const out = { products: [], categories: [], settings: {} };
-  try { out.products = await get('products?select=*&active=eq.true&order=created_at.desc'); } catch (e) { console.warn('! Ürünler alınamadı:', e.message); }
-  try { out.categories = await get('categories?select=*'); } catch (e) { console.warn('! Kategoriler alınamadı:', e.message); }
-  try { out.settings = (await get('site_settings?select=*&id=eq.1'))[0] || {}; } catch (e) { console.warn('! Site ayarları alınamadı:', e.message); }
-  return out;
+
+  // Ürün/kategori sorgusu başarısızsa boş sitemap üretip yayına alma.
+  const products = await getAll('products?select=*&active=eq.true&order=created_at.desc');
+  const categories = await getAll('categories?select=*');
+  if (!products.length) throw new Error('Aktif ürün bulunamadı. Güvenlik için sitemap üretimi durduruldu; Supabase products tablosunu ve active alanını kontrol edin.');
+  let settings = {};
+  try { settings = (await getOne('site_settings?select=*&id=eq.1'))[0] || {}; }
+  catch (e) { console.warn('! Site ayarları alınamadı (varsayılanlar kullanılacak):', e.message); }
+  return { products, categories, settings };
 }
 
 /* ---------- şablon çevirisi (data-i18n) ---------- */

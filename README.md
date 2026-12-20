@@ -21,13 +21,13 @@ node build-seo.js
 Ürünü olmayan kategori için sayfa üretilmez; ilk ürün eklenince otomatik oluşur.
 
 ### Otomatik yayın
-`.github/workflows/seo-build.yml` her 30 dakikada bir (ve `main` dalına kaynak kodu gönderildiğinde)
-`node build-seo.js` çalıştırır ve yeni `dist/` dosyalarını depoya kaydeder. GitHub ile bağlı Vercel
-projesinde Framework Preset `Other`, **Build Command** `node build-seo.js` ve **Output Directory**
-`dist` olmalıdır. `dist/` değişince Vercel yeni dağıtımı başlatır ve sayfaları tekrar üretir.
-İsterseniz Vercel'de bir Deploy Hook oluşturup GitHub deposunda
-`Settings → Secrets and variables → Actions` bölümüne `VERCEL_DEPLOY_HOOK_URL` adıyla ekleyin.
-Ürün ekleme sonrası otomatik tarama en geç yaklaşık 30 dakika içinde güncellenir. Anında yenilemek
+`.github/workflows/seo-build.yml` her 30 dakikada bir, `main` dalındaki kaynak değişikliklerinde
+ve Actions ekranından elle başlatıldığında `node build-seo.js` çalıştırır; yeni `dist/` dosyalarını
+depoya kaydeder. Bu işlem sitemap'i ve statik SEO sayfalarını günceller. Canlı sitenin değişiklikleri
+göstermesi için hosting sağlayıcınızın GitHub deposundaki güncellemeleri otomatik dağıtacak şekilde
+bağlı olması ve `dist/` klasörünü yayınlaması gerekir. Vercel kullanıyorsanız Framework Preset `Other`,
+**Build Command** `node build-seo.js` ve **Output Directory** `dist` olmalıdır.
+Ürün ekleme sonrası otomatik güncelleme en geç yaklaşık 30 dakika içinde tetiklenir. Anında yenilemek
 için GitHub → Actions → **SEO sayfalarını güncelle** → **Run workflow**.
 
 ### Otomatik çeviri + SEO (5 dilde)
