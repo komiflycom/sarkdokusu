@@ -17,11 +17,20 @@
         <g:country>TR</g:country>
         <g:service>Standart</g:service>
         <g:price>0.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Hand Embroidered Jacket Models</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Mustard Yellow</g:color>
+      <g:size>One Size</g:size>
     </item>
     <item>
       <g:id>25</g:id>
@@ -36,11 +45,20 @@
         <g:country>TR</g:country>
         <g:service>Standart</g:service>
         <g:price>0.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Hand Embroidered Jacket Models</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Blue</g:color>
+      <g:size>One Size</g:size>
     </item>
     <item>
       <g:id>24</g:id>
@@ -55,11 +73,20 @@
         <g:country>TR</g:country>
         <g:service>Standart</g:service>
         <g:price>0.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Hand Embroidered Kaftan Models</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Mustard Yellow</g:color>
+      <g:size>One Size</g:size>
     </item>
     <item>
       <g:id>23</g:id>
@@ -74,11 +101,20 @@
         <g:country>TR</g:country>
         <g:service>Standart</g:service>
         <g:price>0.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Hand Embroidered Kaftan Models</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Petrol Blue</g:color>
+      <g:size>One Size</g:size>
     </item>
     <item>
       <g:id>22</g:id>
@@ -93,11 +129,20 @@
         <g:country>TR</g:country>
         <g:service>Standart</g:service>
         <g:price>0.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Hand Embroidered Jacket Models</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Emerald Green</g:color>
+      <g:size>One Size</g:size>
     </item>
   </channel>
 </rss>
