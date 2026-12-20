@@ -1,0 +1,42 @@
+name: SEO sayfalarını güncelle
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "dist/**"
+      - "seo-report.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: SEO sayfalarını, sitemap ve robots.txt üret
+        run: node build-seo.js
+
+      - name: Üretilen dosyaları depoya kaydet
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "SEO sayfalarını ve sitemap'i güncelle"
+          file_pattern: "dist/** seo-report.json"
