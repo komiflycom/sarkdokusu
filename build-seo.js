@@ -70,9 +70,52 @@ const REFUND_DAYS = parseInt(process.env.REFUND_DAYS || '14', 10);          // �
 const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (örn. TRY)
 const FEED_PRICE_RATE = parseFloat(process.env.FEED_PRICE_RATE || '1') || 1; // siteyi USD tutup feed'i TRY yapmak için kur (örn. 35.5): feed fiyatı = site fiyatı × kur
 const FEED_INCLUDE_HIDDEN_PRICE = process.env.FEED_INCLUDE_HIDDEN_PRICE !== '0';  // fiyatı gizli ürünler de feed'e girsin (varsayılan: evet)
-const FEED_SHIP_COUNTRY = process.env.FEED_SHIP_COUNTRY || 'TR';            // kargo ülkesi (ISO kodu)
-const FEED_SHIP_SERVICE = process.env.FEED_SHIP_SERVICE || 'Standart';      // kargo hizmeti adı
-const FEED_SHIP_PRICE = parseFloat(process.env.FEED_SHIP_PRICE || '0') || 0; // kargo ücreti (feed para biriminde; 0 = ücretsiz)                   // feed para birimi (Merchant hedef ülkesiyle uyumlu olmalı)
+/* Kargo: virgülle ayrılmış ülke listesi (ISO kodu). Merchant Center'da hedeflediğiniz HER ülke burada olmalı; kargo yapmadığınız ülkeyi Merchant Center'dan kaldırın. */
+const FEED_SHIP_COUNTRIES = (process.env.FEED_SHIP_COUNTRIES || process.env.FEED_SHIP_COUNTRY || 'TR').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+const FEED_SHIP_HOME = (process.env.FEED_SHIP_HOME || 'TR').toUpperCase();             // yurt içi ülke kodu
+const FEED_SHIP_SERVICE = process.env.FEED_SHIP_SERVICE || 'Standart';                 // kargo hizmeti adı
+const FEED_SHIP_PRICE = parseFloat(process.env.FEED_SHIP_PRICE || '0') || 0;           // yurt içi kargo ücreti (feed para biriminde; 0 = ücretsiz)
+const FEED_SHIP_PRICE_INTL = parseFloat(process.env.FEED_SHIP_PRICE_INTL || process.env.FEED_SHIP_PRICE || '0') || 0; // yurt dışı kargo ücreti
+const FEED_HANDLING_MIN = parseInt(process.env.FEED_HANDLING_MIN || '1', 10), FEED_HANDLING_MAX = parseInt(process.env.FEED_HANDLING_MAX || '3', 10);   // hazırlık süresi (iş günü)
+const FEED_TRANSIT_MIN = parseInt(process.env.FEED_TRANSIT_MIN || '2', 10), FEED_TRANSIT_MAX = parseInt(process.env.FEED_TRANSIT_MAX || '5', 10);       // yurt içi teslimat süresi (iş günü)
+const FEED_TRANSIT_MIN_INTL = parseInt(process.env.FEED_TRANSIT_MIN_INTL || '5', 10), FEED_TRANSIT_MAX_INTL = parseInt(process.env.FEED_TRANSIT_MAX_INTL || '12', 10); // yurt dışı teslimat süresi
+const FEED_SIZE = process.env.FEED_SIZE || 'One Size';                                  // üründe beden alanı yoksa kullanılacak değer
+const FEED_GENDER = process.env.FEED_GENDER || 'female';                                // male | female | unisex
+const FEED_AGE_GROUP = process.env.FEED_AGE_GROUP || 'adult';                           // newborn | infant | toddler | kids | adult
+const FEED_GOOGLE_CATEGORY = process.env.FEED_GOOGLE_CATEGORY || 'Apparel & Accessories > Clothing > Outerwear > Coats & Jackets';
+/* Renk: önce ürünün color/renk alanı, yoksa ürün adından çıkarılır; bulunamazsa 'Çok renkli' */
+const FEED_COLORS = [
+  [/petrol/i, { tr: 'Petrol Mavisi', en: 'Petrol Blue', de: 'Petrolblau', fr: 'Bleu pétrole', ar: 'أزرق بترولي' }],
+  [/z[uü]mr[uü]t|emerald|smaragd|[eé]meraude/i, { tr: 'Zümrüt Yeşili', en: 'Emerald Green', de: 'Smaragdgrün', fr: 'Vert émeraude', ar: 'أخضر زمردي' }],
+  [/hardal|mustard|senf|moutarde/i, { tr: 'Hardal Sarısı', en: 'Mustard Yellow', de: 'Senfgelb', fr: 'Jaune moutarde', ar: 'أصفر خردلي' }],
+  [/lacivert|navy|marine/i, { tr: 'Lacivert', en: 'Navy Blue', de: 'Marineblau', fr: 'Bleu marine', ar: 'كحلي' }],
+  [/bordo|burgundy|bordeaux/i, { tr: 'Bordo', en: 'Burgundy', de: 'Bordeaux', fr: 'Bordeaux', ar: 'عنابي' }],
+  [/k[ıi]rm[ıi]z[ıi]|\bred\b|\brot\b|rouge/i, { tr: 'Kırmızı', en: 'Red', de: 'Rot', fr: 'Rouge', ar: 'أحمر' }],
+  [/siyah|black|schwarz|noir/i, { tr: 'Siyah', en: 'Black', de: 'Schwarz', fr: 'Noir', ar: 'أسود' }],
+  [/beyaz|white|wei(ß|ss)|blanc/i, { tr: 'Beyaz', en: 'White', de: 'Weiß', fr: 'Blanc', ar: 'أبيض' }],
+  [/ye[sş]il|green|gr[uü]n|vert/i, { tr: 'Yeşil', en: 'Green', de: 'Grün', fr: 'Vert', ar: 'أخضر' }],
+  [/pembe|pink|rosa|rose\b/i, { tr: 'Pembe', en: 'Pink', de: 'Rosa', fr: 'Rose', ar: 'وردي' }],
+  [/turuncu|orange/i, { tr: 'Turuncu', en: 'Orange', de: 'Orange', fr: 'Orange', ar: 'برتقالي' }],
+  [/mor\b|purple|violet|lila/i, { tr: 'Mor', en: 'Purple', de: 'Lila', fr: 'Violet', ar: 'بنفسجي' }],
+  [/kahve|brown|braun|marron/i, { tr: 'Kahverengi', en: 'Brown', de: 'Braun', fr: 'Marron', ar: 'بني' }],
+  [/bej|beige/i, { tr: 'Bej', en: 'Beige', de: 'Beige', fr: 'Beige', ar: 'بيج' }],
+  [/gri\b|gray|grey|grau/i, { tr: 'Gri', en: 'Grey', de: 'Grau', fr: 'Gris', ar: 'رمادي' }],
+  [/sar[ıi]\b|yellow|gelb|jaune/i, { tr: 'Sarı', en: 'Yellow', de: 'Gelb', fr: 'Jaune', ar: 'أصفر' }],
+  [/mavi|blue|blau|bleu/i, { tr: 'Mavi', en: 'Blue', de: 'Blau', fr: 'Bleu', ar: 'أزرق' }]
+];
+const FEED_COLOR_FALLBACK = { tr: 'Çok Renkli', en: 'Multicolor', de: 'Mehrfarbig', fr: 'Multicolore', ar: 'متعدد الألوان' };
+const feedColor = (p, lang) => {
+  const own = String(p['color_' + lang] || p.color || p.renk || '').trim();
+  if (own) return own;
+  const txt = [p.name_tr, p.name, p.name_en].filter(Boolean).join(' ');
+  for (const [re, m] of FEED_COLORS) if (re.test(txt)) return m[lang] || m.en;
+  return FEED_COLOR_FALLBACK[lang] || FEED_COLOR_FALLBACK.en;
+};
+const feedSize = (p) => {
+  const raw = p.size || p.sizes || p.beden;
+  const v = Array.isArray(raw) ? raw.join('/') : String(raw || '').trim();
+  return v || FEED_SIZE;
+};
 const url = (p) => SITE + p;
 
 function slugify(s) {
@@ -781,11 +824,16 @@ function socials(settings) {
         gallery.slice(1, 10).map((g) => '      <g:additional_image_link>' + xmlEsc(g) + '</g:additional_image_link>\n').join('') +
         '      <g:availability>' + (outOfStock ? 'out_of_stock' : 'in_stock') + '</g:availability>\n' +
         '      <g:price>' + (price * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n' +
-        '      <g:shipping>\n        <g:country>' + xmlEsc(FEED_SHIP_COUNTRY) + '</g:country>\n        <g:service>' + xmlEsc(FEED_SHIP_SERVICE) + '</g:service>\n        <g:price>' + FEED_SHIP_PRICE.toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n      </g:shipping>\n' +
+        FEED_SHIP_COUNTRIES.map((c) => { const home = c === FEED_SHIP_HOME; return '      <g:shipping>\n        <g:country>' + xmlEsc(c) + '</g:country>\n        <g:service>' + xmlEsc(FEED_SHIP_SERVICE) + '</g:service>\n        <g:price>' + (home ? FEED_SHIP_PRICE : FEED_SHIP_PRICE_INTL).toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n        <g:min_handling_time>' + FEED_HANDLING_MIN + '</g:min_handling_time>\n        <g:max_handling_time>' + FEED_HANDLING_MAX + '</g:max_handling_time>\n        <g:min_transit_time>' + (home ? FEED_TRANSIT_MIN : FEED_TRANSIT_MIN_INTL) + '</g:min_transit_time>\n        <g:max_transit_time>' + (home ? FEED_TRANSIT_MAX : FEED_TRANSIT_MAX_INTL) + '</g:max_transit_time>\n      </g:shipping>\n'; }).join('') +
         '      <g:condition>new</g:condition>\n' +
         '      <g:brand>' + xmlEsc(brand) + '</g:brand>\n' +
         (gtin ? '      <g:gtin>' + gtin + '</g:gtin>\n' : '      <g:identifier_exists>no</g:identifier_exists>\n') +
         (ptype ? '      <g:product_type>' + xmlEsc(ptype) + '</g:product_type>\n' : '') +
+        '      <g:google_product_category>' + xmlEsc(FEED_GOOGLE_CATEGORY) + '</g:google_product_category>\n' +
+        '      <g:gender>' + xmlEsc(String(p.gender || FEED_GENDER)) + '</g:gender>\n' +
+        '      <g:age_group>' + xmlEsc(String(p.age_group || FEED_AGE_GROUP)) + '</g:age_group>\n' +
+        '      <g:color>' + xmlEsc(feedColor(p, lang)) + '</g:color>\n' +
+        '      <g:size>' + xmlEsc(feedSize(p)) + '</g:size>\n' +
         '    </item>');
     });
     const skipNote = (lang === 'tr' && feedSkipped.length) ? '\n  <!-- Feed\'e alınmayan ürünler (Merchant Center fiyat ve görsel ister): ' + feedSkipped.map((x) => String(x).replace(/--+/g, '-').replace(/[<>&]/g, ' ')).join(' | ') + ' -->' : '';
