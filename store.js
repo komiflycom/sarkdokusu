@@ -253,21 +253,20 @@
     renderHeroBackground();
     renderTrustItems();
   }
-  function renderHeroBackground(){
-    var hero=document.querySelector('.hero'); if(!hero) return;
+  /* Yönetici banner fotoğrafı: artık bölümün arka planı DEĞİL; yazının yanında ayrı, temiz bir görsel. */
+  function heroPhotoUrl(){
     var items=(state.settings||{}).about_items;
     try { if(typeof items==='string') items=JSON.parse(items); } catch(e){ items=[]; }
-    if(!Array.isArray(items)) items=[];
+    if(!Array.isArray(items)) return '';
     var item=items.find(function(it){return it&&it.type==='hero_background'&&it.image_url;});
-    if(!item){hero.classList.remove('has-custom-hero-background');hero.style.removeProperty('background-image');hero.style.removeProperty('background-size');hero.style.removeProperty('background-position');hero.style.removeProperty('background-repeat');return;}
-    var url=assetPublicUrl(item.image_url); if(!url) return;
-    // Yönetici tarafından yüklenen hero görselini filtre/gradient olmadan göster.
-    hero.classList.add('has-custom-hero-background');
-    hero.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")';
-    hero.style.backgroundSize='contain';
-    hero.style.backgroundPosition='center center';
-    hero.style.backgroundRepeat='no-repeat';
-    hero.style.backgroundColor='#172c24';
+    return item ? (assetPublicUrl(item.image_url)||'') : '';
+  }
+  function renderHeroBackground(){
+    var hero=document.querySelector('.hero'); if(!hero) return;
+    /* eski sürümden kalan satır içi arka plan stillerini temizle */
+    hero.classList.remove('has-custom-hero-background');
+    ['background-image','background-size','background-position','background-repeat','background-color'].forEach(function(p){ hero.style.removeProperty(p); });
+    renderHeroArt();
   }
 
   function renderBanner(){
@@ -1075,7 +1074,7 @@
     finishInitialRender();
   }
   function renderAll(){
-    renderChips(); renderCatBar(); renderCatStrip(); renderMenu(); renderGrid(); renderShowcase(); renderSidebar(); renderHeroArt(); updateCatalogTitle();
+    renderChips(); renderCatBar(); renderCatStrip(); renderMenu(); renderGrid(); renderShowcase(); renderSidebar(); renderHeroArt(); renderHeroProducts(); updateCatalogTitle();
   }
   function load(){
     visibleProductLimit=PRODUCTS_PER_BATCH;
@@ -1205,10 +1204,45 @@
   }
   function renderHeroArt(){
     var box=byId('hero-art'); if (!box) return;
+    var hero=box.closest('.hero');
     box.textContent='';
-    var picks=state.products.filter(function(p){ return p.image_url; }).slice(0,3);
-    picks.forEach(function(p,i){
-      var f=el('div','ha-card ha-'+(i+1)); fillImg(f, p.image_url, ''); box.appendChild(f);
+    var photo=heroPhotoUrl();
+    if (photo){
+      var im=new Image(); im.alt=''; im.decoding='async'; im.draggable=false; im.src=photo; im.className='hero-photo';
+      im.addEventListener('error',function(){ im.remove(); box.classList.remove('is-photo'); if(hero) hero.classList.remove('has-hero-photo'); });
+      box.appendChild(im); box.classList.add('is-photo'); if(hero) hero.classList.add('has-hero-photo');
+    } else {
+      box.classList.remove('is-photo'); if(hero) hero.classList.remove('has-hero-photo');
+      var picks=state.products.filter(function(p){ return p.image_url; }).slice(0,3);
+      picks.forEach(function(p,i){
+        var f=el('div','ha-card ha-'+(i+1)); fillImg(f, p.image_url, ''); box.appendChild(f);
+      });
+    }
+  }
+  /* Banner altındaki ürün şeridi: stokta olan, fotoğraflı ilk 6 ürün */
+  function renderHeroProducts(){
+    var wrap=byId('hero-products'), rail=byId('hp-rail'); if(!wrap||!rail) return;
+    rail.textContent='';
+    var picks=state.products.filter(function(p){
+      if(!p.image_url) return false;
+      var st=Number(p.stock); return !(p.stock!==null && p.stock!==undefined && p.stock!=='' && isFinite(st) && st<=0);
+    }).slice(0,6);
+    wrap.hidden = picks.length===0;
+    picks.forEach(function(p){
+      var li=el('li','hp-card');
+      var a=el('a','hp-link'); a.href='#koleksiyon';
+      var name=getProdName(p);
+      var m=el('span','hp-media'); fillImg(m, p.image_url, name); a.appendChild(m);
+      var b=el('span','hp-body');
+      b.appendChild(el('span','hp-name',name));
+      var pr=el('span','hp-price'+(priceHidden(p)?' is-ask':''), priceHidden(p)?t('price.ask'):formatPrice(p.price)); b.appendChild(pr);
+      a.appendChild(b);
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        if (goProductPage(p)) return;
+        openProductDetail(p);
+      });
+      li.appendChild(a); rail.appendChild(li);
     });
   }
   function updateCatalogTitle(){
@@ -1280,7 +1314,7 @@
     renderSupportLink();
     attachImageProtection();
     if (window.__sarkI18n){
-      window.__sarkI18n.subscribe(function(){ applyBrand(); renderSupportLink(); renderChips(); renderCatBar(); renderCatStrip(); renderMenu(); renderGrid(); renderBanner(); renderTrustItems(); renderShowcase(); renderSidebar(); updateCatalogTitle(); });
+      window.__sarkI18n.subscribe(function(){ applyBrand(); renderSupportLink(); renderChips(); renderCatBar(); renderCatStrip(); renderMenu(); renderGrid(); renderBanner(); renderTrustItems(); renderShowcase(); renderSidebar(); renderHeroProducts(); updateCatalogTitle(); });
     }
     if (!initSupabase()){
       state.loading=false; state.error=t('error.fetch',{detail:'Supabase yapılandırması eksik veya geçersiz.'}); renderGrid(); finishInitialRender(); return;

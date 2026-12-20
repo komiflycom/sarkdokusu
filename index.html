@@ -25,8 +25,8 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 
   <link rel="stylesheet" href="style.css?v=fix5">
-  <link rel="stylesheet" href="storefront.css?v=heritage2">
-  <link rel="stylesheet" href="heritage.css?v=7">
+  <link rel="stylesheet" href="storefront.css?v=hero2">
+  <link rel="stylesheet" href="heritage.css?v=8">
   <script>setTimeout(function(){document.documentElement.classList.remove("site-booting");var b=document.getElementById("site-boot-screen");if(b)b.remove();},900);</script>
   <style>
     /* İlk açılışta eski/statik içerik görünmesin; güncel Supabase verisi uygulanınca açılır. */
@@ -116,18 +116,28 @@
 
   <main>
     <!-- ================= HERO ================= -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Antika · El Dokuma · Şark Mirası</p>
-        <h1 data-i18n="hero.title" data-i18n-prop="innerHTML">Asırlık motifler, <em>el dokuma halılar</em> ve tarihi parçalar</h1>
-        <p class="hero-lead" data-i18n="hero.lead">Şark Dokusu; usta ellerden çıkan halılar, el işi giysiler ve geçmişten gelen özel parçaları tek koleksiyonda buluşturur. Beğendiğiniz ürünü seçin, WhatsApp'tan saniyeler içinde sipariş verin.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#koleksiyon" data-i18n="hero.cta_explore">Koleksiyonu keşfet</a>
-          <a class="btn btn-outline" href="hakkimizda/" data-i18n="hero.cta_story">Hikâyemiz</a>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Antika · El Dokuma · Şark Mirası</p>
+          <h1 data-i18n="hero.title" data-i18n-prop="innerHTML">Asırlık motifler, <em>el dokuma halılar</em> ve tarihi parçalar</h1>
+          <p class="hero-lead" data-i18n="hero.lead">Şark Dokusu; usta ellerden çıkan halılar, el işi giysiler ve geçmişten gelen özel parçaları tek koleksiyonda buluşturur. Beğendiğiniz ürünü seçin, WhatsApp'tan saniyeler içinde sipariş verin.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#koleksiyon" data-i18n="hero.cta_explore">Koleksiyonu keşfet</a>
+            <a class="btn btn-outline" href="hakkimizda/" data-i18n="hero.cta_story">Hikâyemiz</a>
+          </div>
         </div>
-      </div>
+        <!-- Yönetici banner fotoğrafı (yazının ARKASINDA değil, yanında) veya ürün kolajı -->
         <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      </div>
+
+      <!-- Banner'ın hemen altında: kullanıcı ürünleri ilk bakışta görür -->
+      <div class="hero-products" id="hero-products" hidden>
+        <div class="hp-head">
+          <h2 class="hp-title" data-i18n="hero.featured">Öne çıkan ürünler</h2>
+          <a class="hp-all" href="#koleksiyon" data-i18n="hero.see_all">Tümünü gör →</a>
+        </div>
+        <ul class="hp-rail" id="hp-rail"></ul>
       </div>
     </section>
 
@@ -282,7 +292,7 @@
   <!-- Hafif Supabase istemcisi (supabase-js yerine; vitrin sadece okur) -->
   <script src="lite-supabase.js?v=2"></script>
   <script src="config.js?v=fix7"></script>
-  <script src="i18n.js?v=ty3"></script>
-  <script src="store.js?v=20261030-cat6"></script>
+  <script src="i18n.js?v=ty4"></script>
+  <script src="store.js?v=20261220-hero2"></script>
 </body>
 </html>
