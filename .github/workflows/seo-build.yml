@@ -31,11 +31,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
+          
       - name: SEO sayfalarını, sitemap ve robots.txt üret
         run: node build-seo.js
         env:
-          FEED_SHIP_COUNTRIES: "TR,DE,FR,GB,US"
+          FEED_SHIP_COUNTRIES: "TR,DE,AT,CH,FR,BE,NL,GB,IE,US,CA,AU,AE,SA,KW,QA,BH,OM,IT,ES,SE,NO,DK"
           FEED_SHIP_HOME: "TR"
           FEED_SHIP_PRICE: "0"
           FEED_SHIP_PRICE_INTL: "25"
