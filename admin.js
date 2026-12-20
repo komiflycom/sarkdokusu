@@ -1631,6 +1631,107 @@
     loadAboutState();
     renderAboutView();
   }
+  /* ---- Hakkımızda: video dosyası yükleme ve görünüm ayarları ---- */
+  var VIDEO_TYPES = { 'video/mp4':'mp4', 'video/webm':'webm' };
+  var VIDEO_MAX_BYTES = 50 * 1024 * 1024;     /* Supabase varsayılan yükleme sınırı 50 MB */
+  var videoRemovals = [];                     /* değiştirilen/kaldırılan eski dosyalar: Kaydet sonrası depodan silinir */
+  function uploadVideoFile(file){
+    var ext = VIDEO_TYPES[String(file.type).toLowerCase()];
+    if (!ext) return Promise.reject(new Error('Yalnızca MP4 veya WebM video yüklenebilir.'));
+    if (file.size > VIDEO_MAX_BYTES) return Promise.reject(new Error('Video en fazla 50 MB olabilir (seçilen: '+(file.size/1048576).toFixed(1)+' MB). Videoyu sıkıştırın veya YouTube bağlantısı kullanın.'));
+    var path = 'about/'+randomId()+'.'+ext;
+    return sb.storage.from(ASSETS_BUCKET).upload(path, file, {cacheControl:'3600',upsert:false,contentType:file.type})
+      .then(function(res){ if (res.error) throw res.error; return path; });
+  }
+  function videoPublicUrl(path){
+    try { var r = sb.storage.from(ASSETS_BUCKET).getPublicUrl(String(path).replace(/^\/+/,'')); return (r&&r.data&&r.data.publicUrl)||''; } catch(e){ return ''; }
+  }
+  function videoOptsOf(item){
+    var w = parseInt(item.video_width,10); if (!isFinite(w)) w = 100; w = Math.max(30, Math.min(100, w));
+    return {
+      w: w,
+      align: ['left','center','right'].indexOf(item.video_align)>-1 ? item.video_align : 'center',
+      ratio: ['auto','16:9','4:3','1:1','9:16'].indexOf(item.video_ratio)>-1 ? item.video_ratio : 'auto',
+      placement: ['top','middle','bottom'].indexOf(item.video_placement)>-1 ? item.video_placement : 'bottom',
+      autoplay: item.video_autoplay === true
+    };
+  }
+  /* Canlı önizleme: sitedeki gibi genişlik / hizalama / oran uygulanır. */
+  function paintVideoPreview(host, item){
+    host.textContent = '';
+    var o = videoOptsOf(item), file = item.video_file ? videoPublicUrl(item.video_file) : '';
+    var box = document.createElement('div');
+    box.style.cssText = 'width:'+o.w+'%;background:#111;border-radius:10px;overflow:hidden;color:#bbb;font-size:.85rem;display:flex;align-items:center;justify-content:center;text-align:center;'
+      + 'margin-left:'+(o.align==='left'?'0':'auto')+';margin-right:'+(o.align==='right'?'0':'auto')+';';
+    var ar = o.ratio==='auto' ? (file ? '' : '16 / 9') : o.ratio.replace(':',' / ');
+    box.style.aspectRatio = ar || 'auto';
+    if (file){
+      var v = document.createElement('video'); v.src = file; v.controls = true; v.muted = true; v.preload = 'metadata'; v.playsInline = true;
+      v.style.cssText = 'display:block;width:100%;height:'+(ar?'100%':'auto')+';object-fit:contain';
+      box.appendChild(v);
+    } else {
+      box.textContent = String(item.video_url||'').trim() ? 'YouTube / Vimeo videosu (önizleme sitede görünür)' : 'Video yok';
+      box.style.padding = '10px';
+    }
+    host.appendChild(box);
+  }
+  function buildVideoControls(block, item){
+    var head = document.createElement('h3'); head.className='about-item-head'; head.textContent='Video dosyası yükle (isteğe bağlı)'; block.appendChild(head);
+    var uf = document.createElement('div'); uf.className='field';
+    var fi = document.createElement('input'); fi.type='file'; fi.className='input'; fi.accept='video/mp4,video/webm';
+    uf.appendChild(fi); block.appendChild(uf);
+    var st = document.createElement('p'); st.className='hint'; block.appendChild(st);
+    var rm = document.createElement('button'); rm.type='button'; rm.className='btn btn-outline btn-sm'; rm.textContent='Yüklü videoyu kaldır'; rm.style.marginBottom='10px'; block.appendChild(rm);
+    var prev = document.createElement('div'); prev.style.cssText='margin:6px 0 14px;max-width:560px'; block.appendChild(prev);
+    function refresh(){
+      st.textContent = item.video_file
+        ? 'Yüklü video: '+String(item.video_file).split('/').pop()+' — YouTube bağlantısı yerine bu oynatılır. Değişiklik "Kaydet" ile yayınlanır.'
+        : 'MP4 (H.264) veya WebM, en fazla 50 MB. Dosya yüklerseniz YouTube/Vimeo bağlantısı yerine o oynatılır.';
+      rm.hidden = !item.video_file;
+      paintVideoPreview(prev, item);
+    }
+    fi.addEventListener('change', function(){
+      var f = fi.files && fi.files[0]; if (!f) return;
+      st.textContent = 'Yükleniyor… ('+(f.size/1048576).toFixed(1)+' MB)'; fi.disabled = true;
+      uploadVideoFile(f).then(function(path){
+        if (item.video_file) videoRemovals.push(item.video_file);
+        item.video_file = path; toast('Video yüklendi. Kaydet\'e basarak yayınlayın.','success');
+      }).catch(function(err){ toast('Video yüklenemedi: '+errText(err),'error'); })
+        .then(function(){ fi.disabled = false; fi.value = ''; refresh(); });
+    });
+    rm.addEventListener('click', function(){
+      if (item.video_file) videoRemovals.push(item.video_file);
+      item.video_file = ''; refresh();
+    });
+    /* Boyut / yer ayarları */
+    var o = videoOptsOf(item);
+    var wf = document.createElement('div'); wf.className='field';
+    var wl = document.createElement('label'); wf.appendChild(wl);
+    var wr = document.createElement('input'); wr.type='range'; wr.min='30'; wr.max='100'; wr.step='5'; wr.value=String(o.w); wr.style.width='100%';
+    function wLabel(){ wl.textContent = 'Video genişliği: %'+wr.value; }
+    wLabel();
+    wr.addEventListener('input', function(){ item.video_width = parseInt(wr.value,10); wLabel(); paintVideoPreview(prev, item); });
+    wf.appendChild(wr); block.appendChild(wf);
+    function select(label, key, opts, cur, hint){
+      var f = document.createElement('div'); f.className='field';
+      var l = document.createElement('label'); l.textContent = label; f.appendChild(l);
+      var s = document.createElement('select'); s.className='input';
+      opts.forEach(function(p){ var op = document.createElement('option'); op.value=p[0]; op.textContent=p[1]; if (p[0]===cur) op.selected=true; s.appendChild(op); });
+      s.addEventListener('change', function(){ item[key] = s.value; paintVideoPreview(prev, item); });
+      f.appendChild(s); block.appendChild(f);
+      if (hint){ var h = document.createElement('p'); h.className='hint'; h.textContent = hint; block.appendChild(h); }
+    }
+    select('Video hizalaması','video_align',[['left','Sola'],['center','Ortada'],['right','Sağa']], o.align);
+    select('Video oranı (şekli)','video_ratio',[['auto','Videonun kendi oranı (dosya) / 16:9 (YouTube)'],['16:9','Yatay 16:9'],['4:3','Yatay 4:3'],['1:1','Kare 1:1'],['9:16','Dikey 9:16 (telefon videosu)']], o.ratio);
+    select('Videonun Hakkımızda sayfasındaki yeri','video_placement',[['top','Hikâye metninin üstünde'],['middle','Hikâye metninin altında, kartların üstünde'],['bottom','Sayfanın en altında']], o.placement,
+      'Video, 5 dildeki Hakkımızda sayfalarında (/hakkimizda/, /en/about/ …) gösterilir.');
+    var ap = document.createElement('div'); ap.className='check-row';
+    var ac = document.createElement('input'); ac.type='checkbox'; ac.id='about-video-autoplay'; ac.checked = o.autoplay;
+    ac.addEventListener('change', function(){ item.video_autoplay = ac.checked; });
+    var al = document.createElement('label'); al.setAttribute('for','about-video-autoplay'); al.textContent = 'Otomatik oynat (sessiz, döngülü — yalnızca yüklenen dosyada)';
+    ap.appendChild(ac); ap.appendChild(al); block.appendChild(ap);
+    refresh();
+  }
   function renderAboutView(){
     var box = els.aboutItemsContainer; if (!box) return;
     box.textContent='';
@@ -1668,7 +1769,8 @@
         var vl=document.createElement('label'); vl.textContent='Firma / mağaza tanıtım videosu bağlantısı'; vf.appendChild(vl);
         var vi=document.createElement('input'); vi.className='input'; vi.type='url'; vi.maxLength=500; vi.placeholder='https://www.youtube.com/watch?v=...'; vi.value=item.video_url||'';
         vi.addEventListener('input',function(){ item.video_url=vi.value.trim(); }); vf.appendChild(vi); block.appendChild(vf);
-        var vh=document.createElement('p'); vh.className='hint'; vh.textContent='YouTube veya Vimeo bağlantısı girin. Video, Hakkımızda bölümünde oynatılabilir.'; block.appendChild(vh);
+        var vh=document.createElement('p'); vh.className='hint'; vh.textContent='YouTube veya Vimeo bağlantısı girin. Aşağıdan video dosyası da yükleyebilirsiniz; dosya yüklüyse o kullanılır.'; block.appendChild(vh);
+        buildVideoControls(block, item);
         var mf=document.createElement('div'); mf.className='field';
         var ml=document.createElement('label'); ml.textContent='Firma konum bağlantısı (Google Maps veya Apple Haritalar)'; mf.appendChild(ml);
         var mi=document.createElement('input'); mi.className='input'; mi.type='url'; mi.maxLength=1000; mi.placeholder='https://maps.google.com/... veya https://maps.apple.com/...'; mi.value=item.location_url||'';
@@ -1695,6 +1797,10 @@
       if (it.type==='story') {
         it.video_url=String(it.video_url||'').trim();
         it.location_url=String(it.location_url||'').trim();
+        var vo=videoOptsOf(it);
+        it.video_width=vo.w; it.video_align=vo.align; it.video_ratio=vo.ratio; it.video_placement=vo.placement; it.video_autoplay=vo.autoplay;
+        it.video_file=String(it.video_file||'').trim();
+        if (!it.video_file) delete it.video_file;
       }
     });
     var heroItem = getHeroBackgroundItem(); if (heroItem && heroItem.image_url) items.push(heroItem);
@@ -1703,6 +1809,9 @@
       .then(function(res){
         if (res.error) throw res.error;
         toast('Hakkımızda içeriği kaydedildi.','success');
+        var keep = {}; items.forEach(function(it){ if (it && it.video_file) keep[it.video_file]=1; });
+        var drop = videoRemovals.filter(function(p){ return p && !keep[p]; }); videoRemovals = [];
+        if (drop.length) sb.storage.from(ASSETS_BUCKET).remove(drop.map(function(p){ return String(p).replace(/^\/+/,''); })).then(function(){},function(){});
         return loadSettings();
       }).catch(function(err){ showAlert(els.globalAlert,'İçerik kaydedilemedi: '+errText(err),'error'); })
       .then(function(){ if(btn) btn.disabled=false; });

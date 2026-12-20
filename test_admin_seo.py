@@ -26,7 +26,8 @@ window.supabase = { createClient: function(){
           {id:11,name_tr:'El Dokuma Halı',name_en:'Handwoven Rug',desc_tr:'Asırlık motiflerle el dokuma halı.',category_id:7,price:120,active:true,seo_manual:{seo_title_tr:true},seo_title_tr:'Elle Başlık'},
           {id:12,name_tr:'Kilim',category_id:7,price:45,active:true,seo_manual:{}}],error:null};
         else r={data:[],error:null};
-      } else if (this.t==='categories') r={data:[{id:7,name_tr:'Halılar',name_en:'Rugs',name_ar:'سجاد',name_de:'Teppiche',name_fr:'Tapis',sort_order:1,active:true}],error:null};
+      } else if (this.t==='site_settings' && window.__mode==='about') r={data:[{id:1,about_items:[{type:'story',title_tr:'Hikâye',desc_tr:'Metin',video_url:'https://youtu.be/abcdefghijk'}]}],error:null};
+      else if (this.t==='categories') r={data:[{id:7,name_tr:'Halılar',name_en:'Rugs',name_ar:'سجاد',name_de:'Teppiche',name_fr:'Tapis',sort_order:1,active:true}],error:null};
       else r={data:[],error:null};
     } else r={data:[{id:1}],error:null};
     return Promise.resolve(r).then(ok,fail);
@@ -154,6 +155,33 @@ with sync_playwright() as p:
     b, pg, errors = open_page(p, 'full')
     pg.fill('#p-name-tr', 'Fiyatsız'); pg.click('#save-btn'); pg.wait_for_timeout(600)
     check('Fiyat gösteriliyorsa boş fiyat reddedilir', pg.evaluate("!window.__calls.some(c=>c.table==='products'&&c.op==='insert')"))
+    b.close()
+
+    # ---------- Senaryo 2c: Hakkımızda video ayarları ----------
+    b, pg, errors = open_page(p, 'about')
+    pg.click('[data-tab=settings]'); pg.click('[data-stab=about]')
+    pg.wait_for_selector('#about-items-editor input[type=file]', timeout=8000)
+    check('Video: dosya yükleme alanı var', pg.is_visible('#about-items-editor input[type=file]'))
+    pg.evaluate("window.__calls.length = 0")
+    pg.set_input_files('#about-items-editor input[type=file]', {'name': 'tanitim.mp4', 'mimeType': 'video/mp4', 'buffer': b'0' * 2048})
+    pg.wait_for_function("document.querySelector('#about-items-editor').innerText.includes('Yüklü video')", timeout=8000)
+    check('Video: yükleme sonrası yüklü video gösterilir', True)
+    pg.set_input_files('#about-items-editor input[type=file]', {'name': 'x.mov', 'mimeType': 'video/quicktime', 'buffer': b'0' * 100})
+    pg.wait_for_timeout(300)
+    check('Video: MP4/WebM dışı reddedilir (mevcut video değişmedi)', pg.evaluate("document.querySelector('#about-items-editor').innerText.includes('Yüklü video')"))
+    pg.evaluate("(()=>{const r=document.querySelector('#about-items-editor input[type=range]'); r.value='60'; r.dispatchEvent(new Event('input',{bubbles:true}));})()")
+    pg.select_option('#about-items-editor select >> nth=0', 'right')
+    pg.select_option('#about-items-editor select >> nth=1', '9:16')
+    pg.select_option('#about-items-editor select >> nth=2', 'top')
+    pg.check('#about-video-autoplay')
+    pg.click('#about-save-btn')
+    pg.wait_for_function("window.__calls.some(c=>c.table==='site_settings'&&c.op==='update')", timeout=8000)
+    up = pg.evaluate("window.__calls.filter(c=>c.table==='site_settings'&&c.op==='update')[0].payload")
+    st = [i for i in up['about_items'] if i.get('type') == 'story'][0]
+    check('Video: dosya yolu kaydedildi', str(st.get('video_file','')).startswith('about/') and st['video_file'].endswith('.mp4'), st)
+    check('Video: genişlik/hizalama/oran/yer/otomatik oynatma kaydedildi', (st.get('video_width'), st.get('video_align'), st.get('video_ratio'), st.get('video_placement'), st.get('video_autoplay')) == (60, 'right', '9:16', 'top', True), st)
+    check('Video: YouTube bağlantısı korundu', st.get('video_url') == 'https://youtu.be/abcdefghijk')
+    check('Sayfa hatası yok (video)', not errors, errors)
     b.close()
 
     # ---------- Senaryo 3: ürün listesinden toplu SEO ----------

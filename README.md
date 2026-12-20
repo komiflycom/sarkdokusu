@@ -46,6 +46,15 @@ Fiyatı gizli ürünlerin sayfalarında fiyat/Offer şeması yazılmaz ve fiyat 
 Önce `supabase/migrations/003_show_price.sql` dosyasını Supabase SQL Editor'de bir kez çalıştırın
 (mevcut ürünler fiyatını göstermeye devam eder). Çalıştırılmadıysa kutu admin panelinde görünmez.
 
+### Hakkımızda: video dosyası yükleme ve görünüm ayarları
+Yönetici paneli → Site Ayarları → Hakkımızda → "Video dosyası yükle". MP4 (H.264) veya WebM, en fazla 50 MB. Dosya yüklüyse
+YouTube/Vimeo bağlantısı yerine o oynatılır; ikisi de boşsa video gösterilmez. Ayarlanabilenler: genişlik (%30–100),
+hizalama (sola/ortada/sağa), oran (videonun kendi oranı, 16:9, 4:3, 1:1, dikey 9:16), Hakkımızda sayfasındaki yeri
+(metnin üstünde / metin ile kartlar arasında / en altta) ve otomatik oynatma (sessiz, döngülü). Hepsi `site_settings.about_items`
+içindeki hikâye kaydında saklanır; yeni tablo/sütun gerekmez. Video `site-assets` deposuna `about/` klasörüne yüklenir;
+yükleme hata verirse `supabase/migrations/004_about_video_bucket.sql` dosyasını bir kez çalıştırın. Değiştirilen/kaldırılan
+eski video dosyaları Kaydet sonrası depodan silinir. Video, 5 dildeki bağımsız Hakkımızda sayfalarında görünür.
+
 ### Google'da `site:sarkdokusu.com` kontrolü
 Google'ın yeni sayfaları dizine alması günler sürebilir; hızlandırmak için Search Console'da
 **Sitemaps** bölümüne `https://www.sarkdokusu.com/sitemap.xml` ekleyin (bir kez yeterli).

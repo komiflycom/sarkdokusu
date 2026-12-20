@@ -64,6 +64,10 @@ const jsonLd = (obj) => '<script type="application/ld+json">' + JSON.stringify(o
 const trunc = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
 const homePath = (l) => (l === 'tr' ? '/' : '/' + l + '/');
 const aboutPath = (l) => ({ tr: '/hakkimizda/', en: '/en/about/', ar: '/ar/about/', de: '/de/ueber-uns/', fr: '/fr/a-propos/' })[l];
+const returnPath = (l) => ({ tr: '/iade-politikasi/', en: '/en/return-policy/', ar: '/ar/return-policy/', de: '/de/rueckgabe/', fr: '/fr/politique-de-retour/' })[l];
+const RETURN_DAYS = parseInt(process.env.RETURN_DAYS || '14', 10);          // iade/cayma süresi (gün)
+const REFUND_DAYS = parseInt(process.env.REFUND_DAYS || '14', 10);          // ödeme iadesi süresi (gün)
+const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (Merchant hedef ülkesiyle uyumlu olmalı)
 const url = (p) => SITE + p;
 
 function slugify(s) {
@@ -254,13 +258,28 @@ function aboutStoryHtml(items, lang) {
   const kicker = lang === 'tr' ? 'ŞARK DOKUSU’NUN HİKÂYESİ' : lang === 'ar' ? 'حكاية ŞARK DOKUSU' : lang === 'de' ? 'DIE GESCHICHTE VON ŞARK DOKUSU' : lang === 'fr' ? 'L’HISTOIRE DE ŞARK DOKUSU' : 'THE STORY OF ŞARK DOKUSU';
   return '<section id="about-story-content" class="about-story-content"><div class="wrap about-story-inner"><p class="about-story-kicker">' + esc(kicker) + '</p>' + (title ? '<h2>' + esc(title) + '</h2>' : '') + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div></section>';
 }
-function companyMediaHtml(items, lang) {
+function companyVideoHtml(cfg, story) {
+  const w = Math.max(30, Math.min(100, Number.isFinite(parseInt(story.video_width, 10)) ? parseInt(story.video_width, 10) : 100));
+  const align = ['left', 'center', 'right'].includes(story.video_align) ? story.video_align : 'center';
+  const ratio = ['auto', '16:9', '4:3', '1:1', '9:16'].includes(story.video_ratio) ? story.video_ratio : 'auto';
+  const fp = String(story.video_file || '').trim();
+  const file = fp && !fp.includes('..') ? (/^https?:\/\//i.test(fp) ? fp : cfg.supabaseUrl + '/storage/v1/object/public/site-assets/' + fp.replace(/^\/+/, '')) : '';
+  const embed = file ? '' : videoEmbedUrl(story.video_url);
+  if (!file && !embed) return '';
+  const ar = ratio === 'auto' ? (file ? '' : '16 / 9') : ratio.replace(':', ' / ');
+  const style = 'width:min(100%,' + Math.round(900 * w / 100) + 'px);justify-self:' + { left: 'start', center: 'center', right: 'end' }[align] + ';aspect-ratio:' + (ar || 'auto');
+  const inner = file
+    ? '<video src="' + esc(file) + '" controls playsinline preload="metadata"' + (story.video_autoplay === true ? ' muted autoplay loop' : '') + ' aria-label="Firma ve mağaza tanıtım videosu" style="display:block;width:100%;height:' + (ar ? '100%' : 'auto') + ';object-fit:contain"></video>'
+    : '<iframe src="' + esc(embed) + '" title="Firma ve mağaza tanıtım videosu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  return '<div class="company-video-frame" style="' + style + '">' + inner + '</div>';
+}
+function companyMediaHtml(items, lang, cfg) {
   const story = (items || []).find((it) => it && it.type === 'story'); if (!story) return '';
-  const video = videoEmbedUrl(story.video_url), map = safeHttpUrl(story.location_url); if (!video && !map) return '';
+  const videoHtml = companyVideoHtml(cfg || {}, story), map = safeHttpUrl(story.location_url); if (!videoHtml && !map) return '';
   const title = lang === 'en' ? 'Visit our store' : lang === 'ar' ? 'زيارة متجرنا' : lang === 'de' ? 'Besuchen Sie unser Geschäft' : lang === 'fr' ? 'Visitez notre boutique' : 'Mağazamızı Tanıyın';
   const mapText = lang === 'en' ? 'View our location on the map' : lang === 'ar' ? 'عرض موقعنا على الخريطة' : lang === 'de' ? 'Standort auf der Karte anzeigen' : lang === 'fr' ? 'Voir notre emplacement sur la carte' : 'Firma Konumunu Haritada Gör';
   return '<section id="company-media-section" class="company-media-section"><div class="wrap company-media-inner">' +
-    (video ? '<h2>' + esc(title) + '</h2><div class="company-video-frame"><iframe src="' + esc(video) + '" title="Firma ve mağaza tanıtım videosu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' : '') +
+    (videoHtml ? '<h2>' + esc(title) + '</h2>' + videoHtml : '') +
     (map ? '<a class="btn company-map-link" href="' + esc(map) + '" target="_blank" rel="noopener noreferrer">' + esc(mapText) + '</a>' : '') + '</div></section>';
 }
 
@@ -336,7 +355,14 @@ function socials(settings) {
     LANGS.forEach((l) => { if (catProducts[c.id].some((p) => ppath[p.id][l])) cpath[c.id][l] = (l === 'tr' ? '' : '/' + l) + '/k/' + cSlug(c, l) + '-' + cleanId(c.id) + '/'; });
   });
   const abs = (obj) => { const o = {}; LANGS.forEach((l) => { if (obj[l]) o[l] = url(obj[l]); }); return o; };
-  const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
+  const RETURN_LABEL = { tr: 'İade Politikası', en: 'Return Policy', ar: 'سياسة الإرجاع', de: 'Rückgabe', fr: 'Politique de retour' };
+  const write = (rel, content) => {
+    if (/\.html$/.test(rel) && content.indexOf('footer-links') >= 0 && content.indexOf(returnPath('tr')) < 0 && content.indexOf('return-policy') < 0) {
+      const lg = (content.match(/<html lang="([a-z]+)"/) || [])[1] || 'tr';
+      content = content.replace(/(<li><a href="\/?admin\.html")/, '<li><a href="' + returnPath(lg) + '">' + RETURN_LABEL[lg] + '</a></li>$1');
+    }
+    const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content);
+  };
 
   const sitemap = [];
   const smEntry = (altPaths, lastmod, prio, freq) => LANGS.filter((l) => altPaths[l]).map((l) =>
@@ -436,7 +462,8 @@ function socials(settings) {
       if (!title && !desc) return '';
       return '<article class="about-card"><h2>' + esc(title) + '</h2>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</article>';
     }).join('');
-    const media = companyMediaHtml(aboutItems, lang);
+    const media = companyMediaHtml(aboutItems, lang, cfg);
+    const mediaPl = ['top', 'middle', 'bottom'].includes(storyItem.video_placement) ? storyItem.video_placement : 'bottom';
     const pageUrl = url(aboutPath(lang));
     const pageTitle = aboutTitles[lang] + ' | ' + brand;
     const ld = [
@@ -446,9 +473,11 @@ function socials(settings) {
     const rtl = lang === 'ar';
     const home = homePath(lang);
     const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"' + (rtl ? ' class="is-rtl"' : '') + '>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head + '\n<link rel="icon" href="/logo.png" type="image/png">\n<link rel="stylesheet" href="/style.css?v=fix5">\n<link rel="stylesheet" href="/storefront.css?v=heritage2">\n<link rel="stylesheet" href="/heritage.css?v=7">\n<style>body{background:#f8f5ef}.about-page{min-height:65vh;padding:56px 0 72px}.about-page-head{text-align:center;max-width:850px;margin:0 auto 38px}.about-page-head .eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#9b7b4c}.about-page-head h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,6vw,66px);margin:10px 0;color:#20382d}.about-page-story{max-width:900px;margin:0 auto 34px;padding:34px 38px;background:#fff;border:1px solid #e8dfd1;border-radius:18px;box-shadow:0 14px 40px rgba(48,38,23,.06)}.about-page-story h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;margin:0 0 14px}.about-page-story p,.about-card p{line-height:1.85;color:#5b625b;white-space:pre-line}.about-page-cards{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.about-card{background:#fff;border:1px solid #e8dfd1;border-radius:16px;padding:24px}.about-card h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0 0 8px;color:#20382d}.about-page .company-media-inner{max-width:900px;margin:32px auto 0}.about-page .company-video-frame{overflow:hidden;border-radius:18px}.about-page-nav{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #e8dfd1;background:#fff}.about-brand{display:inline-flex;align-items:center;gap:10px;margin-inline-end:auto;font-weight:700;color:#20382d!important}.about-brand img{width:44px;height:44px;object-fit:contain}.about-page-nav a,.about-page-langs a{color:#294437;text-decoration:none}.about-page-langs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px}.about-page-langs a[aria-current=true]{font-weight:700;text-decoration:underline}.about-back{display:inline-block;margin-top:28px}.about-page-footer{text-align:center;padding:24px;color:#73776f;border-top:1px solid #e8dfd1}@media(max-width:600px){.about-page{padding:34px 0 50px}.about-page-story{padding:24px 20px}}</style>\n</head>\n<body>\n<nav class="about-page-nav"><a class="about-brand" href="' + esc(home) + '"><img src="/logo.png" alt="" width="44" height="44"><span>' + esc(brand) + '</span></a><a href="' + esc(home) + '">' + esc(aboutHomeLabels[lang]) + '</a><a href="' + esc(home) + '#koleksiyon">' + esc(aboutCollectionLabels[lang]) + '</a></nav>\n<main class="about-page"><div class="wrap"><header class="about-page-head"><p class="eyebrow">' + esc(brand) + '</p><h1>' + esc(aboutTitles[lang]) + '</h1><p>' + esc(aboutDescriptions[lang]) + '</p></header>' +
+      (mediaPl === 'top' ? media : '') +
       ((storyTitle || storyDesc) ? '<section class="about-page-story"><h2>' + esc(storyTitle || aboutStoryTitles[lang]) + '</h2>' + (storyDesc ? '<p>' + esc(storyDesc) + '</p>' : '') + '</section>' : '') +
+      (mediaPl === 'middle' ? media : '') +
       (cards ? '<section class="about-page-cards" aria-label="' + esc(aboutTitles[lang]) + '">' + cards + '</section>' : '') +
-      media + '<p style="text-align:center"><a class="btn about-back" href="' + esc(home) + '">' + esc(aboutHomeLabels[lang]) + '</a></p></div></main>\n<nav class="about-page-langs" aria-label="Languages">' + LANGS.map((l) => '<a href="' + esc(aboutPath(l)) + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="true"' : '') + '>' + LANG_NAME[l] + '</a>').join('') + '</nav>\n<footer class="about-page-footer">© ' + new Date().getFullYear() + ' ' + esc(brand) + '</footer>\n</body>\n</html>';
+      (mediaPl === 'bottom' ? media : '') + '<p style="text-align:center"><a class="btn about-back" href="' + esc(home) + '">' + esc(aboutHomeLabels[lang]) + '</a></p></div></main>\n<nav class="about-page-langs" aria-label="Languages">' + LANGS.map((l) => '<a href="' + esc(aboutPath(l)) + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="true"' : '') + '>' + LANG_NAME[l] + '</a>').join('') + '</nav>\n<footer class="about-page-footer">© ' + new Date().getFullYear() + ' ' + esc(brand) + '</footer>\n</body>\n</html>';
     write(aboutPath(lang).replace(/^\//, '') + 'index.html', html);
   });
   sitemap.push(smEntry(aboutAlt, today, '0.7', 'monthly'));
@@ -572,6 +601,139 @@ function socials(settings) {
     sitemap.push(smEntry(altPaths, lastmod, '0.7', 'weekly'));
   });
 
+  /* ===== İade politikası sayfaları (5 dil) — Google Merchant Center "iade politikası URL'si" ===== */
+  const returnAlt = {}; LANGS.forEach((l) => { returnAlt[l] = returnPath(l); });
+  const RT = {
+    tr: { title: 'İade Politikası', eyebrow: 'Müşteri hizmetleri', home: 'Ana sayfa', updated: 'Son güncelleme',
+      desc: 'Şark Dokusu iade ve cayma koşulları: iade süresi, iade edilemeyen ürünler, iade adımları ve ödeme iadesi.',
+      intro: (b) => b + ' siparişlerinizden memnun kalmanızı isteriz. Memnun kalmazsanız aşağıdaki koşullarda ürünü iade edebilirsiniz.',
+      s: [
+        ['İade süresi', (d) => 'Ürünü teslim aldığınız tarihten itibaren ' + d + ' gün içinde, herhangi bir gerekçe göstermeden cayma hakkınızı kullanarak iade talebinde bulunabilirsiniz (6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği).'],
+        ['İade koşulları', () => 'Ürün kullanılmamış, yıkanmamış ve zarar görmemiş olmalı; orijinal ambalajı, etiketleri ve varsa aksesuarlarıyla birlikte gönderilmelidir. Sipariş bilgilerinizi (ad-soyad, sipariş tarihi) iade paketine eklemenizi rica ederiz.'],
+        ['İade edilemeyen ürünler', () => 'Kişiye özel hazırlanan veya ölçüye göre üretilen ürünler, ambalajı açılmış hijyen ve kişisel bakım ürünleri, çabuk bozulabilen veya son kullanma tarihi geçebilen ürünler yasal olarak cayma hakkı kapsamı dışındadır.'],
+        ['İade nasıl yapılır?', () => '1) WhatsApp veya e-posta ile sipariş bilgilerinizle birlikte iade talebinizi iletin. 2) İade adresini ve talimatları size gönderelim. 3) Ürünü süre içinde kargoya verin ve takip numarasını bizimle paylaşın.'],
+        ['Kargo ücreti', () => 'Ürün hatalı, hasarlı veya yanlış gönderilmişse iade kargo bedeli bize aittir. Diğer iadelerde iade kargo bedeli alıcıya aittir.'],
+        ['Ödeme iadesi', (d, r) => 'İade ürün bize ulaşıp kontrol edildikten sonra, en geç ' + r + ' gün içinde ödemenizi, ödemeyi yaptığınız yöntemle iade ederiz.'],
+        ['Hasarlı veya hatalı ürün', () => 'Ürün hasarlı geldiyse ya da siparişinizden farklıysa, teslimden sonra en kısa sürede fotoğraflarla birlikte bize bildirin; ürünü değiştirir veya ücret iadesi yaparız.'],
+        ['İletişim', () => 'İade ve değişim talepleriniz için bize aşağıdaki kanallardan ulaşabilirsiniz.'] ] },
+    en: { title: 'Return Policy', eyebrow: 'Customer care', home: 'Home', updated: 'Last updated',
+      desc: 'Şark Dokusu return policy: return window, non-returnable items, how to return and refunds.',
+      intro: (b) => 'We want you to be happy with your order from ' + b + '. If you are not, you can return your purchase under the conditions below.',
+      s: [
+        ['Return window', (d) => 'You may return an item within ' + d + ' days of receiving it, without giving a reason.'],
+        ['Conditions', () => 'Items must be unused, unwashed and undamaged, and returned in the original packaging with all tags and accessories. Please include your name and order date in the parcel.'],
+        ['Items that cannot be returned', () => 'Made-to-order or personalised items, opened hygiene and personal-care products, and perishable goods cannot be returned.'],
+        ['How to return an item', () => '1) Contact us on WhatsApp or by email with your order details. 2) We will send you the return address and instructions. 3) Ship the item within the return window and share the tracking number with us.'],
+        ['Return shipping', () => 'If the item is faulty, damaged or incorrect, we cover the return shipping. For all other returns, return shipping is paid by the customer.'],
+        ['Refunds', (d, r) => 'Once we receive and inspect the returned item, we refund you within ' + r + ' days using the original payment method.'],
+        ['Damaged or incorrect items', () => 'If your item arrives damaged or differs from your order, send us photos as soon as possible and we will replace it or refund you.'],
+        ['Contact', () => 'You can reach us for returns and exchanges through the channels below.'] ] },
+    ar: { title: 'سياسة الإرجاع', eyebrow: 'خدمة العملاء', home: 'الرئيسية', updated: 'آخر تحديث',
+      desc: 'سياسة الإرجاع في Şark Dokusu: مدة الإرجاع، المنتجات غير القابلة للإرجاع، خطوات الإرجاع واسترداد المبلغ.',
+      intro: (b) => 'نريدك أن تكون راضيًا عن طلبك من ' + b + '. إن لم تكن كذلك، يمكنك إرجاع المنتج وفق الشروط التالية.',
+      s: [
+        ['مدة الإرجاع', (d) => 'يمكنك إرجاع المنتج خلال ' + d + ' يومًا من تاريخ استلامه دون إبداء أي سبب.'],
+        ['شروط الإرجاع', () => 'يجب أن يكون المنتج غير مستخدم وغير مغسول وغير تالف، وأن يُعاد في عبوته الأصلية مع جميع الملصقات والملحقات. يرجى وضع اسمك وتاريخ الطلب داخل الطرد.'],
+        ['منتجات لا يمكن إرجاعها', () => 'لا يمكن إرجاع المنتجات المصنوعة حسب الطلب أو المخصصة، ومنتجات النظافة والعناية الشخصية المفتوحة، والمنتجات سريعة التلف.'],
+        ['كيفية الإرجاع', () => '1) تواصل معنا عبر واتساب أو البريد الإلكتروني مع بيانات طلبك. 2) سنرسل لك عنوان الإرجاع والتعليمات. 3) اشحن المنتج خلال المدة وأرسل لنا رقم التتبع.'],
+        ['تكلفة الشحن', () => 'إذا كان المنتج معيبًا أو تالفًا أو خاطئًا فنحن نتحمل تكلفة شحن الإرجاع. في الحالات الأخرى يتحمل العميل تكلفة شحن الإرجاع.'],
+        ['استرداد المبلغ', (d, r) => 'بعد وصول المنتج المُرجَع وفحصه، نردّ إليك المبلغ خلال ' + r + ' يومًا بنفس طريقة الدفع الأصلية.'],
+        ['منتج تالف أو خاطئ', () => 'إذا وصلك المنتج تالفًا أو مختلفًا عن طلبك، أرسل لنا صورًا في أقرب وقت وسنستبدله أو نردّ إليك المبلغ.'],
+        ['التواصل', () => 'يمكنك التواصل معنا بخصوص الإرجاع والاستبدال عبر القنوات التالية.'] ] },
+    de: { title: 'Rückgabe & Widerruf', eyebrow: 'Kundenservice', home: 'Startseite', updated: 'Zuletzt aktualisiert',
+      desc: 'Rückgabebedingungen von Şark Dokusu: Rückgabefrist, ausgeschlossene Artikel, Ablauf und Erstattung.',
+      intro: (b) => 'Wir möchten, dass Sie mit Ihrer Bestellung bei ' + b + ' zufrieden sind. Falls nicht, können Sie den Artikel unter den folgenden Bedingungen zurücksenden.',
+      s: [
+        ['Rückgabefrist', (d) => 'Sie können Artikel innerhalb von ' + d + ' Tagen nach Erhalt ohne Angabe von Gründen zurücksenden.'],
+        ['Bedingungen', () => 'Die Ware muss unbenutzt, ungewaschen und unbeschädigt sein und in der Originalverpackung mit allen Etiketten und Zubehörteilen zurückgesendet werden. Bitte legen Sie Ihren Namen und das Bestelldatum bei.'],
+        ['Von der Rückgabe ausgeschlossen', () => 'Nach Maß gefertigte oder personalisierte Artikel, geöffnete Hygiene- und Pflegeprodukte sowie schnell verderbliche Waren sind von der Rückgabe ausgeschlossen.'],
+        ['So funktioniert die Rückgabe', () => '1) Kontaktieren Sie uns per WhatsApp oder E-Mail mit Ihren Bestelldaten. 2) Wir senden Ihnen die Rücksendeadresse und Hinweise. 3) Senden Sie die Ware innerhalb der Frist zurück und teilen Sie uns die Sendungsnummer mit.'],
+        ['Rücksendekosten', () => 'Bei fehlerhafter, beschädigter oder falsch gelieferter Ware tragen wir die Rücksendekosten. In allen anderen Fällen trägt der Kunde die Rücksendekosten.'],
+        ['Erstattung', (d, r) => 'Nach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Betrag innerhalb von ' + r + ' Tagen auf demselben Zahlungsweg.'],
+        ['Beschädigte oder falsche Ware', () => 'Wenn Ihre Ware beschädigt ankommt oder von Ihrer Bestellung abweicht, senden Sie uns bitte schnellstmöglich Fotos. Wir ersetzen die Ware oder erstatten den Betrag.'],
+        ['Kontakt', () => 'Für Rückgaben und Umtausch erreichen Sie uns über die folgenden Kanäle.'] ] },
+    fr: { title: 'Politique de retour', eyebrow: 'Service client', home: 'Accueil', updated: 'Dernière mise à jour',
+      desc: 'Politique de retour de Şark Dokusu : délai de retour, articles non retournables, démarche et remboursement.',
+      intro: (b) => 'Nous souhaitons que vous soyez satisfait de votre commande chez ' + b + '. Si ce n’est pas le cas, vous pouvez retourner votre achat selon les conditions ci-dessous.',
+      s: [
+        ['Délai de retour', (d) => 'Vous pouvez retourner un article dans un délai de ' + d + ' jours après réception, sans avoir à vous justifier.'],
+        ['Conditions', () => 'L’article doit être neuf, non lavé et intact, et retourné dans son emballage d’origine avec toutes les étiquettes et accessoires. Merci d’ajouter votre nom et la date de commande dans le colis.'],
+        ['Articles non retournables', () => 'Les articles sur mesure ou personnalisés, les produits d’hygiène et de soin ouverts ainsi que les produits périssables ne peuvent pas être retournés.'],
+        ['Comment retourner un article', () => '1) Contactez-nous par WhatsApp ou par e-mail avec les détails de votre commande. 2) Nous vous enverrons l’adresse de retour et les instructions. 3) Expédiez l’article dans le délai et communiquez-nous le numéro de suivi.'],
+        ['Frais de retour', () => 'Si l’article est défectueux, endommagé ou erroné, les frais de retour sont à notre charge. Dans les autres cas, les frais de retour sont à la charge du client.'],
+        ['Remboursement', (d, r) => 'Après réception et contrôle de l’article retourné, nous vous remboursons dans un délai de ' + r + ' jours par le moyen de paiement initial.'],
+        ['Article endommagé ou erroné', () => 'Si votre article arrive endommagé ou diffère de votre commande, envoyez-nous des photos dès que possible : nous le remplacerons ou vous rembourserons.'],
+        ['Contact', () => 'Pour tout retour ou échange, vous pouvez nous joindre par les canaux ci-dessous.'] ] }
+  };
+  const retEmail = String(settings.email || '').trim();
+  const retWa = String(settings.whatsapp || cfg.whatsappNumber || '').replace(/\D/g, '');
+  const retPhone = String(settings.phone || '').trim();
+  const retAddr = String(settings.address || '').trim();
+  const retUpdated = new Date().toISOString().slice(0, 10);
+  LANGS.forEach((lang) => {
+    const T = RT[lang];
+    const brandMap = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
+    const brand = (brandMap && (brandMap[lang] || brandMap.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
+    const pageUrl = url(returnPath(lang));
+    const pageTitle = T.title + ' | ' + brand;
+    const contactLines = [
+      retWa ? '<li>WhatsApp: <a href="https://wa.me/' + retWa + '" rel="noopener">+' + esc(retWa) + '</a></li>' : '',
+      retEmail ? '<li>E-mail: <a href="mailto:' + esc(retEmail) + '">' + esc(retEmail) + '</a></li>' : '',
+      retPhone ? '<li>Tel: ' + esc(retPhone) + '</li>' : '',
+      retAddr ? '<li>' + esc(retAddr) + '</li>' : ''
+    ].join('');
+    const sections = T.s.map((sec, i) => '<section class="return-sec"><h2>' + esc(sec[0]) + '</h2><p>' + esc(sec[1](RETURN_DAYS, REFUND_DAYS)) + '</p>' + (i === T.s.length - 1 ? '<ul class="return-contact">' + contactLines + '</ul>' : '') + '</section>').join('');
+    const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': pageUrl + '#returns', url: pageUrl, name: pageTitle, description: T.desc, inLanguage: lang, isPartOf: { '@id': SITE + '/#website' } },
+      { '@context': 'https://schema.org', '@type': 'MerchantReturnPolicy', '@id': SITE + '/#returnpolicy', url: pageUrl, applicableCountry: ['TR'], returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: RETURN_DAYS, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnShippingFees' }];
+    const head = headBlock({ lang, title: pageTitle, description: T.desc, canonical: pageUrl, alt: abs(returnAlt), brand, image: logo, imageAlt: brand, ld });
+    const rtl = lang === 'ar', home = homePath(lang);
+    const html = '<!doctype html>\n<html lang="' + lang + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"' + (rtl ? ' class="is-rtl"' : '') + '>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head +
+      '\n<link rel="icon" href="/logo.png" type="image/png">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/style.css?v=fix5">\n<link rel="stylesheet" href="/storefront.css?v=heritage2">\n<link rel="stylesheet" href="/heritage.css?v=7">\n' +
+      '<style>body{background:#f8f5ef}.return-page{min-height:65vh;padding:56px 0 72px}.return-head{text-align:center;max-width:850px;margin:0 auto 34px}.return-head .eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#9b7b4c;font-size:13px}.return-head h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,6vw,60px);margin:10px 0;color:#20382d}.return-head p{color:#5b625b;line-height:1.8}.return-body{max-width:860px;margin:0 auto;display:grid;gap:16px}.return-sec{background:#fff;border:1px solid #e8dfd1;border-radius:16px;padding:24px 28px}.return-sec h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;margin:0 0 8px;color:#20382d}.return-sec p{margin:0;line-height:1.85;color:#5b625b}.return-contact{list-style:none;margin:12px 0 0;padding:0;line-height:2;color:#5b625b}.return-contact a{color:#294437}.return-updated{text-align:center;color:#73776f;font-size:13px;margin-top:22px}.about-page-nav{display:flex;align-items:center;gap:24px;padding:14px 20px;border-bottom:1px solid #e8dfd1;background:#fff}.about-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#20382d!important;text-decoration:none}.about-brand img{width:44px;height:44px;object-fit:contain}.about-page-langs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px}.about-page-langs a{color:#294437;text-decoration:none}.about-page-langs a[aria-current=true]{font-weight:700;text-decoration:underline}.about-page-footer{text-align:center;padding:24px;color:#73776f;border-top:1px solid #e8dfd1}@media(max-width:600px){.return-page{padding:34px 0 50px}.return-sec{padding:20px}}</style>\n</head>\n<body' + (rtl ? ' class="is-rtl"' : '') + '>\n' +
+      '<header class="about-page-nav"><a class="about-brand" href="' + esc(home) + '"><img src="/logo.png" alt="" width="44" height="44"><span>' + esc(brand) + '</span></a></header>\n' +
+      '<main class="return-page"><div class="wrap"><div class="return-head"><p class="eyebrow">' + esc(T.eyebrow) + '</p><h1>' + esc(T.title) + '</h1><p>' + esc(T.intro(brand)) + '</p></div><div class="return-body">' + sections + '</div><p class="return-updated">' + esc(T.updated) + ': ' + retUpdated + '</p><p style="text-align:center"><a class="btn" href="' + esc(home) + '">' + esc(T.home) + '</a></p></div></main>\n' +
+      '<nav class="about-page-langs" aria-label="Languages">' + LANGS.map((l) => '<a href="' + esc(returnPath(l)) + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="true"' : '') + '>' + LANG_NAME[l] + '</a>').join('') + '</nav>\n<footer class="about-page-footer">© ' + new Date().getFullYear() + ' ' + esc(brand) + '</footer>\n</body>\n</html>\n';
+    write(returnPath(lang).replace(/^\//, '') + 'index.html', html);
+  });
+  sitemap.push(smEntry(returnAlt, today, '0.4', 'yearly'));
+
+  /* ===== Google Merchant Center ürün feed'i (RSS 2.0 + g: alanları), her dil için ayrı dosya ===== */
+  const xmlEsc = (v) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const feedSkipped = [];
+  const buildFeed = (lang) => {
+    const brandMap = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
+    const brand = (brandMap && (brandMap[lang] || brandMap.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
+    const items = [];
+    products.forEach((p) => {
+      if (!ppath[p.id][lang]) return;
+      const price = Number(p.price), gallery = productImageList(cfg, p), name = pName(p, lang, DICT);
+      if (p.show_price === false || p.price === '' || p.price === null || p.price === undefined || !isFinite(price) || price <= 0) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat yok/gizli)'); return; }
+      if (!gallery.length) { if (lang === 'tr') feedSkipped.push(name + ' (görsel yok)'); return; }
+      const stock = Number(p.stock), outOfStock = p.stock !== null && p.stock !== undefined && p.stock !== '' && isFinite(stock) && stock <= 0;
+      const plain = String(pDesc(p, lang) || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const catObj = cats[p.category_id] || null;
+      const ptype = catObj ? catPathOf(catObj).map((c) => cName(c, lang)).join(' > ') : String(p.category || '');
+      items.push('    <item>\n' +
+        '      <g:id>' + xmlEsc(String(p.id)) + '</g:id>\n' +
+        '      <g:title>' + xmlEsc(trunc(name, 150)) + '</g:title>\n' +
+        '      <g:description>' + xmlEsc(trunc(plain || (name + ' — ' + brand), 4900)) + '</g:description>\n' +
+        '      <g:link>' + xmlEsc(url(ppath[p.id][lang])) + '</g:link>\n' +
+        '      <g:image_link>' + xmlEsc(gallery[0]) + '</g:image_link>\n' +
+        gallery.slice(1, 10).map((g) => '      <g:additional_image_link>' + xmlEsc(g) + '</g:additional_image_link>\n').join('') +
+        '      <g:availability>' + (outOfStock ? 'out_of_stock' : 'in_stock') + '</g:availability>\n' +
+        '      <g:price>' + price.toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n' +
+        '      <g:condition>new</g:condition>\n' +
+        '      <g:brand>' + xmlEsc(brand) + '</g:brand>\n' +
+        '      <g:identifier_exists>no</g:identifier_exists>\n' +
+        (ptype ? '      <g:product_type>' + xmlEsc(ptype) + '</g:product_type>\n' : '') +
+        '    </item>');
+    });
+    return { count: items.length, xml: '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>' + xmlEsc(brand) + '</title>\n    <link>' + xmlEsc(url(homePath(lang))) + '</link>\n    <description>' + xmlEsc(META_DESC[lang]) + '</description>\n' + items.join('\n') + '\n  </channel>\n</rss>\n' };
+  };
+  const feedCounts = {};
+  LANGS.forEach((lang) => { const f = buildFeed(lang); feedCounts[lang] = f.count; write('merchant-feed-' + lang + '.xml', f.xml); if (lang === 'tr') write('merchant-feed.xml', f.xml); });
+  console.log('  Merchant feed: ' + SITE + '/merchant-feed.xml · ürün sayısı ' + JSON.stringify(feedCounts) + (feedSkipped.length ? ' · atlanan: ' + feedSkipped.join('; ') : ''));
+
   write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + sitemap.join('\n') + '\n</urlset>\n');
   write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 
@@ -633,6 +795,13 @@ function socials(settings) {
     if (!self || self[1] !== pageUrl) errors.push('hreflang kendi dilini göstermiyor (' + tag + ')');
     if (!hl.some((h) => h[0] === 'x-default')) errors.push('x-default yok (' + tag + ')');
   });
+  LANGS.forEach((lang) => {
+    const f = path.join(OUT, returnPath(lang).replace(/^\//, '') + 'index.html');
+    if (!fs.existsSync(f)) { errors.push('İade politikası sayfası yok: ' + lang); return; }
+    const h = fs.readFileSync(f, 'utf8');
+    if (h.indexOf('<link rel="canonical" href="' + esc(url(returnPath(lang))) + '">') < 0) errors.push('Canonical hatalı (iade ' + lang + ')');
+    if (!smLocs.has(url(returnPath(lang)))) errors.push("Sitemap'te yok: " + url(returnPath(lang)));
+  });
   const emptyCats = catList.filter((c) => !catProducts[c.id].length).map((c) => cName(c, 'tr'));
   const missing = { seo_title: [], seo_description: [], translation: {} };
   LANGS.forEach((l) => { missing.translation[l] = []; });
@@ -657,7 +826,7 @@ function socials(settings) {
   };
   try { fs.writeFileSync(path.join(ROOT, 'seo-report.json'), JSON.stringify(report, null, 2)); } catch (e) { /* salt okunur ortam */ }
 
-  console.log('✓ dist/ hazır: ' + LANGS.length + ' ana sayfa + ' + LANGS.length + ' Hakkımızda sayfası + ' + pageRecords.length + ' ürün sayfası + ' + catRecords.length + ' kategori sayfası, sitemap.xml, robots.txt');
+  console.log('✓ dist/ hazır: ' + LANGS.length + ' ana sayfa + ' + LANGS.length + ' Hakkımızda sayfası + ' + pageRecords.length + ' ürün sayfası + ' + catRecords.length + ' kategori sayfası, sitemap.xml, robots.txt, ' + LANGS.length + ' iade politikası sayfası, merchant-feed-*.xml');
   if (emptyCats.length) console.log('  (Ürünü olmayan kategoriler atlandı: ' + emptyCats.join(', ') + ' — ürün eklenince otomatik oluşur)');
   if (!products.length) console.log('  (Uyarı: ürün bulunamadı — yalnızca ana sayfalar üretildi.)');
   console.log('  Sitemap URL: ' + smLocs.size + ' · eksik SEO başlığı (otomatik üretilecek): ' + report.missing_stored_seo_title + ' · çevirisi eksik ürün: ' + JSON.stringify(report.missing_translation_products));

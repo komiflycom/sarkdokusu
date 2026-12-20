@@ -308,17 +308,48 @@
     } catch(e){}
     return '';
   }
+  /* Firma videosu ayarları (yönetici panelinden): genişlik %, hizalama, oran, otomatik oynatma. Geçersiz değerler varsayılana döner. */
+  function companyVideoOpts(story){
+    var w=parseInt(story.video_width,10); if(!isFinite(w)) w=100; w=Math.max(30,Math.min(100,w));
+    var al=['left','center','right'].indexOf(story.video_align)>-1?story.video_align:'center';
+    var ratio=['auto','16:9','4:3','1:1','9:16'].indexOf(story.video_ratio)>-1?story.video_ratio:'auto';
+    return { w:w, align:al, ratio:ratio, autoplay:story.video_autoplay===true };
+  }
+  function companyVideoFileUrl(story){
+    var p=String(story.video_file||'').trim();
+    if(!p||p.indexOf('..')>-1) return '';
+    return assetPublicUrl(p);
+  }
+  function buildCompanyVideoFrame(story){
+    var o=companyVideoOpts(story), file=companyVideoFileUrl(story), embed=file?'':videoEmbedUrl(story.video_url);
+    if(!file&&!embed) return null;
+    var box=document.createElement('div'); box.className='company-video-frame';
+    box.style.width='min(100%,'+Math.round(900*o.w/100)+'px)';
+    box.style.justifySelf={left:'start',center:'center',right:'end'}[o.align];
+    var ar=o.ratio==='auto'?(file?'':'16 / 9'):o.ratio.replace(':',' / ');
+    box.style.aspectRatio=ar||'auto';
+    if(file){
+      var v=document.createElement('video'); v.src=file; v.controls=true; v.playsInline=true; v.preload='metadata';
+      v.setAttribute('playsinline','');
+      if(o.autoplay){ v.muted=true; v.autoplay=true; v.loop=true; v.setAttribute('muted',''); v.setAttribute('autoplay',''); v.setAttribute('loop',''); }
+      v.style.cssText='display:block;width:100%;height:'+(ar?'100%':'auto')+';object-fit:contain';
+      v.setAttribute('aria-label','Firma ve mağaza tanıtım videosu');
+      box.appendChild(v);
+    } else {
+      var frame=document.createElement('iframe'); frame.src=embed; frame.title='Firma ve mağaza tanıtım videosu'; frame.loading='lazy'; frame.referrerPolicy='strict-origin-when-cross-origin'; frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; frame.allowFullscreen=true; box.appendChild(frame);
+    }
+    return box;
+  }
   function renderCompanyMedia(items, lang){
     var old=document.getElementById('company-media-section'); if(old) old.remove();
     var story=items.find(function(it){return it&&it.type==='story';}); if(!story) return;
-    var video=videoEmbedUrl(story.video_url), map=safeExternalUrl(story.location_url);
-    if(!video&&!map) return;
+    var frameBox=buildCompanyVideoFrame(story), map=safeExternalUrl(story.location_url);
+    if(!frameBox&&!map) return;
     var section=document.createElement('section'); section.id='company-media-section'; section.className='company-media-section';
     var wrap=document.createElement('div'); wrap.className='wrap company-media-inner';
-    if(video){
+    if(frameBox){
       var vh=document.createElement('h2'); vh.textContent=lang==='en'?'Visit our store':lang==='ar'?'زيارة متجرنا':lang==='de'?'Besuchen Sie unser Geschäft':lang==='fr'?'Visitez notre boutique':'Mağazamızı Tanıyın'; wrap.appendChild(vh);
-      var frameBox=document.createElement('div'); frameBox.className='company-video-frame';
-      var frame=document.createElement('iframe'); frame.src=video; frame.title='Firma ve mağaza tanıtım videosu'; frame.loading='lazy'; frame.referrerPolicy='strict-origin-when-cross-origin'; frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; frame.allowFullscreen=true; frameBox.appendChild(frame); wrap.appendChild(frameBox);
+      wrap.appendChild(frameBox);
     }
     if(map){
       var a=document.createElement('a'); a.className='btn company-map-link'; a.href=map; a.target='_blank'; a.rel='noopener noreferrer';
