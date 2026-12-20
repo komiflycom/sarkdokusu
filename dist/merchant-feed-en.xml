@@ -22,6 +22,42 @@
         <g:min_transit_time>2</g:min_transit_time>
         <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -49,6 +85,42 @@
         <g:max_handling_time>3</g:max_handling_time>
         <g:min_transit_time>2</g:min_transit_time>
         <g:max_transit_time>5</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
@@ -78,6 +150,42 @@
         <g:min_transit_time>2</g:min_transit_time>
         <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -106,6 +214,42 @@
         <g:min_transit_time>2</g:min_transit_time>
         <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -133,6 +277,42 @@
         <g:max_handling_time>3</g:max_handling_time>
         <g:min_transit_time>2</g:min_transit_time>
         <g:max_transit_time>5</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Standart</g:service>
+        <g:price>25.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>12</g:max_transit_time>
       </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
