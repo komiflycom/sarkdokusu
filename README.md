@@ -30,6 +30,22 @@ projesinde Framework Preset `Other`, **Build Command** `node build-seo.js` ve **
 Ürün ekleme sonrası otomatik tarama en geç yaklaşık 30 dakika içinde güncellenir. Anında yenilemek
 için GitHub → Actions → **SEO sayfalarını güncelle** → **Run workflow**.
 
+### Otomatik çeviri + SEO (5 dilde)
+- **Ürün eklerken/düzenlerken:** "Kaydederken boş dilleri otomatik çevir" işaretliyse (varsayılan), kaydet'e basınca
+  Türkçe ad/açıklamadan boş kalan EN/AR/DE/FR alanları çevrilir, ardından her dil için SEO alanları üretilip kaydedilir.
+  Dolu olan çevirilere dokunulmaz.
+- **Mevcut ürünler:** Ürünler listesinde **✨ Tüm ürünleri çevir + SEO hazırla** düğmesi, boş dilleri çevirir ve her ürün için
+  SEO başlığı, açıklaması, anahtar kelimeler, URL adı ve görsel alt metnini 5 dilde kaydeder. Elle girilenler korunur,
+  URL adı yalnızca boşsa üretilir. (Önce `supabase/migrations/001_seo_fields.sql` bir kez çalıştırılmış olmalıdır.)
+- Çeviri servisine ulaşılamazsa kayıt engellenmez; o dil Türkçe metinle yayınlanır, düğmeye tekrar basınca eksikler denenir.
+
+### Fiyatı göster / gizle
+Ürün formunda **"Fiyatı sitede göster"** kutusunu kapatırsanız o ürün için fiyat yerine "Fiyat için WhatsApp'tan yazın"
+görünür; düğme "Fiyat sor / WhatsApp" olur ve WhatsApp mesajı fiyat sormak için hazırlanır. Fiyat girmek zorunda değilsiniz.
+Fiyatı gizli ürünlerin sayfalarında fiyat/Offer şeması yazılmaz ve fiyat sıralamasında en sona gider.
+Önce `supabase/migrations/003_show_price.sql` dosyasını Supabase SQL Editor'de bir kez çalıştırın
+(mevcut ürünler fiyatını göstermeye devam eder). Çalıştırılmadıysa kutu admin panelinde görünmez.
+
 ### Google'da `site:sarkdokusu.com` kontrolü
 Google'ın yeni sayfaları dizine alması günler sürebilir; hızlandırmak için Search Console'da
 **Sitemaps** bölümüne `https://www.sarkdokusu.com/sitemap.xml` ekleyin (bir kez yeterli).

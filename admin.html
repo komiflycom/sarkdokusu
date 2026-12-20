@@ -119,6 +119,10 @@
                 <button class="btn btn-outline btn-sm" id="p-autotranslate" type="button">🌐 Türkçeden otomatik çevir</button>
                 <button class="btn btn-outline btn-sm" id="p-translate-this" type="button" hidden>🌐 Dile çevir</button>
                 <label class="check-row translate-overwrite">
+                  <input type="checkbox" id="p-autotranslate-save" checked>
+                  <span>Kaydederken boş dilleri otomatik çevir</span>
+                </label>
+                <label class="check-row translate-overwrite">
                   <input type="checkbox" id="p-translate-overwrite">
                   <span>Dolu çevirilerin üzerine yaz</span>
                 </label>
@@ -298,10 +302,14 @@
               </div>
               </div>
 
+              <div class="check-row" id="p-showprice-row">
+                <input type="checkbox" id="p-showprice" checked>
+                <label for="p-showprice">Fiyatı sitede göster <span class="hint">Kapalıysa fiyat yerine "Fiyat için WhatsApp'tan yazın" görünür; fiyatı girmek zorunda değilsiniz.</span></label>
+              </div>
               <div class="form-row">
                 <div class="field">
-                  <label for="p-price">Fiyat ($) <span class="req">*</span></label>
-                  <input class="input" id="p-price" type="text" inputmode="decimal" required placeholder="49.99">
+                  <label for="p-price">Fiyat ($) <span class="req" id="p-price-req">*</span></label>
+                  <input class="input" id="p-price" type="text" inputmode="decimal" placeholder="49.99">
                 </div>
                 <div class="field">
                   <label for="p-stock">Stok</label>
@@ -348,6 +356,9 @@
               <h2 id="list-title">Ürünler</h2>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <span class="count" id="product-count">—</span>
+                <button class="btn btn-outline btn-sm" id="bulk-seo-btn" type="button" title="Tüm ürünlerin SEO başlık, açıklama, anahtar kelime, URL adı ve görsel alt metnini 5 dilde otomatik hazırlayıp kaydeder">✨ Tüm ürünleri çevir + SEO hazırla</button>
+                <label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="bulk-seo-translate" checked> Boş dilleri de çevir</label>
+                <label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="bulk-seo-refresh"> Dolu otomatik alanları da yenile</label>
                 <button class="btn btn-outline btn-sm" id="export-xlsx-btn" type="button" title="Tüm ürünleri Excel dosyası olarak indir">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span id="export-xlsx-label">Excel'e aktar</span>
                 </button>
@@ -667,6 +678,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=seo1"></script>
+<script src="admin.js?v=price1"></script>
 </body>
 </html>

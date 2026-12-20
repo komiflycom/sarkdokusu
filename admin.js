@@ -33,6 +33,7 @@
   var SEO_COL = { seotitle:'seo_title', seodesc:'seo_description', slug:'slug', seokw:'seo_keywords', imgalt:'image_alt' };
   var SEO_SELECT = 'updated_at,seo_manual,'+['slug','seo_title','seo_description','seo_keywords','image_alt'].map(function(c){ return LANGS_SQL(c); }).join(',');
   var hasSeoCols = true, seoManual = {};
+  var hasShowPriceCol = true;   /* 003_show_price.sql çalıştırılmadıysa false: seçenek gizlenir */
   function LANGS_SQL(c){ return ['tr','en','ar','de','fr'].map(function(l){ return c+'_'+l; }).join(','); }
   var catEditingId = null, catLang = 'tr';
   var bannerLang = 'tr', bannerPendingFile = null;
@@ -292,9 +293,22 @@
   function upper(lang){ return String(lang||'tr').toUpperCase(); }
 
   /* ===================== ÜRÜNLER ===================== */
+  function probeShowPrice(){
+    return sb.from('products').select('show_price').limit(1).then(function(r){
+      hasShowPriceCol = !(r.error && (String(r.error.code||'')==='42703' || /show_price|does not exist|schema cache/i.test(String(r.error.message||''))));
+      if (els.showPriceRow) els.showPriceRow.hidden = !hasShowPriceCol;
+    }, function(){ });
+  }
+  function syncPriceRequired(){
+    var show = !els.showPrice || els.showPrice.checked || !hasShowPriceCol;
+    var r = byId('p-price-req'); if (r) r.hidden = !show;
+  }
   function loadProducts(){
+    return probeShowPrice().then(loadProductsNow);
+  }
+  function loadProductsNow(){
     if (els.listState){ els.listState.hidden=false; els.listState.textContent='Ürünler yükleniyor…'; }
-    var COLS='id,name,description,price,category,category_id,image_url,stock,active,sort_order,created_at,name_tr,name_en,name_ar,name_de,name_fr,desc_tr,desc_en,desc_ar,desc_de,desc_fr';
+    var COLS=(hasShowPriceCol?'show_price,':'')+'id,name,description,price,category,category_id,image_url,stock,active,sort_order,created_at,name_tr,name_en,name_ar,name_de,name_fr,desc_tr,desc_en,desc_ar,desc_de,desc_fr';
     function q(cols){ return sb.from('products').select(cols).order('created_at',{ascending:false}); }
     function isSchemaErr(err){ return /image_url_2|images|does not exist|schema cache/i.test(String(err.message||'')) || String(err.code||'')==='42703'; }
     return q(COLS+',image_url_2,images,'+SEO_SELECT).then(function(res0){
@@ -364,12 +378,13 @@
     var title = document.createElement('div'); title.className='admin-item-title';
     title.textContent = getProdName(p,'tr') || 'İsimsiz ürün'; title.title = title.textContent;
     var meta = document.createElement('div'); meta.className='admin-item-meta';
-    var priceSpan = document.createElement('span'); priceSpan.textContent=formatPrice(p.price); meta.appendChild(priceSpan);
+    var priceSpan = document.createElement('span'); priceSpan.textContent=(p.show_price===false?'—':formatPrice(p.price)); meta.appendChild(priceSpan);
     meta.appendChild(sep());
     var stockSpan = document.createElement('span'); stockSpan.textContent='Stok: '+(p.stock==null?'—':String(p.stock)); meta.appendChild(stockSpan);
     meta.appendChild(sep());
     var catName = categoryNameForProduct(p);
     if (catName){ var catSpan=document.createElement('span'); catSpan.textContent=catName; meta.appendChild(catSpan); meta.appendChild(sep()); }
+    if (p.show_price===false){ var hp=document.createElement('span'); hp.className='status-tag off'; hp.textContent='Fiyat gizli'; meta.appendChild(hp); meta.appendChild(sep()); }
     var tag = document.createElement('span'); tag.className='status-tag '+(p.active===false?'off':'on');
     tag.textContent = p.active===false?'Yayında değil':'Yayında'; meta.appendChild(tag);
     body.appendChild(title); body.appendChild(meta);
@@ -486,6 +501,104 @@
     }
     return '';
   }
+
+  /* Anahtar kelimeler: ürün adı + ad sözcükleri + kategori + marka (virgülle, en çok 200 karakter). */
+  function seoKeywords(name, cat, brand){
+    var out = [], seen = {};
+    function add(w){ w = String(w||'').replace(/\s+/g,' ').trim(); var k = w.toLowerCase(); if (w.length < 3 || seen[k]) return; seen[k] = 1; out.push(w); }
+    add(name); if (cat) add(cat);
+    String(name||'').split(/[\s,;:|\/\-–—()]+/).forEach(add);
+    add(brand);
+    var s = '';
+    for (var i=0;i<out.length;i++){ var n = s ? s+', '+out[i] : out[i]; if (n.length > 200) break; s = n; }
+    return s;
+  }
+  function seoCategoryNameFor(p, l){
+    if (!p.category_id) return '';
+    for (var i=0;i<categories.length;i++){
+      if (String(categories[i].id)===String(p.category_id)) return categories[i]['name_'+l] || categories[i].name_tr || '';
+    }
+    return '';
+  }
+  /* Kayıtlı bir ürün için SEO yükü üretir (forma dokunmaz). Elle girilenler (seo_manual) korunur;
+     slug yalnızca boşsa üretilir; refresh=false ise yalnızca BOŞ alanlar doldurulur. */
+  function seoPayloadForProduct(p, refresh){
+    var manual = (p.seo_manual && typeof p.seo_manual==='object' && !Array.isArray(p.seo_manual)) ? p.seo_manual : {};
+    var payload = {}, filled = 0;
+    var slugs = {};
+    LANGS.forEach(function(l){ slugs[l] = seoSlugify(p['name_'+l] || (l==='tr' ? (p.name||'') : '')); });
+    LANGS.forEach(function(l){
+      var name = String(p['name_'+l] || (l==='tr' ? (p.name||'') : '')).trim();
+      if (!name) return;
+      var desc = String(p['desc_'+l] || (l==='tr' ? (p.description||'') : '')).trim();
+      var cat = seoCategoryNameFor(p, l), brand = seoBrand(l);
+      var want = {
+        seotitle: seoTrunc(name, 52)+' | '+brand,
+        seodesc:  seoTrunc(desc || (name + (cat ? ' — '+cat : '') + ' | ' + brand), 155),
+        slug:     slugs[l] || slugs.en || slugs.tr,
+        seokw:    seoKeywords(name, cat, brand),
+        imgalt:   seoTrunc(name + (cat ? ' — '+cat : ''), 125)
+      };
+      SEO_FIELDS.forEach(function(f){
+        var col = SEO_COL[f]+'_'+l, cur = String(p[col]||'').trim(), v = want[f];
+        if (!v || cur===v) return;
+        if (cur && (manual[col] || !refresh)) return;     /* elle girilen / yenileme kapalıyken dolu olan korunur */
+        if (f==='slug' && cur) return;                    /* slug değişirse sayfa adresi değişir */
+        payload[col] = v; filled++;
+      });
+    });
+    return { payload: payload, filled: filled };
+  }
+  /* Ürün listesinden: tüm ürünlerde (1) boş dilleri Türkçeden çevirir, (2) 5 dilde SEO başlığı, açıklaması,
+     anahtar kelimeler, URL adı ve görsel alt metnini hazırlar, (3) veritabanına kaydeder. */
+  function bulkAutoSeo(){
+    if (busy) return;
+    if (!hasSeoCols){ toast('Önce supabase/migrations/001_seo_fields.sql dosyasını Supabase SQL Editor\'de çalıştırın.','error'); return; }
+    if (!products.length){ toast('Ürün yok.','info'); return; }
+    var refresh = !!(els.bulkSeoRefresh && els.bulkSeoRefresh.checked);
+    var doTr = !els.bulkSeoTranslate || els.bulkSeoTranslate.checked;
+    function nameTrOf(p){ return String(p.name_tr || p.name || '').trim(); }
+    function descTrOf(p){ return String(p.desc_tr || p.description || '').trim(); }
+    function trJobsOf(p){
+      return doTr ? missingTranslationJobs(function(f,l){ return p[(f==='name'?'name_':'desc_')+l]; }, nameTrOf(p), descTrOf(p)) : [];
+    }
+    var need = products.filter(function(p){ return trJobsOf(p).length || seoPayloadForProduct(p, refresh).filled; });
+    if (!need.length){ toast('Hazırlanacak bir şey yok: çeviriler ve SEO alanları dolu.','info'); return; }
+    var nTr = need.filter(function(p){ return trJobsOf(p).length; }).length;
+    if (!window.confirm(need.length+' ürün işlenecek'+(nTr ? ' ('+nTr+' ürünün boş dilleri önce Türkçeden otomatik çevrilecek)' : '')+
+      '. Her dil için SEO başlığı, açıklama, anahtar kelime, URL adı ve görsel alt metni hazırlanıp kaydedilecek.\nElle girdikleriniz korunur. Devam edilsin mi?')) return;
+    setBusy(true, 'Hazırlanıyor…');
+    var done = 0, failed = 0, trFailed = 0, firstErr = '';
+    need.reduce(function(chain, p){
+      return chain.then(function(){
+        var payload = {};
+        var tj = trJobsOf(p);
+        return runTranslationJobs(tj, function(job, out){ payload[(job.field==='name'?'name_':'desc_')+job.lang] = out; })
+          .then(function(f){
+            trFailed += f;
+            var merged = {}; Object.keys(p).forEach(function(k){ merged[k] = p[k]; });
+            Object.keys(payload).forEach(function(k){ merged[k] = payload[k]; });
+            var seo = seoPayloadForProduct(merged, refresh);
+            Object.keys(seo.payload).forEach(function(k){ payload[k] = seo.payload[k]; });
+            if (!Object.keys(payload).length) return;
+            return sb.from('products').update(payload).eq('id', p.id).select('id').then(function(r){
+              expectOneRow(r, false);
+              Object.keys(payload).forEach(function(k){ p[k] = payload[k]; });
+            });
+          })
+          .then(function(){ done++; if (els.saveLabel) els.saveLabel.textContent = 'Hazırlanıyor… '+done+'/'+need.length; })
+          .catch(function(err){ failed++; if (!firstErr) firstErr = errText(err); });
+      });
+    }, Promise.resolve()).then(function(){
+      setBusy(false);
+      var msg = done+' ürün hazırlandı ve kaydedildi.';
+      if (trFailed) msg += ' '+trFailed+' çeviri yapılamadı (tekrar basarsanız eksikler denenir).';
+      if (failed) toast(msg+' '+failed+' ürün kaydedilemedi: '+firstErr,'error');
+      else toast(msg,'success');
+      renderProductList();
+    });
+  }
+
   /* Boş / otomatik alanları doldurur. overwriteManual=true ise elle girilenler de yenilenir (slug hariç, bkz. ipucu). */
   function autoSeoProduct(overwriteManual, silent){
     saveProductLangFromFields(prodLang);
@@ -508,6 +621,7 @@
       put('seodesc', seoTrunc(desc || (name + (cat ? ' — '+cat : '') + ' | ' + brand), 155));
       put('slug', slugs[l] || slugs.en || slugs.tr);
       put('imgalt', seoTrunc(name + (cat ? ' — '+cat : ''), 125));
+      put('seokw', seoKeywords(name, cat, brand));
     });
     loadProductLangToFields(prodLang);
     if (!silent) toast(filled ? 'SEO alanları oluşturuldu ('+filled+'). Kontrol edip kaydedin.' : 'Doldurulacak SEO alanı yok (elle girilenler korunur).', filled ? 'success' : 'info');
@@ -601,6 +715,46 @@
     });
   }
 
+  /* Çevrilecek (boş) ad/açıklama alanlarını döndürür: kaynak = Türkçe. */
+  function missingTranslationJobs(get, nameTr, descTr){
+    var jobs = [];
+    LANGS.forEach(function(l){
+      if (l==='tr') return;
+      if (nameTr && !String(get('name',l)||'').trim()) jobs.push({ field:'name', lang:l, text:nameTr, max:120 });
+      if (descTr && !String(get('desc',l)||'').trim()) jobs.push({ field:'desc', lang:l, text:descTr, max:1200 });
+    });
+    return jobs;
+  }
+  /* İşleri dil başına sıralı, diller arası paralel çalıştırır; set(job, çeviri) ile sonucu yazar. Hata sayısını döndürür. */
+  function runTranslationJobs(jobs, set){
+    var failed = 0, byLang = {};
+    jobs.forEach(function(job){ (byLang[job.lang] = byLang[job.lang] || []).push(job); });
+    return Promise.all(Object.keys(byLang).map(function(l){
+      return byLang[l].reduce(function(chain, job){
+        return chain.then(function(){
+          return translateText(job.text, job.lang).then(function(out){
+            out = String(out||'').trim().slice(0, job.max);
+            if (out) set(job, out); else failed++;
+          }).catch(function(){ failed++; });
+        });
+      }, Promise.resolve());
+    })).then(function(){ return failed; });
+  }
+  /* Kayıt öncesi: formdaki boş dilleri Türkçeden doldurur. Çeviri başarısız olsa da kayıt engellenmez. */
+  function ensureFormTranslations(){
+    if (!els.autoTranslateSave || !els.autoTranslateSave.checked) return Promise.resolve();
+    saveProductLangFromFields(prodLang);
+    var jobs = missingTranslationJobs(function(f,l){ return els[(f==='name'?'pName_':'pDesc_')+l]; },
+      (els['pName_tr']||'').trim(), (els['pDesc_tr']||'').trim());
+    if (!jobs.length) return Promise.resolve();
+    setBusy(true, 'Diller çevriliyor…');
+    return runTranslationJobs(jobs, function(job, out){ els[(job.field==='name'?'pName_':'pDesc_')+job.lang] = out; })
+      .then(function(failed){
+        loadProductLangToFields(prodLang);
+        if (failed) toast('Bazı çeviriler yapılamadı ('+failed+'/'+jobs.length+'); o diller Türkçe metinle yayınlanır. Ürünü sonra düzenleyip "çevir"e basabilirsiniz.','error');
+      });
+  }
+
   function autoTranslateCategory(){
     if (translating) return;
     saveCatLangFromFields(catLang);
@@ -635,6 +789,7 @@
     if (els.productForm) els.productForm.reset();
     if (els.productId) els.productId.value='';
     if (els.active) els.active.checked=true;
+    syncPriceRequired();
     if (els.formTitle) els.formTitle.textContent='Yeni ürün';
     if (els.cancelEdit) els.cancelEdit.hidden=true;
     setLangTabsActive(els.productLangTabs, 'tr');
@@ -655,7 +810,9 @@
     var sm = p.seo_manual;
     if (typeof sm === 'string'){ try { sm = JSON.parse(sm); } catch(e){ sm = null; } }
     seoManual = (sm && typeof sm==='object' && !Array.isArray(sm)) ? JSON.parse(JSON.stringify(sm)) : {};
-    if (els.price) els.price.value = p.price==null?'':String(p.price);
+    if (els.showPrice) els.showPrice.checked = p.show_price!==false;
+    if (els.price) els.price.value = (p.show_price===false && Number(p.price)===0) ? '' : (p.price==null?'':String(p.price));
+    syncPriceRequired();
     if (els.stock) els.stock.value = p.stock==null?'':String(p.stock);
     if (els.categoryId) els.categoryId.value = p.category_id || '';
     if (els.active) els.active.checked = p.active!==false;
@@ -758,7 +915,9 @@
     var nameTr = (els['pName_tr']||'').trim();
     if (!nameTr) return { error:'Ürün adı (Türkçe) zorunludur.' };
     if (nameTr.length>120) return { error:'Ürün adı en fazla 120 karakter olabilir.' };
-    var price = parsePrice(els.price?els.price.value:'');
+    var showPrice = !hasShowPriceCol || !els.showPrice || els.showPrice.checked;
+    var priceRaw = els.price ? String(els.price.value).trim() : '';
+    var price = (!showPrice && priceRaw==='') ? 0 : parsePrice(priceRaw);
     if (!isFinite(price)||price<0) return { error:'Geçerli bir fiyat girin (örn. 49.99).' };
     var stockRaw = els.stock?String(els.stock.value).trim():'';
     var stock = stockRaw===''?null:Number(stockRaw);
@@ -769,6 +928,7 @@
       description: (els['pDesc_tr']||'').trim() || null,
       active: !!(els.active && els.active.checked)
     };
+    if (hasShowPriceCol) payload.show_price = showPrice;
     payload.name_tr = nameTr;
     payload.name_en = (els['pName_en']||'').trim() || null;
     payload.name_ar = (els['pName_ar']||'').trim() || null;
@@ -797,8 +957,18 @@
     else payload.category = null;
     return { value: payload };
   }
+  var savingStarted = false;
   function saveProduct(e){
     if (e) e.preventDefault();
+    if (busy || savingStarted) return;
+    savingStarted = true;
+    var trName = (els['pName_tr']||'').trim();
+    saveProductLangFromFields(prodLang);
+    trName = (els['pName_tr']||'').trim();
+    var pre = trName ? ensureFormTranslations() : Promise.resolve();
+    pre.catch(function(){}).then(function(){ setBusy(false); savingStarted = false; saveProductNow(); });
+  }
+  function saveProductNow(){
     if (busy) return;
     showAlert(els.globalAlert,'');
     var collected = collectProductForm();
@@ -875,7 +1045,7 @@
   }
   function duplicateProduct(p){
     var copy = {};
-    ['name_tr','name_en','name_ar','name_de','name_fr','desc_tr','desc_en','desc_ar','desc_de','desc_fr','price','category','category_id','stock'].forEach(function(k){
+    ['name_tr','name_en','name_ar','name_de','name_fr','desc_tr','desc_en','desc_ar','desc_de','desc_fr','price','category','category_id','stock'].concat(hasShowPriceCol?['show_price']:[]).forEach(function(k){
       if (p[k]!==undefined) copy[k]=p[k];
     });
     copy.name_tr = (p.name_tr||p.name||'Kopya') + ' (kopya)';
@@ -1624,6 +1794,8 @@
     if (els.translateThis) els.translateThis.addEventListener('click', function(){ autoTranslateProduct(prodLang); });
     if (els.autoSeo) els.autoSeo.addEventListener('click', function(){ autoSeoProduct(!!(els.seoOverwrite && els.seoOverwrite.checked), false); });
     bindSeoManualFlags();
+    if (els.showPrice) els.showPrice.addEventListener('change', syncPriceRequired);
+    if (els.bulkSeo) els.bulkSeo.addEventListener('click', bulkAutoSeo);
     if (els.catAutoTranslate) els.catAutoTranslate.addEventListener('click', autoTranslateCategory);
     var exportBtn = byId('export-xlsx-btn');
     if (exportBtn) exportBtn.addEventListener('click', exportProductsExcel);
@@ -1699,13 +1871,14 @@
     els.panelTitle=byId('topbar-title');
     els.productForm=byId('product-form'); els.productId=byId('product-id');
     els.productLangTabs=byId('product-lang-tabs');
-    els.autoTranslate=byId('p-autotranslate'); els.translateOverwrite=byId('p-translate-overwrite');
+    els.autoTranslate=byId('p-autotranslate'); els.autoTranslateSave=byId('p-autotranslate-save'); els.translateOverwrite=byId('p-translate-overwrite');
     els.translateThis=byId('p-translate-this'); els.autoSeo=byId('p-autoseo'); els.seoOverwrite=byId('p-seo-overwrite');
     LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l]=''; }); });
-    els.price=byId('p-price'); els.stock=byId('p-stock'); els.categoryId=byId('p-category-id');
+    els.showPrice=byId('p-showprice'); els.showPriceRow=byId('p-showprice-row'); els.price=byId('p-price'); els.stock=byId('p-stock'); els.categoryId=byId('p-category-id');
     els.images=byId('p-images'); els.camera=byId('p-camera'); els.cameraBtn=byId('p-camera-btn'); els.galleryGrid=byId('gallery-grid'); els.img2Warn=byId('img2-warn');
     els.active=byId('p-active'); els.saveBtn=byId('save-btn'); els.saveLabel=byId('save-label');
     els.resetBtn=byId('reset-btn'); els.cancelEdit=byId('cancel-edit'); els.formTitle=byId('form-title');
+    els.bulkSeo=byId('bulk-seo-btn'); els.bulkSeoRefresh=byId('bulk-seo-refresh'); els.bulkSeoTranslate=byId('bulk-seo-translate');
     els.list=byId('admin-list'); els.productCount=byId('product-count'); els.listState=byId('list-state');
     els.categoryForm=byId('category-form'); els.catId=byId('cat-id'); els.catLangTabs=byId('cat-lang-tabs');
     LANGS.forEach(function(l){ els['catName_'+l]=''; });

@@ -42,6 +42,8 @@
   function curLang(){ return (window.__sarkI18n && window.__sarkI18n.current) || 'tr'; }
   function byId(id){ return document.getElementById(id); }
 
+  function priceHidden(p){ return !!p && p.show_price===false; }
+  function orderLabel(p){ return t(priceHidden(p)?'product.price_btn':'product.order_btn'); }
   function formatPrice(v){
     var n = Number(v);
     if (v===null||v===undefined||v===''||!isFinite(n)) return '—';
@@ -162,7 +164,11 @@
     var sb=window.__sarkSupabase;
     function q(cols){ return sb.from('products').select(cols).eq('active',true).order('created_at',{ascending:false}); }
     /* Sırayla dene: galeri (images) -> 2. görselli set -> tam set -> temel set */
-    return q(PRODUCT_COLS_GALLERY).then(function(res0){
+    return q(PRODUCT_COLS_GALLERY+',show_price').then(function(rsp){
+      if (!rsp.error) return rsp;
+      if (!isSchemaError(rsp.error)) throw rsp.error;
+      return q(PRODUCT_COLS_GALLERY);          /* 003_show_price.sql çalıştırılmamış: tüm fiyatlar görünür */
+    }).then(function(res0){
       if (!res0.error) return Array.isArray(res0.data)?res0.data:[];
       if (!isSchemaError(res0.error)) throw res0.error;
       return q(PRODUCT_COLS_IMG2).then(function(res){
@@ -502,7 +508,7 @@
     if (desc){ var d=document.createElement('p'); d.className='card-desc'; d.textContent=String(desc); body.appendChild(d); }
     var foot=document.createElement('div'); foot.className='card-foot';
     var priceRow=document.createElement('div'); priceRow.className='price-row';
-    var price=document.createElement('span'); price.className='price'; price.textContent=formatPrice(product.price); priceRow.appendChild(price);
+    var price=document.createElement('span'); price.className='price'; price.textContent=priceHidden(product)?t('price.ask'):formatPrice(product.price); if (priceHidden(product)) price.classList.add('price-ask'); priceRow.appendChild(price);
     if (hasStock){
       var sn=document.createElement('span'); sn.className='stock-note';
       if (stock<=0){ sn.classList.add('is-out'); sn.textContent=t('stock.out'); }
@@ -515,12 +521,12 @@
     var link=buildWhatsAppLink(product);
     if (!link){
       wa.setAttribute('role','button'); wa.setAttribute('aria-disabled','true'); wa.href='#';
-      wa.textContent=t('product.order_btn');
+      wa.textContent=orderLabel(product);
       wa.addEventListener('click',function(e){ e.preventDefault(); toast(t('toast.whatsapp_missing'),'error'); });
     } else if (isOut){
       wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=t('product.stock_query');
     } else {
-      wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=t('product.order_btn');
+      wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=orderLabel(product);
       wa.setAttribute('aria-label',t('product.order_aria',{name:name}));
     }
     foot.appendChild(wa); body.appendChild(foot); li.appendChild(body);
@@ -532,7 +538,9 @@
     var number=String(CONFIG.whatsappNumber).replace(/\D/g,'');
     var store=brandName();
     var name=getProdName(product);
-    var lines=[t('wa.greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price',{price:formatPrice(product.price)}),t('wa.id',{id:String(product.id||'')})];
+    var lines=priceHidden(product)
+      ? [t('wa.support_greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price_ask'),t('wa.id',{id:String(product.id||'')})]
+      : [t('wa.greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price',{price:formatPrice(product.price)}),t('wa.id',{id:String(product.id||'')})];
     return 'https://wa.me/'+number+'?text='+encodeURIComponent(lines.join('\n'));
   }
 
@@ -658,7 +666,7 @@
     var catName=product.category_id?catNameById(product.category_id):(product.category||'');
     if (catName){ var catTag=document.createElement('span'); catTag.className='pd-cat'; catTag.textContent=catName; info.appendChild(catTag); }
     var title=document.createElement('h2'); title.className='pd-title'; title.textContent=name||t('product.unnamed'); info.appendChild(title);
-    var priceEl=document.createElement('div'); priceEl.className='pd-price'; priceEl.textContent=formatPrice(product.price); info.appendChild(priceEl);
+    var priceEl=document.createElement('div'); priceEl.className='pd-price'+(priceHidden(product)?' price-ask':''); priceEl.textContent=priceHidden(product)?t('price.ask'):formatPrice(product.price); info.appendChild(priceEl);
     var stock=Number(product.stock);
     var hasStock=product.stock!==null&&product.stock!==undefined&&product.stock!==''&&isFinite(stock);
     if (hasStock){
@@ -675,12 +683,12 @@
     var link=buildWhatsAppLink(product);
     if (!link){
       wa.setAttribute('role','button'); wa.setAttribute('aria-disabled','true'); wa.href='#';
-      wa.textContent=t('product.order_btn');
+      wa.textContent=orderLabel(product);
       wa.addEventListener('click',function(e){ e.preventDefault(); toast(t('toast.whatsapp_missing'),'error'); });
     } else if (isOut){
       wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=t('product.stock_query');
     } else {
-      wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=t('product.order_btn');
+      wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=orderLabel(product);
       wa.setAttribute('aria-label',t('product.order_aria',{name:name}));
     }
     info.appendChild(wa);
@@ -709,8 +717,10 @@
       return hay.indexOf(q)>-1;
     });
     var num=function(p){ var n=Number(p.price); return isFinite(n)?n:0; };
-    if (state.sort==='price_asc') out=out.slice().sort(function(a,b){ return num(a)-num(b); });
-    else if (state.sort==='price_desc') out=out.slice().sort(function(a,b){ return num(b)-num(a); });
+    /* Fiyatı gizli ürünler fiyat sıralamasında her zaman sona gider */
+    var byPrice=function(dir){ return function(a,b){ var ha=priceHidden(a), hb=priceHidden(b); if (ha||hb) return ha===hb?0:(ha?1:-1); return dir*(num(a)-num(b)); }; };
+    if (state.sort==='price_asc') out=out.slice().sort(byPrice(1));
+    else if (state.sort==='price_desc') out=out.slice().sort(byPrice(-1));
     else if (state.sort==='newest') out=out.slice().sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
     return out;
   }

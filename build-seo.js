@@ -474,18 +474,19 @@ function socials(settings) {
       const catHref = catObj && cpath[catObj.id] && cpath[catObj.id][lang] ? cpath[catObj.id][lang] : '';
       const stock = Number(p.stock), hasStock = p.stock !== null && p.stock !== undefined && p.stock !== '' && isFinite(stock);
       const out = hasStock && stock <= 0;
-      const price = formatPrice(p.price, lang);
+      const hidePrice = p.show_price === false;          // fiyatı gizli ürün: fiyat/Offer yazılmaz, WhatsApp'tan sorulur
+      const price = hidePrice ? '' : formatPrice(p.price, lang);
       const pageUrl = url(altPaths[lang]);
       const title = hasOwn(p, lang, 'seo_title') ? p['seo_title_' + lang].trim() : trunc(name, 55) + ' | ' + brand;
       const alt = hasOwn(p, lang, 'image_alt') ? p['image_alt_' + lang].trim() : name;
       const description = hasOwn(p, lang, 'seo_description') ? p['seo_description_' + lang].trim() : trunc(desc || (name + ' — ' + META_DESC[lang]), 158);
-      const msg = [dict['wa.greeting'].replace('{store}', brand), '', dict['wa.product'].replace('{name}', name), price ? dict['wa.price'].replace('{price}', price) : '', pageUrl].filter((x, i) => x || i === 1).join('\n');
+      const msg = [(hidePrice ? dict['wa.support_greeting'] : dict['wa.greeting']).replace('{store}', brand), '', dict['wa.product'].replace('{name}', name), hidePrice ? dict['wa.price_ask'] : (price ? dict['wa.price'].replace('{price}', price) : ''), pageUrl].filter((x, i) => x || i === 1).join('\n');
       const wa = 'https://wa.me/' + String(settings.whatsapp || cfg.whatsappNumber).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
 
       const ld = [
         { '@context': 'https://schema.org', '@type': 'Product', '@id': pageUrl + '#product', name, description: desc || description, sku: String(p.id),
           image: gallery.length ? gallery : undefined, brand: { '@type': 'Brand', name: brand }, category: cat || undefined, inLanguage: lang,
-          offers: Number.isFinite(Number(p.price)) && p.price !== '' && p.price !== null ? {
+          offers: !hidePrice && Number.isFinite(Number(p.price)) && p.price !== '' && p.price !== null ? {
             '@type': 'Offer', url: pageUrl, price: Number(p.price).toFixed(2), priceCurrency: currencyOf(lang),
             availability: out ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition',
             seller: { '@type': 'Organization', name: brand } } : undefined },
@@ -509,9 +510,9 @@ function socials(settings) {
         '\n  <link rel="icon" href="/logo.png" type="image/png">\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/style.css?v=fix5">\n  <link rel="stylesheet" href="/storefront.css?v=ty1">\n</head>\n<body' + (lang === 'ar' ? ' class="is-rtl"' : '') + '>\n  ' + header +
         '\n  <main class="product-page"><div class="wrap">\n    <nav class="breadcrumb" aria-label="breadcrumb"><a href="' + home + '">' + esc(brand) + '</a> › <a href="' + home + '#koleksiyon">' + esc(dict['catalog.title']) + '</a> › ' + (catHref ? '<a href="' + esc(catHref) + '">' + esc(cat) + '</a> › ' : '') + '<span>' + esc(name) + '</span></nav>\n    <article class="pp-grid">\n      ' +
         (img ? '<img class="pp-img" src="' + esc(img) + '" alt="' + esc(alt) + '" width="800" height="800" decoding="async">' : '<div class="pp-img" role="img" aria-label="' + esc(alt) + '" style="aspect-ratio:1/1"></div>') +
-        '\n      <div class="pp-info">\n        ' + (cat ? '<p class="pp-cat">' + (catHref ? '<a href="' + esc(catHref) + '">' + esc(cat) + '</a>' : esc(cat)) + '</p>' : '') + '<h1>' + esc(name) + '</h1>\n        ' + (price ? '<p class="pp-price">' + esc(price) + '</p>' : '') +
+        '\n      <div class="pp-info">\n        ' + (cat ? '<p class="pp-cat">' + (catHref ? '<a href="' + esc(catHref) + '">' + esc(cat) + '</a>' : esc(cat)) + '</p>' : '') + '<h1>' + esc(name) + '</h1>\n        ' + (hidePrice ? '<p class="pp-price price-ask">' + esc(dict['price.ask']) + '</p>' : price ? '<p class="pp-price">' + esc(price) + '</p>' : '') +
         (stockTxt ? '<p class="pp-stock">' + esc(stockTxt) + '</p>' : '') + (desc ? '<p class="pp-desc">' + esc(desc) + '</p>' : '') +
-        '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict['product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n</body>\n</html>\n';
+        '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict[hidePrice ? 'product.price_btn' : 'product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n</body>\n</html>\n';
       write(altPaths[lang].replace(/^\//, '') + 'index.html', page);
       pageRecords.push({ id: p.id, lang, file: altPaths[lang].replace(/^\//, '') + 'index.html', url: pageUrl, title, description, hasImg: !!img });
     });
@@ -555,7 +556,7 @@ function socials(settings) {
       const footer = fixLinks(translate(absolutize(footerHtml), dict)).replace(/<span id="year">[^<]*<\/span>/, new Date().getFullYear());
 
       const cards = list.map((p) => {
-        const im = productImageList(cfg, p)[0] || '', pn = pName(p, lang, DICT), pr = formatPrice(p.price, lang);
+        const im = productImageList(cfg, p)[0] || '', pn = pName(p, lang, DICT), pr = p.show_price === false ? '' : formatPrice(p.price, lang);
         return '<li class="cat-card"><a href="' + esc(ppath[p.id][lang]) + '">' + (im ? '<img src="' + esc(im) + '" alt="' + esc(hasOwn(p, lang, 'image_alt') ? p['image_alt_' + lang].trim() : pn) + '" width="400" height="400" loading="lazy" decoding="async">' : '<span class="cat-card-ph" aria-hidden="true"></span>') +
           '<span class="cat-card-name">' + esc(pn) + '</span>' + (pr ? '<span class="cat-card-price">' + esc(pr) + '</span>' : '') + '</a></li>';
       }).join('');

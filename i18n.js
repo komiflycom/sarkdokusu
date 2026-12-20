@@ -65,7 +65,8 @@
       'count.products': '{n} ürün', 'loading': 'Yükleniyor…',
       'error.fetch': 'Veritabanına erişilemedi. Tablo ve izinlerin (RLS politikaları) Supabase tarafında hazır olduğundan emin olun. ({detail})',
       'wa.greeting': 'Merhaba, {store} üzerinden sipariş vermek istiyorum.',
-      'wa.product': 'Ürün: {name}', 'wa.price': 'Fiyat: {price}', 'wa.id': 'Ürün ID: {id}'
+      'wa.product': 'Ürün: {name}', 'wa.price': 'Fiyat: {price}', 'wa.id': 'Ürün ID: {id}',
+      "price.ask": "Fiyat için WhatsApp'tan yazın", "product.price_btn": "Fiyat sor / WhatsApp", "wa.price_ask": "Bu ürünün fiyat bilgisini almak istiyorum."
     },
     en: {
       'page.title': 'Şark Dokusu — Natural Handmade Products',
@@ -121,7 +122,8 @@
       'count.products': '{n} products', 'loading': 'Loading…',
       'error.fetch': 'Could not reach the database. Make sure the table and RLS policies are set up in Supabase. ({detail})',
       'wa.greeting': 'Hello, I would like to place an order from {store}.',
-      'wa.product': 'Product: {name}', 'wa.price': 'Price: {price}', 'wa.id': 'Product ID: {id}'
+      'wa.product': 'Product: {name}', 'wa.price': 'Price: {price}', 'wa.id': 'Product ID: {id}',
+      "price.ask": "Message us on WhatsApp for price", "product.price_btn": "Ask price / WhatsApp", "wa.price_ask": "I would like to know the price of this product."
     },
     ar: {
       'page.title': 'شرق دوقوسو — منتجات طبيعية يدوية الصنع',
@@ -177,7 +179,8 @@
       'count.products': '{n} منتجات', 'loading': 'جارٍ التحميل…',
       'error.fetch': 'تعذّر الوصول إلى قاعدة البيانات. تأكد من إعداد الجدول وسياسات RLS في Supabase. ({detail})',
       'wa.greeting': 'مرحبًا، أريد تقديم طلب من {store}.',
-      'wa.product': 'المنتج: {name}', 'wa.price': 'السعر: {price}', 'wa.id': 'معرف المنتج: {id}'
+      'wa.product': 'المنتج: {name}', 'wa.price': 'السعر: {price}', 'wa.id': 'معرف المنتج: {id}',
+      "price.ask": "راسلنا عبر واتساب لمعرفة السعر", "product.price_btn": "اسأل عن السعر / واتساب", "wa.price_ask": "أرغب في معرفة سعر هذا المنتج."
     },
     de: {
       'page.title': 'Şark Dokusu — Natürliche Handgemachte Produkte',
@@ -233,7 +236,8 @@
       'count.products': '{n} Produkte', 'loading': 'Wird geladen…',
       'error.fetch': 'Datenbank nicht erreichbar. Stelle sicher, dass Tabelle und RLS-Richtlinien in Supabase eingerichtet sind. ({detail})',
       'wa.greeting': 'Hallo, ich möchte eine Bestellung bei {store} aufgeben.',
-      'wa.product': 'Produkt: {name}', 'wa.price': 'Preis: {price}', 'wa.id': 'Produkt-ID: {id}'
+      'wa.product': 'Produkt: {name}', 'wa.price': 'Preis: {price}', 'wa.id': 'Produkt-ID: {id}',
+      "price.ask": "Preis per WhatsApp anfragen", "product.price_btn": "Preis anfragen / WhatsApp", "wa.price_ask": "Ich möchte den Preis für dieses Produkt erfahren."
     },
     fr: {
       'page.title': 'Şark Dokusu — Produits Naturels Faits Main',
@@ -289,7 +293,8 @@
       'count.products': '{n} produits', 'loading': 'Chargement…',
       'error.fetch': 'Impossible d\'accéder à la base de données. Assurez-vous que la table et les politiques RLS sont configurées dans Supabase. ({detail})',
       'wa.greeting': 'Bonjour, je souhaite passer une commande chez {store}.',
-      'wa.product': 'Produit : {name}', 'wa.price': 'Prix : {price}', 'wa.id': 'ID produit : {id}'
+      'wa.product': 'Produit : {name}', 'wa.price': 'Prix : {price}', 'wa.id': 'ID produit : {id}',
+      "price.ask": "Prix sur demande via WhatsApp", "product.price_btn": "Demander le prix / WhatsApp", "wa.price_ask": "Je souhaite connaître le prix de ce produit."
     }
   };
 
