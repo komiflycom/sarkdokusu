@@ -784,7 +784,8 @@ function socials(settings) {
         (ptype ? '      <g:product_type>' + xmlEsc(ptype) + '</g:product_type>\n' : '') +
         '    </item>');
     });
-    return { count: items.length, xml: '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>' + xmlEsc(brand) + '</title>\n    <link>' + xmlEsc(url(homePath(lang))) + '</link>\n    <description>' + xmlEsc(META_DESC[lang]) + '</description>\n' + items.join('\n') + '\n  </channel>\n</rss>\n' };
+    const skipNote = (lang === 'tr' && feedSkipped.length) ? '\n  <!-- Feed\'e alınmayan ürünler (Merchant Center fiyat ve görsel ister): ' + feedSkipped.map((x) => String(x).replace(/--+/g, '-').replace(/[<>&]/g, ' ')).join(' | ') + ' -->' : '';
+    return { count: items.length, xml: '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>' + xmlEsc(brand) + '</title>\n    <link>' + xmlEsc(url(homePath(lang))) + '</link>\n    <description>' + xmlEsc(META_DESC[lang]) + '</description>' + skipNote + '\n' + items.join('\n') + '\n  </channel>\n</rss>\n' };
   };
   const feedCounts = {};
   LANGS.forEach((lang) => { const f = buildFeed(lang); feedCounts[lang] = f.count; write('merchant-feed-' + lang + '.xml', f.xml); if (lang === 'tr') write('merchant-feed.xml', f.xml); });

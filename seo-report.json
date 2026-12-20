@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:49:15.071Z",
+  "generated_at": "2026-12-20T19:24:26.609Z",
   "site": "https://www.sarkdokusu.com",
   "products": 3,
   "product_pages": 15,
@@ -20,7 +20,7 @@
     "fr": 1
   },
   "empty_categories_skipped": [],
-  "sitemap_urls": 25,
+  "sitemap_urls": 35,
   "missing_stored_seo_title": 14,
   "missing_stored_seo_description": 14,
   "missing_translation_products": {

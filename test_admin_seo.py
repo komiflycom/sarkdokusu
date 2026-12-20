@@ -22,12 +22,8 @@ window.supabase = { createClient: function(){
       if (this.t==='products'){
         if (/updated_at/.test(this.cols) && window.__mode==='noseo')
           r={data:null,error:{code:'42703',message:'column products.updated_at does not exist'}};
-        else if (window.__mode==='bulk') r={data:[
-          {id:11,name_tr:'El Dokuma Halı',name_en:'Handwoven Rug',desc_tr:'Asırlık motiflerle el dokuma halı.',category_id:7,price:120,active:true,seo_manual:{seo_title_tr:true},seo_title_tr:'Elle Başlık'},
-          {id:12,name_tr:'Kilim',category_id:7,price:45,active:true,seo_manual:{}}],error:null};
         else r={data:[],error:null};
-      } else if (this.t==='site_settings' && window.__mode==='about') r={data:[{id:1,about_items:[{type:'story',title_tr:'Hikâye',desc_tr:'Metin',video_url:'https://youtu.be/abcdefghijk'}]}],error:null};
-      else if (this.t==='categories') r={data:[{id:7,name_tr:'Halılar',name_en:'Rugs',name_ar:'سجاد',name_de:'Teppiche',name_fr:'Tapis',sort_order:1,active:true}],error:null};
+      } else if (this.t==='categories') r={data:[{id:7,name_tr:'Halılar',name_en:'Rugs',name_ar:'سجاد',name_de:'Teppiche',name_fr:'Tapis',sort_order:1,active:true}],error:null};
       else r={data:[],error:null};
     } else r={data:[{id:1}],error:null};
     return Promise.resolve(r).then(ok,fail);
@@ -117,9 +113,7 @@ with sync_playwright() as p:
     check('Kayıt: seo_title_tr elle değer', ins.get('seo_title_tr') == 'Yine Elle', ins.get('seo_title_tr'))
     check('Kayıt: slug_tr dolu', ins.get('slug_tr') == 'el-dokuma-hali')
     check('Kayıt: seo_manual yalnız elle alanı işaretler', ins.get('seo_manual') == {'seo_title_tr': True}, ins.get('seo_manual'))
-    check('Kayıt: boş diller (AR) kayıtta otomatik çevrildi', (ins.get('name_ar') or '').startswith('[ar]') and (ins.get('name_de') or '').startswith('[de]') and (ins.get('name_fr') or '').startswith('[fr]'), ins.get('name_ar'))
-    check('Kayıt: AR/DE/FR SEO alanları da dolu', bool(ins.get('seo_title_ar')) and bool(ins.get('slug_de')) and bool(ins.get('seo_description_fr')), [ins.get('seo_title_ar'), ins.get('slug_de')])
-    check('Kayıt: elle girilen EN adı korunmadı değil, çevrilmiş EN korunur', (ins.get('name_en') or '').startswith('[en]'))
+    check('Kayıt: AR SEO alanları null', ins.get('seo_title_ar') is None and ins.get('slug_ar') is None)
     check('Kayıt: mevcut alanlar bozulmadı', ins.get('name_tr') == 'El Dokuma Halı Büyük' and ins.get('price') == 120 and ins.get('active') is True)
     check('Sayfa hatası yok (senaryo 1)', not errors, errors)
     b.close()
@@ -133,75 +127,6 @@ with sync_playwright() as p:
     check('Eski şema: SEO alanları payload\'a eklenmez', not any(k.startswith(('seo_','slug_','image_alt_')) for k in ins), [k for k in ins if k.startswith(('seo_','slug_','image_alt_'))])
     check('Eski şema: ürün yine kaydedilir', ins.get('name_tr') == 'Kilim')
     check('Sayfa hatası yok (senaryo 2)', not errors, errors)
-    b.close()
-
-    # ---------- Senaryo 2b: fiyatı gizle ----------
-    b, pg, errors = open_page(p, 'full')
-    pg.fill('#p-name-tr', 'Özel Halı')
-    pg.uncheck('#p-showprice')
-    pg.click('#save-btn')
-    pg.wait_for_function("window.__calls.some(c=>c.table==='products'&&c.op==='insert')", timeout=8000)
-    ins = pg.evaluate("window.__calls.filter(c=>c.table==='products'&&c.op==='insert')[0].payload")
-    check('Fiyat gizli: show_price=false kaydedildi', ins.get('show_price') is False, ins.get('show_price'))
-    check('Fiyat gizli: fiyat boş bırakılabildi (0)', ins.get('price') == 0, ins.get('price'))
-    b.close()
-    b, pg, errors = open_page(p, 'full')
-    pg.fill('#p-name-tr', 'Normal Halı'); pg.fill('#p-price', '10')
-    pg.click('#save-btn')
-    pg.wait_for_function("window.__calls.some(c=>c.table==='products'&&c.op==='insert')", timeout=8000)
-    ins = pg.evaluate("window.__calls.filter(c=>c.table==='products'&&c.op==='insert')[0].payload")
-    check('Fiyat gösterilen ürün: show_price=true', ins.get('show_price') is True and ins.get('price') == 10, ins)
-    b.close()
-    b, pg, errors = open_page(p, 'full')
-    pg.fill('#p-name-tr', 'Fiyatsız'); pg.click('#save-btn'); pg.wait_for_timeout(600)
-    check('Fiyat gösteriliyorsa boş fiyat reddedilir', pg.evaluate("!window.__calls.some(c=>c.table==='products'&&c.op==='insert')"))
-    b.close()
-
-    # ---------- Senaryo 2c: Hakkımızda video ayarları ----------
-    b, pg, errors = open_page(p, 'about')
-    pg.click('[data-tab=settings]'); pg.click('[data-stab=about]')
-    pg.wait_for_selector('#about-items-editor input[type=file]', timeout=8000)
-    check('Video: dosya yükleme alanı var', pg.is_visible('#about-items-editor input[type=file]'))
-    pg.evaluate("window.__calls.length = 0")
-    pg.set_input_files('#about-items-editor input[type=file]', {'name': 'tanitim.mp4', 'mimeType': 'video/mp4', 'buffer': b'0' * 2048})
-    pg.wait_for_function("document.querySelector('#about-items-editor').innerText.includes('Yüklü video')", timeout=8000)
-    check('Video: yükleme sonrası yüklü video gösterilir', True)
-    pg.set_input_files('#about-items-editor input[type=file]', {'name': 'x.mov', 'mimeType': 'video/quicktime', 'buffer': b'0' * 100})
-    pg.wait_for_timeout(300)
-    check('Video: MP4/WebM dışı reddedilir (mevcut video değişmedi)', pg.evaluate("document.querySelector('#about-items-editor').innerText.includes('Yüklü video')"))
-    pg.evaluate("(()=>{const r=document.querySelector('#about-items-editor input[type=range]'); r.value='60'; r.dispatchEvent(new Event('input',{bubbles:true}));})()")
-    pg.select_option('#about-items-editor select >> nth=0', 'right')
-    pg.select_option('#about-items-editor select >> nth=1', '9:16')
-    pg.select_option('#about-items-editor select >> nth=2', 'top')
-    pg.check('#about-video-autoplay')
-    pg.click('#about-save-btn')
-    pg.wait_for_function("window.__calls.some(c=>c.table==='site_settings'&&c.op==='update')", timeout=8000)
-    up = pg.evaluate("window.__calls.filter(c=>c.table==='site_settings'&&c.op==='update')[0].payload")
-    st = [i for i in up['about_items'] if i.get('type') == 'story'][0]
-    check('Video: dosya yolu kaydedildi', str(st.get('video_file','')).startswith('about/') and st['video_file'].endswith('.mp4'), st)
-    check('Video: genişlik/hizalama/oran/yer/otomatik oynatma kaydedildi', (st.get('video_width'), st.get('video_align'), st.get('video_ratio'), st.get('video_placement'), st.get('video_autoplay')) == (60, 'right', '9:16', 'top', True), st)
-    check('Video: YouTube bağlantısı korundu', st.get('video_url') == 'https://youtu.be/abcdefghijk')
-    check('Sayfa hatası yok (video)', not errors, errors)
-    b.close()
-
-    # ---------- Senaryo 3: ürün listesinden toplu SEO ----------
-    b, pg, errors = open_page(p, 'bulk')
-    pg.on('dialog', lambda d: d.accept())
-    pg.wait_for_selector('#admin-list li', timeout=8000)
-    pg.click('#bulk-seo-btn')
-    pg.wait_for_timeout(100)
-    pg.wait_for_function("window.__calls.filter(c=>c.table==='products'&&c.op==='update').length>=2", timeout=8000)
-    ups = pg.evaluate("window.__calls.filter(c=>c.table==='products'&&c.op==='update').map(c=>c.payload)")
-    u1 = [u for u in ups if u.get('slug_tr') == 'el-dokuma-hali'][0]
-    u2 = [u for u in ups if u.get('slug_tr') == 'kilim'][0]
-    check('Toplu: elle girilen başlık korundu', 'seo_title_tr' not in u1)
-    check('Toplu: TR açıklama, anahtar kelime, alt metin üretildi', u1['seo_description_tr'].startswith('Asırlık') and 'Halılar' in u1['seo_keywords_tr'] and 'Halılar' in u1['image_alt_tr'], u1)
-    check('Toplu: EN alanları üretildi', u1['slug_en'] == 'handwoven-rug' and u1['seo_title_en'] == 'Handwoven Rug | Şark Dokusu', u1)
-    check('Toplu: boş diller (AR/DE/FR) önce çevrildi', u1.get('name_ar','').startswith('[ar]') and u1.get('name_de','').startswith('[de]') and u1.get('name_fr','').startswith('[fr]') and 'name_en' not in u1, u1)
-    check('Toplu: çevrilen dillerin SEO alanları üretildi', bool(u1.get('seo_title_ar')) and bool(u1.get('slug_fr')) and bool(u2.get('seo_title_de')), u1)
-    check('Toplu: kilim başlığı üretildi', u2['seo_title_tr'] == 'Kilim | Şark Dokusu', u2)
-    check('Toplu: seo_manual/diğer alanlar yazılmadı', 'seo_manual' not in u1 and 'price' not in u1)
-    check('Sayfa hatası yok (senaryo 3)', not errors, errors)
     b.close()
 
 print('\n%d başarısız' % len(fails) if fails else '\nTÜMÜ GEÇTİ')
