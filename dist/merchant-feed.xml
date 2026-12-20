@@ -4,7 +4,100 @@
     <title>Şark Dokusu</title>
     <link>https://www.sarkdokusu.com/</link>
     <description>Şark Dokusu: özenle seçilmiş doğal ürünler, el emeği dokunuşlar ve sade bir koleksiyon. Üyelik gerekmez, WhatsApp üzerinden kolay sipariş.</description>
-  <!-- Feed'e alınmayan ürünler (Merchant Center fiyat ve görsel ister): Hardal Sarısı Kadife El İşlemesi Ceket | Suzani Çiçek Nakışlı Etnik Ceket (fiyat yok/gizli) | Mavi El İşlemesi Ceket | Suzani Çiçek Nakışlı Etnik Kadın Ceketi (fiyat yok/gizli) | Hardal Sarısı İkat Kadife Kaftan | Uzun Etnik Desenli Dış Giyim (fiyat yok/gizli) | Petrol Mavisi El İşlemesi Kaftan | Suzani Çiçek ve Yaprak Nakışlı Ceket (fiyat yok/gizli) | Zümrüt Yeşili Kadife El İşlemesi Ceket | Altın Sarısı Suzani Nakışlı (fiyat yok/gizli) -->
-
+    <item>
+      <g:id>26</g:id>
+      <g:title>Hardal Sarısı Kadife El İşlemesi Ceket | Suzani Çiçek Nakışlı Etnik Ceket</g:title>
+      <g:description>Hardal sarısı kadife kumaş üzerine kobalt mavisi, mercan pembesi, altın sarısı ve koyu dallı çiçek nakışlarıyla işlenen bu ceket, geleneksel el sanatlarını modern bir duruşla buluşturur. Hakim yaka formu, ön pat bordürleri ve kol uçlarındaki yoğun işlemeler sayesinde sade kombinleri tek başına öne çıkarır. Kumaş ve Doku: Yumuşak dokulu hardal sarısı kadife Nakış Detayı: Çiçek, yaprak ve bordür el işlemesi (renk ve desen yapısı korunmuştur) Kullanım Alanı: Davet, özel günler, akşam şıklığı ve bohem şehir kombinleri Kombin Önerisi: Siyah triko veya body, düz kesim koyu pantolon ve zarif takılarla kolayca tamamlanabilir.</g:description>
+      <g:link>https://www.sarkdokusu.com/p/hardal-sarisi-kadife-el-islemesi-ceket-suzani-cicek-nakisli--26/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/49d2d0db-3f76-4d1d-acec-1036ecbf0965.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/0ae8c45e-2309-4d74-994d-4313b509854f.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>130.00 USD</g:price>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
+    </item>
+    <item>
+      <g:id>25</g:id>
+      <g:title>Mavi El İşlemesi Ceket | Suzani Çiçek Nakışlı Etnik Kadın Ceketi</g:title>
+      <g:description>Mavi dokulu kumaş üzerine kırmızı, hardal sarısı, yeşil ve lacivert tonlarında el işlemesi çiçek ve sarmaşık motifleriyle hazırlanan bu ceket, geleneksel el sanatlarını modern kombinlere taşır. Dik yaka formu, ön pat bordürleri ve kol uçlarındaki yoğun nakışlar sayesinde sade parçalarla bile güçlü bir duruş sağlar. Kesim ve Form: Önü açık, rahat kalıp ceket Nakış Detayı: Çiçek, yaprak ve bordür el işlemesi (renk ve desen yapısı korunmuştur) Kullanım Alanı: Davet, özel günler, hafta sonu gezileri ve bohem şehir kombinleri Kombin Önerisi: Siyah triko veya body, düz kesim koyu pantolon ve sade takılarla kolayca tamamlanabilir.</g:description>
+      <g:link>https://www.sarkdokusu.com/p/mavi-el-islemesi-ceket-suzani-cicek-nakisli-etnik-kadin-ceke-25/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/08206e25-249b-4107-9708-9db97d6409c3.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/20670ef6-bf86-42f7-a991-eb10d38b90dc.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>130.00 USD</g:price>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
+    </item>
+    <item>
+      <g:id>24</g:id>
+      <g:title>Hardal Sarısı İkat Kadife Kaftan | Uzun Etnik Desenli Dış Giyim</g:title>
+      <g:description>Hardal sarısı, antrasit gri, siyah ve bordo tonlarındaki ikat desenleriyle öne çıkan bu uzun kadife kaftan, iddialı ve zamansız bir görünüm sunar. Dökümlü kesimi sayesinde tek parça güçlü bir stil oluşturur; özel davetlerden şehir kombinlerine kadar geniş bir kullanım alanına sahiptir. Kesim ve Form: Uzun, önü açık rahat kaftan silueti Kumaş ve Desen: Kadife doku üzerinde canlı ikat motifleri (renk ve desen yapısı korunmuştur) Kombin Önerisi: Siyah veya krem tonlarda sade iç giyim, düz kesim pantolon ve minimal takılarla dengelenebilir.</g:description>
+      <g:link>https://www.sarkdokusu.com/p/hardal-sarisi-ikat-kadife-kaftan-uzun-etnik-desenli-dis-giyi-24/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/9d8a5e30-d221-498f-be4c-cba7a43bffc7.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4e41ea63-2f41-4af2-b8f2-da2608f19461.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>130.00 USD</g:price>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>El İşlemesi Kaftan Modelleri</g:product_type>
+    </item>
+    <item>
+      <g:id>23</g:id>
+      <g:title>Petrol Mavisi El İşlemesi Kaftan | Suzani Çiçek ve Yaprak Nakışlı Ceket</g:title>
+      <g:description>Petrol mavisi zemin üzerine krem, bej ve buz mavisi tonlarında çiçek ile sarmaşık nakışlarıyla işlenen bu kaftan ceket, geleneksel el sanatlarını zamansız bir siluetle buluşturur. Ön şeritler, kol uçları ve etek bordüründeki detaylı işlemeler sayesinde hem günlük bohem kombinlerde hem de özel davetlerde dikkat çeker. Kesim ve Form: Önü açık, uzun formlu rahat kaftan ceket Nakış Detayı: Çiçek, yaprak ve bordür işlemeleri (renk ve desen yapısı korunmuştur) Kullanım Alanı: Davet, tatil, özel günler ve katmanlı şehir kombinleri Kombin Önerisi: Ekru veya lacivert pantolon, sade triko ya da saten bluz ve minimal takılarla rahatlıkla eşleşir.</g:description>
+      <g:link>https://www.sarkdokusu.com/p/petrol-mavisi-el-islemesi-kaftan-suzani-cicek-ve-yaprak-naki-23/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/8ed2d9a2-84bb-4720-9b1b-559cfe43097c.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/35ca17b4-2264-451c-b534-e7c91db47ddc.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>120.00 USD</g:price>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>El İşlemesi Kaftan Modelleri</g:product_type>
+    </item>
+    <item>
+      <g:id>22</g:id>
+      <g:title>Zümrüt Yeşili Kadife El İşlemesi Ceket | Altın Sarısı Suzani Nakışlı</g:title>
+      <g:description>Zümrüt yeşili kadife kumaş üzerine altın sarısı el işlemesi motiflerle bezenmiş bu özel tasarım ceket, geleneksel el sanatlarını modern gardıroplarla buluşturur. Ön pat, yaka ve etek ucunu çevreleyen yoğun çiçek ve yaprak nakışları sayesinde sade kombinleri tek başına öne çıkarır. Kumaş ve Doku: Yumuşak dokulu yeşil kadife İşleme: Özgün el nakışı detaylar (desen ve renk birebir korunmuştur) Kullanım Alanı: Davet, özel gün, akşam şıklığı ve etnik/bohem günlük kombinler Kombin Önerisi: Siyah veya krem tonlarda kumaş pantolon, saten bluz ve zarif takılarla kolayca tamamlanabilir.</g:description>
+      <g:link>https://www.sarkdokusu.com/p/zumrut-yesili-kadife-el-islemesi-ceket-altin-sarisi-suzani-n-22/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/6599d9a2-fea4-43e8-a8a7-8e689faa055b.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/fb7c97d9-80de-4c61-bd3a-1f7f90dac0ee.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>100.00 USD</g:price>
+      <g:shipping>
+        <g:country>TR</g:country>
+        <g:service>Standart</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
+    </item>
   </channel>
 </rss>
