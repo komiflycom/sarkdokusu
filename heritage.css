@@ -338,3 +338,17 @@ h1, h2, h3, .section-title, .catalog-head h2, .card-title { font-family: var(--f
 }
 [dir="rtl"] .hp-rail, .is-rtl .hp-rail { direction: rtl; }
 @media (prefers-reduced-motion: reduce) { .hp-link { transition: none; } .hp-link:hover { transform: none; } }
+
+/* ---- Menüler: sade, ortalı, düzenli ---- */
+.site-nav .nav-link:not(.nav-cta):not(.nav-wa) { background: transparent; border-radius: 0; border-bottom: 2px solid transparent; }
+.site-nav .nav-link:not(.nav-cta):not(.nav-wa):hover { border-bottom-color: var(--h-gold-dark); }
+.cat-root { border-bottom: 2px solid transparent; border-radius: 0; font-weight: 600; }
+.cat-root:hover, .cat-root[aria-current] { border-bottom-color: var(--h-gold-dark); background: transparent; }
+.seo-products { padding: 28px 0; text-align: center; }
+.seo-products h2 { font-size: 20px; color: var(--h-wine-deep); }
+.seo-cat-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.seo-cat-links a { display: inline-block; padding: 10px 18px; border: 1px solid #d9c493; border-radius: 2px; background: #fff9ea; font-weight: 600; opacity: 1; }
+.seo-cat-links a:hover, .seo-cat-links a:focus-visible { background: var(--h-wine); border-color: var(--h-wine); color: var(--h-gold-light); text-decoration: none; }
+.seo-langs { justify-content: center; gap: 0; margin-top: 20px; }
+.seo-langs a { padding: 4px 14px; }
+.seo-langs a + a { border-inline-start: 1px solid #d9c493; }

@@ -222,7 +222,7 @@ const translate = (html, dict) => translateText(translateAttrs(html, dict), dict
 /* ---------- ortak parçalar ---------- */
 function absolutize(html) {
   return html
-    .replace(/(href|src)="(style\.css|storefront\.css|heritage\.css|lite-supabase\.js|config\.js|i18n\.js|store\.js|logo\.png)(\?[^"]*)?"/g, (m, a, f, q) => a + '="/' + f + (q || '') + '"')
+    .replace(/(href|src)="(style\.css|storefront\.css|heritage\.css|lite-supabase\.js|config\.js|i18n\.js|store\.js|ortak\.js|logo\.png)(\?[^"]*)?"/g, (m, a, f, q) => a + '="/' + f + (q || '') + '"')
     .replace(/href="admin\.html"/g, 'href="/admin.html"')
     .replace(/<link rel="icon" href="logo.png"/, '<link rel="icon" href="/logo.png"');
 }
@@ -500,9 +500,8 @@ function socials(settings) {
     /* Taranabilir ürün bağlantıları + dil bağlantıları */
     const links = products.filter((p) => ppath[p.id][lang]).map((p) => '<li><a href="' + esc(ppath[p.id][lang]) + '">' + esc(pName(p, lang, DICT)) + '</a></li>').join('');
     const catLinks = activeCats.filter((c) => cpath[c.id][lang]).map((c) => '<li><a href="' + esc(cpath[c.id][lang]) + '">' + esc(cName(c, lang)) + '</a></li>').join('');
-    const seoSection = '<section class="seo-products" aria-labelledby="seo-products-h"><div class="wrap">' +
+    const seoSection = '<section class="seo-products"><div class="wrap">' +
       (catLinks ? '<h2 id="seo-categories-h">' + esc(dict['cat.menu']) + '</h2><ul class="seo-links seo-cat-links">' + catLinks + '</ul>' : '') +
-      (links ? '<h2 id="seo-products-h" style="margin-top:28px">' + esc(dict['catalog.title']) + '</h2><ul class="seo-links">' + links + '</ul>' : '') +
       langNav(lang, homeAlt) + '</div></section>';
     html = html.replace('</main>', seoSection + '\n  </main>');
 
