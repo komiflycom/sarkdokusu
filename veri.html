@@ -45,6 +45,15 @@ function yaz(s,x,y,px,w,n,renk){g.font=px+'px Georgia,serif';g.fillStyle=renk||'
   var sat=[''];String(s).split(/\s+/).forEach(function(k){var a=sat[sat.length-1],y2=a?a+' '+k:k;if(a&&g.measureText(y2).width>w)sat.push(k);else sat[sat.length-1]=y2;});
   if(sat.length>n){sat.length=n;sat[n-1]+='…';}sat.forEach(function(m,i){g.fillText(m,x,y+i*px*1.3,w);});}
 function alt(no){kutu(80,1680,1080,2,'#b08d57');yaz('www.sarkdokusu.com  •  +'+SARK_CONFIG.whatsappNumber+'  •  '+no,W/2,1722,22,1080,1,'#777');}
+var MM=210/1240;
+function git(pdf,x,y,w,h,s){pdf.link(x*MM,y*MM,w*MM,h*MM,{pageNumber:s});}
+function menu(pdf,list,ilk,aktif){
+  var tum=[t[1]].concat(list),sat=Math.ceil(tum.length/4),h=Math.min(52,112/sat),w=270;
+  tum.forEach(function(a,i){var x=80+(i%4)*w,y=1558+Math.floor(i/4)*h,sec=a===aktif;
+    kutu(x+3,y+2,w-6,h-4,sec?'#4d5a3a':'#ece4d2');
+    yaz(a,x+w/2,y+h*.68,Math.min(21,h*.5),w-20,1,sec?'#fff':'#2f3528');
+    git(pdf,x+3,y+2,w-6,h-4,i?ilk[i-1]:2);});
+}
 kb.onclick=function(){calis(kb,async function(){
   var v=await veri(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),no=1,logo=await resim('/logo.png');
   function ekle(){pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);}
@@ -58,17 +67,17 @@ kb.onclick=function(){calis(kb,async function(){
   var ad=Object.keys(gr),iS=Math.ceil(ad.length/22),sayfa=2+iS;
   var ilk=ad.map(function(a){var s=sayfa;sayfa+=Math.ceil(gr[a].length/4);return s;});
   for(var j=0;j<iS;j++){yeni();yaz(t[1],W/2,170,56,1000,1);
-    ad.slice(j*22,j*22+22).forEach(function(a,i){yaz(a+'  —  '+ilk[j*22+i],W/2,300+i*60,32,1000,1);});alt(no);ekle();}
+    ad.slice(j*22,j*22+22).forEach(function(a,i){yaz(a+'  —  '+ilk[j*22+i],W/2,300+i*60,32,1000,1,'#4d5a3a');git(pdf,120,262+i*60,1000,54,ilk[j*22+i]);});alt(no);ekle();}
   for(var a of ad)for(var s=0;s<gr[a].length;s+=4){
     yeni();kutu(0,0,W,130,'#4d5a3a');yaz(a,W/2,82,42,1100,1,'#fff');
     var dort=gr[a].slice(s,s+4);
     for(var n=0;n<dort.length;n++){
-      var u=dort[n],x=70+(n%2)*570,y=170+Math.floor(n/2)*750;
-      kutu(x,y,530,720,'#fff');sigdir(await resim(sarkResimler(u.p)[0]),x+20,y+20,490,500);
-      yaz(u.ad,x+265,y+560,28,490,2);yaz(u.ac.replace(/<[^>]*>/g,' '),x+265,y+636,20,480,2,'#777');
-      yaz(t[2]+': '+u.kod,x+265,y+700,24,490,1,'#b08d57');
+      var u=dort[n],x=70+(n%2)*570,y=160+Math.floor(n/2)*700;
+      kutu(x,y,530,682,'#fff');sigdir(await resim(sarkResimler(u.p)[0]),x+20,y+20,490,460);
+      yaz(u.ad,x+265,y+520,28,490,2);yaz(u.ac.replace(/<[^>]*>/g,' '),x+265,y+595,20,480,2,'#777');
+      yaz(t[2]+': '+u.kod,x+265,y+662,24,490,1,'#b08d57');
     }
-    alt(no);ekle();
+    menu(pdf,ad,ilk,a);alt(no);ekle();
   }
   yeni();sigdir(logo,420,450,400,400);yaz(t[11],W/2,1000,52,900,1);yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber,W/2,1100,36,900,1);yaz('www.sarkdokusu.com',W/2,1170,36,900,1);ekle();
   pdf.save('sark-dokusu-katalog-'+l+'.pdf');return v.not;
