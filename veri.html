@@ -1,11 +1,13 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veri Al | Şark Dokusu</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veri Al | Şark Dokusu</title>
 <style>body{font-family:Georgia,serif;background:#faf6ee;color:#2f3528;max-width:680px;margin:auto;padding:20px}section{background:#fff;border-radius:12px;padding:18px;margin:14px 0}button,select,section a{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #4d5a3a;background:#4d5a3a;color:#fff;margin:4px 6px 4px 0;text-decoration:none;display:inline-block;cursor:pointer}select{background:#fff;color:#2f3528}p{word-break:break-all}</style>
-<a href="/">← Ana sayfa</a><h1>Veri Al</h1>
+<a href="/admin.html">← Yönetici paneli</a><h1>Veri Al</h1>
+<p id="kapi">Yönetici girişi kontrol ediliyor…</p><main id="ana" hidden>
 <label>Dil: <select id="dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
 <section><h2>PDF Katalog</h2><button id="kb">Katalog indir</button></section>
 <section><h2>Excel</h2><button id="eb">Excel indir</button></section>
 <section><h2>XML</h2><p id="xu"></p><a id="xa" target="_blank">XML aç</a><a id="xd" download>XML indir</a><button id="xk">Linki kopyala</button></section>
-<p id="d" role="status"></p>
+<p id="d" role="status"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="/config.js"></script><script src="/ortak.js"></script>
 <script>
 var T={tr:['Ürün Kataloğu','İçindekiler','Kod','Ürün','Açıklama','Kategori','Fiyat ($)','Resim','Bağlantı','Anahtar Kelimeler','Diğer','İletişim'],
@@ -82,4 +84,10 @@ kb.onclick=function(){calis(kb,async function(){
   yeni();sigdir(logo,420,450,400,400);yaz(t[11],W/2,1000,52,900,1);yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber,W/2,1100,36,900,1);yaz('www.sarkdokusu.com',W/2,1170,36,900,1);ekle();
   pdf.save('sark-dokusu-katalog-'+l+'.pdf');return v.not;
 });};
+/* Yalnızca yönetici: admin panelindeki oturum kullanılır */
+function red(){kapi.innerHTML='Bu sayfa yalnızca yöneticiye açıktır. <a href="/admin.html">Yönetici girişi yapın</a>';}
+try{
+  window.supabase.createClient(SARK_CONFIG.supabaseUrl,SARK_CONFIG.supabaseKey,{auth:{storageKey:'sark-dokusu-auth'}})
+    .rpc('is_admin').then(function(r){if(r.data===true){kapi.hidden=true;ana.hidden=false;}else red();},red);
+}catch(e){red();}
 </script>
