@@ -411,7 +411,7 @@ function socials(settings) {
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png', 'ortak.js', 'urun.html', 'katalog.html', 'xml.html'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
+  ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png', 'ortak.js', 'urun.html', 'katalog.html', 'xml.html', 'veri.html'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
 
   ['CNAME', '.nojekyll'].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); });
   fs.readdirSync(ROOT).filter((f) => /^google[0-9a-f]+\.html$/i.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
