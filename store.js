@@ -245,6 +245,8 @@
   }
   function applySettings(s){
     state.settings = s || {};
+    /* Yönetici panelindeki WhatsApp numarası config.js'teki numaranın yerine geçer */
+    if (state.settings.whatsapp){ CONFIG.whatsappNumber = String(state.settings.whatsapp).replace(/\D/g,''); renderSupportLink(); }
     applyBrand();
     applyLogoSize();
     var logo = state.settings.logo_url ? assetPublicUrl(state.settings.logo_url) : '';
