@@ -12,6 +12,22 @@
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/0c30b8ca-cefa-45ef-87bf-7fb7c3c90e9e.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -31,6 +47,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d783320c-5a91-4f50-906c-0c745fafcf72.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -50,6 +82,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/f055632e-5997-49ed-835f-4ab215898e90.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -69,6 +117,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/63a6fc69-3bbc-422d-abc7-a665cda39f81.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -88,6 +152,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/562322e7-89b6-4671-a30a-2d052b709be8.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -107,6 +187,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/6b333213-607b-4bc3-8ae3-57774868adc2.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -126,6 +222,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4d2c8493-1b11-40fc-87a9-8ca1ff0a5995.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -146,6 +258,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/976fa57d-9fb2-47e9-9deb-601c439ebc19.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -166,6 +294,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/5f0248cd-dc85-487c-a9b5-463c2a92aa18.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>25.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -185,6 +329,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/686fe76e-19eb-44da-8793-cd479c6b9871.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -204,6 +364,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/0ae8c45e-2309-4d74-994d-4313b509854f.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>130.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -223,6 +399,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/20670ef6-bf86-42f7-a991-eb10d38b90dc.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>130.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -242,6 +434,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4e41ea63-2f41-4af2-b8f2-da2608f19461.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>130.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -261,6 +469,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/35ca17b4-2264-451c-b534-e7c91db47ddc.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>120.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -280,6 +504,22 @@
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/fb7c97d9-80de-4c61-bd3a-1f7f90dac0ee.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>100.00 USD</g:price>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
