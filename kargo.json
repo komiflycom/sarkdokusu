@@ -1,0 +1,5 @@
+{
+  "TR": { "diller": ["tr"], "ucret": 0, "hazirlik": [1,3], "teslimat": [2,5] },
+  "FR": { "diller": ["fr"], "ucret": null, "hazirlik": [1,3], "teslimat": [5,12] },
+  "BE": { "diller": ["fr","de"], "ucret": null, "hazirlik": [1,3], "teslimat": [5,12] }
+}

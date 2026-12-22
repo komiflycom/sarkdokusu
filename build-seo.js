@@ -411,7 +411,7 @@ function socials(settings) {
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
+  ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png', 'ortak.js', 'urun.html', 'katalog.html', 'xml.html'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
 
   ['CNAME', '.nojekyll'].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); });
   fs.readdirSync(ROOT).filter((f) => /^google[0-9a-f]+\.html$/i.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
@@ -798,12 +798,15 @@ function socials(settings) {
   /* ===== Google Merchant Center ürün feed'i (RSS 2.0 + g: alanları), her dil için ayrı dosya ===== */
   const xmlEsc = (v) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const feedSkipped = [];
+  const KARGO = JSON.parse(fs.readFileSync(path.join(ROOT, 'kargo.json'), 'utf8'));
   const buildFeed = (lang) => {
     const brandMap = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
     const brand = (brandMap && (brandMap[lang] || brandMap.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
     const items = [];
     products.forEach((p) => {
       if (!ppath[p.id][lang]) return;
+      /* Dil karışmasın: bu dilde adı ve açıklaması olmayan ürün bu XML'e girmez */
+      if (lang !== 'tr' && !(String(p['name_' + lang] || '').trim() && String(p['desc_' + lang] || '').trim())) { console.log('  XML ' + lang + ': çeviri eksik, atlandı → ' + (p.name_tr || p.name)); return; }
       const price = Number(p.price), gallery = productImageList(cfg, p), name = pName(p, lang, DICT);
       /* Fiyatı sitede gizli ürünler de (kayıtlı bir fiyatı varsa) feed'e girer. Kapatmak için: FEED_INCLUDE_HIDDEN_PRICE=0 */
       const hiddenOk = FEED_INCLUDE_HIDDEN_PRICE || p.show_price !== false;
@@ -824,7 +827,7 @@ function socials(settings) {
         gallery.slice(1, 10).map((g) => '      <g:additional_image_link>' + xmlEsc(g) + '</g:additional_image_link>\n').join('') +
         '      <g:availability>' + (outOfStock ? 'out_of_stock' : 'in_stock') + '</g:availability>\n' +
         '      <g:price>' + (price * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n' +
-        FEED_SHIP_COUNTRIES.map((c) => { const home = c === FEED_SHIP_HOME; return '      <g:shipping>\n        <g:country>' + xmlEsc(c) + '</g:country>\n        <g:service>' + xmlEsc(FEED_SHIP_SERVICE) + '</g:service>\n        <g:price>' + (home ? FEED_SHIP_PRICE : FEED_SHIP_PRICE_INTL).toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n        <g:min_handling_time>' + FEED_HANDLING_MIN + '</g:min_handling_time>\n        <g:max_handling_time>' + FEED_HANDLING_MAX + '</g:max_handling_time>\n        <g:min_transit_time>' + (home ? FEED_TRANSIT_MIN : FEED_TRANSIT_MIN_INTL) + '</g:min_transit_time>\n        <g:max_transit_time>' + (home ? FEED_TRANSIT_MAX : FEED_TRANSIT_MAX_INTL) + '</g:max_transit_time>\n      </g:shipping>\n'; }).join('') +
+        Object.entries(KARGO).filter(([, k]) => k.diller.includes(lang) && typeof k.ucret === 'number').map(([c, k]) => '      <g:shipping>\n        <g:country>' + c + '</g:country>\n        <g:price>' + k.ucret.toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n        <g:min_handling_time>' + k.hazirlik[0] + '</g:min_handling_time>\n        <g:max_handling_time>' + k.hazirlik[1] + '</g:max_handling_time>\n        <g:min_transit_time>' + k.teslimat[0] + '</g:min_transit_time>\n        <g:max_transit_time>' + k.teslimat[1] + '</g:max_transit_time>\n      </g:shipping>\n').join('') +
         '      <g:condition>new</g:condition>\n' +
         '      <g:brand>' + xmlEsc(brand) + '</g:brand>\n' +
         (gtin ? '      <g:gtin>' + gtin + '</g:gtin>\n' : '      <g:identifier_exists>no</g:identifier_exists>\n') +
@@ -832,8 +835,8 @@ function socials(settings) {
         '      <g:google_product_category>' + xmlEsc(FEED_GOOGLE_CATEGORY) + '</g:google_product_category>\n' +
         '      <g:gender>' + xmlEsc(String(p.gender || FEED_GENDER)) + '</g:gender>\n' +
         '      <g:age_group>' + xmlEsc(String(p.age_group || FEED_AGE_GROUP)) + '</g:age_group>\n' +
-        '      <g:color>' + xmlEsc(feedColor(p, lang)) + '</g:color>\n' +
-        '      <g:size>' + xmlEsc(feedSize(p)) + '</g:size>\n' +
+        '      <g:color>' + xmlEsc(FEED_COLOR_FALLBACK[lang]) + '</g:color>\n' +
+        '      <g:size>' + xmlEsc(String(p.size || p.beden || { tr: 'Standart', en: 'One Size', ar: 'مقاس واحد', de: 'Einheitsgröße', fr: 'Taille unique' }[lang])) + '</g:size>\n' +
         '    </item>');
     });
     const skipNote = (lang === 'tr' && feedSkipped.length) ? '\n  <!-- Feed\'e alınmayan ürünler (Merchant Center fiyat ve görsel ister): ' + feedSkipped.map((x) => String(x).replace(/--+/g, '-').replace(/[<>&]/g, ' ')).join(' | ') + ' -->' : '';

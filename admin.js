@@ -1018,10 +1018,21 @@
       if (window.console&&console.error) console.error('[admin] kaydet:',err);
     }).then(function(){ setBusy(false); });
   }
+  /* Dosyayı yalnızca hiçbir ürün (ör. kopyası) kullanmıyorsa depodan siler. */
   function removeStoredImage(path){
     if (!path || /^https?:\/\//i.test(path)) return Promise.resolve();
-    return sb.storage.from(IMG_BUCKET).remove([path.replace(/^\/+/,'')])
-      .then(function(){}, function(){});
+    var key = path.replace(/^\/+/,'');
+    function uyar(){ toast('Resim depodan silinemedi (005_resim_silme.sql çalıştırın).','error'); }
+    return sb.from('products').select('*').then(function(r){
+      if (r.error) throw r.error;
+      var used = (r.data||[]).some(function(p){
+        return productImagePaths(p).concat([p.image_url, p.image_url_2]).indexOf(path) > -1;
+      });
+      if (used) return;
+      return sb.storage.from(IMG_BUCKET).remove([key]).then(function(x){
+        if (x.error || !(x.data||[]).length) uyar();
+      });
+    }).catch(uyar);
   }
   function toggleProductActive(p){
     var next = p.active===false;
@@ -1102,7 +1113,11 @@
         'Resim Link': imgPublicUrl(p.image_url),
         'Resim 2 Link': imgPublicUrl(productImagePaths(p)[1]),
         'Diğer Resim Linkleri': productImagePaths(p).slice(2).map(imgPublicUrl).join(' | '),
+        'Ürün Kodu': 'SD-' + String(p.id).padStart(4,'0'),
         'Ürün İsmi': getProdName(p,'tr'),
+        'SEO Başlığı': p.seo_title_tr || '',
+        'SEO Açıklaması': p.seo_description_tr || '',
+        'SEO Anahtar Kelimeler': p.seo_keywords_tr || seoKeywords(getProdName(p,'tr'), categoryNameForProduct(p), 'Şark Dokusu'),
         'Açıklama': p.desc_tr || p.description || '',
         'Kategori İsmi': categoryNameForProduct(p),
         'Adet': isFinite(stock) ? stock : '',
@@ -1110,7 +1125,7 @@
       };
     });
   }
-  var EXPORT_COLS = ['Ürün ID','Resim Link','Ürün İsmi','Açıklama','Kategori İsmi','Adet','Fiyat ($)'];
+  var EXPORT_COLS = ['Ürün ID','Resim Link','Ürün Kodu','Ürün İsmi','Açıklama','Kategori İsmi','Adet','Fiyat ($)','SEO Başlığı','SEO Açıklaması','SEO Anahtar Kelimeler'];
   function exportFileName(ext){
     var d = new Date(), pad = function(n){ return (n<10?'0':'')+n; };
     return 'urunler-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.'+ext;
@@ -1152,7 +1167,7 @@
         for (var r = 1; r <= range.e.r; r++){
           var link = ws[XLSX.utils.encode_cell({r:r,c:1})];
           if (link && link.v) link.l = { Target: String(link.v), Tooltip: 'Resmi aç' };
-          var pr = ws[XLSX.utils.encode_cell({r:r,c:6})];
+          var pr = ws[XLSX.utils.encode_cell({r:r,c:7})];
           if (pr && typeof pr.v==='number') pr.z = '0.00';
         }
         var wb = XLSX.utils.book_new();
