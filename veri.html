@@ -5,7 +5,7 @@
 <label>Dil: <select id="dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
 <section><h2>PDF Katalog</h2><button id="kb">Katalog indir</button></section>
 <section><h2>Excel</h2><button id="eb">Excel indir</button></section>
-<section><h2>XML</h2><p id="xu"></p><a id="xa" target="_blank">XML aç</a><a id="xd" download>XML indir</a><button id="xk">Linki kopyala</button></section>
+<section><h2>XML</h2><p id="xu"></p><a id="xa" target="_blank">XML aç</a><a id="xd" download>XML indir</a><button id="xk">Linki kopyala</button><p id="ulke"></p></section>
 <p id="d" role="status"></p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="/config.js"></script><script src="/ortak.js"></script>
@@ -16,7 +16,8 @@ ar:['كتالوج المنتجات','المحتويات','الرمز','المن�
 de:['Produktkatalog','Inhalt','Code','Produkt','Beschreibung','Kategorie','Preis ($)','Bild','Link','Schlüsselwörter','Sonstiges','Kontakt'],
 fr:['Catalogue des produits','Sommaire','Réf.','Produit','Description','Catégorie','Prix ($)','Image','Lien','Mots-clés','Autres','Contact']};
 var l,t;
-function xml(){var u=location.origin+'/merchant-feed-'+dil.value+'.xml';xu.textContent=u;xa.href=xd.href=u;xk.onclick=function(){navigator.clipboard.writeText(u).then(function(){d.textContent='Link kopyalandı';});};}
+var ULKE={tr:'Türkiye (TRY)',en:'ABD (USD), Birleşik Krallık (GBP)',ar:'Suudi Arabistan (SAR), BAE (AED)',de:'Almanya, Avusturya, Belçika (EUR)',fr:'Fransa, Belçika (EUR)'};
+function xml(){ulke.textContent='Merchant Center’da seçilecek ülkeler: '+ULKE[dil.value]+'. Yalnızca kargo gönderdiğiniz ülkeleri seçin. XML fiyatları USD: parantezdeki para birimi USD değilse para birimi dönüştürmeyi açın.';var u=location.origin+'/merchant-feed-'+dil.value+'.xml';xu.textContent=u;xa.href=xd.href=u;xk.onclick=function(){navigator.clipboard.writeText(u).then(function(){d.textContent='Link kopyalandı';});};}
 dil.onchange=xml;xml();
 /* Seçilen dilde çevirisi olan ürünler, kategoriye göre */
 async function veri(){
