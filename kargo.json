@@ -1,5 +1,11 @@
 {
-  "TR": { "diller": ["tr"], "ucret": 0, "hazirlik": [1,3], "teslimat": [2,5] },
-  "FR": { "diller": ["fr"], "ucret": null, "hazirlik": [1,3], "teslimat": [5,12] },
-  "BE": { "diller": ["fr","de"], "ucret": null, "hazirlik": [1,3], "teslimat": [5,12] }
+  "TR": {"diller": ["tr"], "ucret": 0, "hazirlik": [1, 3], "teslimat": [2, 5]},
+  "FR": {"diller": ["fr"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "BE": {"diller": ["fr", "de"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "DE": {"diller": ["de"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "AT": {"diller": ["de"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "US": {"diller": ["en"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "GB": {"diller": ["en"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "SA": {"diller": ["ar"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]},
+  "AE": {"diller": ["ar"], "ucret": 30, "hazirlik": [1, 3], "teslimat": [5, 15]}
 }
