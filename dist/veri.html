@@ -57,31 +57,42 @@ function menu(pdf,list,ilk,aktif){
     git(pdf,x+3,y+2,w-6,h-4,i?ilk[i-1]:2);});
 }
 kb.onclick=function(){calis(kb,async function(){
-  var v=await veri(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),no=1,logo=await resim('/logo.png');
+  var v=await veri(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),no=1,logo=await resim(SARK_CONFIG.logo||'/logo.png');
   function ekle(){pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);}
   function yeni(){pdf.addPage();no++;kutu(0,0,W,H,'#faf6ee');}
-  /* kapak */
-  kutu(0,0,W,H,'#faf6ee');g.strokeStyle='#b08d57';g.lineWidth=4;g.strokeRect(50,50,W-100,H-100);
-  sigdir(logo,320,300,600,600);yaz('Şark Dokusu',W/2,1100,96,1000,1);kutu(520,1150,200,3,'#b08d57');
-  yaz(t[0],W/2,1240,48,1000,2,'#4d5a3a');yaz(new Date().getFullYear(),W/2,1560,36,500,1,'#b08d57');ekle();
-  /* içindekiler: her kategori yeni sayfada başlar */
+  var G='#22301f',A='#b08d57',K='#faf6ee';
+  function cizgi(x,y,w){kutu(x,y,w,3,A);}
+  async function foto(u){return resim(sarkResimler(u.p)[0]);}
   var gr={};v.U.forEach(function(u){(gr[u.kat]=gr[u.kat]||[]).push(u);});
-  var ad=Object.keys(gr),iS=Math.ceil(ad.length/22),sayfa=2+iS;
-  var ilk=ad.map(function(a){var s=sayfa;sayfa+=Math.ceil(gr[a].length/4);return s;});
-  for(var j=0;j<iS;j++){yeni();yaz(t[1],W/2,170,56,1000,1);
-    ad.slice(j*22,j*22+22).forEach(function(a,i){yaz(a+'  —  '+ilk[j*22+i],W/2,300+i*60,32,1000,1,'#4d5a3a');git(pdf,120,262+i*60,1000,54,ilk[j*22+i]);});alt(no);ekle();}
-  for(var a of ad)for(var s=0;s<gr[a].length;s+=4){
-    yeni();kutu(0,0,W,130,'#4d5a3a');yaz(a,W/2,82,42,1100,1,'#fff');
-    var dort=gr[a].slice(s,s+4);
-    for(var n=0;n<dort.length;n++){
-      var u=dort[n],x=70+(n%2)*570,y=160+Math.floor(n/2)*700;
-      kutu(x,y,530,682,'#fff');sigdir(await resim(sarkResimler(u.p)[0]),x+20,y+20,490,460);
-      yaz(u.ad,x+265,y+520,28,490,2);yaz(u.ac.replace(/<[^>]*>/g,' '),x+265,y+595,20,480,2,'#777');
-      yaz(t[2]+': '+u.kod,x+265,y+662,24,490,1,'#b08d57');
+  var ad=Object.keys(gr),iS=Math.ceil(ad.length/18),sayfa=2+iS;
+  var ilk=ad.map(function(a){var s=sayfa;sayfa+=1+Math.ceil(gr[a].length/2);return s;});
+  /* kapak */
+  kutu(0,0,W,H,G);sigdir(logo,520,80,200,200);yaz('ŞARK DOKUSU',W/2,380,88,1100,1,K);cizgi(520,420,200);
+  kutu(170,490,900,1000,K);sigdir(await foto(v.U[0]),190,510,860,960);
+  yaz(t[0]+'  '+new Date().getFullYear(),W/2,1600,44,1100,1,A);ekle();
+  /* içindekiler */
+  for(var j=0;j<iS;j++){yeni();yaz(t[1],W/2,200,64,1000,1,G);cizgi(540,240,160);
+    ad.slice(j*18,j*18+18).forEach(function(a,i){var y=360+i*68,n=ilk[j*18+i];
+      yaz(a,l==='ar'?740:500,y,32,740,1,G);yaz(n,l==='ar'?160:1080,y,32,80,1,A);kutu(130,y+22,980,1,'#d9cdb4');git(pdf,130,y-40,980,62,n);});alt(no);ekle();}
+  for(var a of ad){
+    /* kategori açılış sayfası */
+    yeni();sigdir(await foto(gr[a][0]),100,100,1040,1150);kutu(0,1300,W,H-1300,G);
+    yaz(a,W/2,1420,68,1050,2,K);cizgi(540,1540,160);yaz(gr[a].length+' · '+t[3],W/2,1610,30,800,1,A);ekle();
+    for(var s=0;s<gr[a].length;s+=2){
+      yeni();yaz(a.toUpperCase(),W/2,90,30,1050,1,G);cizgi(80,120,1080);
+      var iki=gr[a].slice(s,s+2);
+      for(var n=0;n<iki.length;n++){
+        var u=iki[n],y=160+n*695,sol=(n%2===0)!==(l==='ar'),ix=sol?80:600,tx=sol?910:330;
+        kutu(ix,y,560,670,'#fff');sigdir(await foto(u),ix+15,y+15,530,640);
+        yaz(u.ad,tx,y+120,38,440,4,G);cizgi(tx-50,y+320,100);
+        yaz(u.ac.replace(/<[^>]*>/g,' '),tx,y+375,23,440,6,'#666');
+        kutu(tx-130,y+580,260,56,G);yaz(t[2]+': '+u.kod,tx,y+617,24,240,1,K);
+      }
+      menu(pdf,ad,ilk,a);alt(no);ekle();
     }
-    menu(pdf,ad,ilk,a);alt(no);ekle();
   }
-  yeni();sigdir(logo,420,450,400,400);yaz(t[11],W/2,1000,52,900,1);yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber,W/2,1100,36,900,1);yaz('www.sarkdokusu.com',W/2,1170,36,900,1);ekle();
+  yeni();kutu(0,0,W,H,G);sigdir(logo,470,380,300,300);yaz(t[11],W/2,850,60,900,1,K);cizgi(540,900,160);
+  yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber,W/2,1010,40,900,1,K);yaz('www.sarkdokusu.com',W/2,1090,40,900,1,A);ekle();
   pdf.save('sark-dokusu-katalog-'+l+'.pdf');return v.not;
 });};
 /* Yalnızca yönetici: admin panelindeki oturum kullanılır */
