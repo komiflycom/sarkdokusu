@@ -465,12 +465,9 @@
   var PRODUCT_URLS=null;
   try { fetch('/product-urls.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ PRODUCT_URLS=j; }).catch(function(){}); } catch(e){}
   function goProductPage(product){
-    try {
-      var m=PRODUCT_URLS&&product&&PRODUCT_URLS[product.id];
-      var p=m&&(m[curLang()]||m.tr);
-      if (p){ location.href=p; return true; }
-    } catch(e){}
-    return false;
+    if (!product || product._isSample) return false;
+    location.href='/urun.html?id='+encodeURIComponent(product.id)+'&lang='+curLang();
+    return true;
   }
 
   function buildProductCard(product){
@@ -533,6 +530,7 @@
     });
     li.appendChild(media);
     var body=document.createElement('div'); body.className='card-body';
+    var kod=document.createElement('small'); kod.textContent=window.sarkKod(product.id); body.appendChild(kod);
     var title=document.createElement('h3'); title.className='card-title'; title.textContent=name||t('product.unnamed'); body.appendChild(title);
     title.style.cursor='pointer'; title.addEventListener('click',function(){ if (!goProductPage(product)) openProductDetail(product); });
     if (desc){ var d=document.createElement('p'); d.className='card-desc'; d.textContent=String(desc); body.appendChild(d); }
@@ -569,8 +567,8 @@
     var store=brandName();
     var name=getProdName(product);
     var lines=priceHidden(product)
-      ? [t('wa.support_greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price_ask'),t('wa.id',{id:String(product.id||'')})]
-      : [t('wa.greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price',{price:formatPrice(product.price)}),t('wa.id',{id:String(product.id||'')})];
+      ? [t('wa.support_greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price_ask'),t('wa.id',{id:window.sarkKod(product.id)})]
+      : [t('wa.greeting',{store:store}),'',t('wa.product',{name:name}),t('wa.price',{price:formatPrice(product.price)}),t('wa.id',{id:window.sarkKod(product.id)})];
     return 'https://wa.me/'+number+'?text='+encodeURIComponent(lines.join('\n'));
   }
 
@@ -743,7 +741,7 @@
     var out = state.products.filter(function(p){
       if (catSet && !productInSet(p,catSet)) return false;
       if (!q) return true;
-      var hay=normalize([getProdName(p),getProdDesc(p),catNameById(p.category_id),p.category||''].join(' '));
+      var hay=normalize([getProdName(p),getProdDesc(p),catNameById(p.category_id),p.category||'',window.sarkKod(p.id)].join(' '));
       return hay.indexOf(q)>-1;
     });
     var num=function(p){ var n=Number(p.price); return isFinite(n)?n:0; };

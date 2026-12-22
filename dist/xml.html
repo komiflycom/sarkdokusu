@@ -1,0 +1,8 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>XML Ürün Akışları</title><style>body{font:16px sans-serif;max-width:700px;margin:auto;padding:20px}li{margin:18px 0;word-break:break-all}a,button{margin-right:12px}</style><h1>XML Ürün Akışları</h1><ul id="u"></ul><script>
+[['tr','Türkçe'],['en','English'],['ar','العربية'],['de','Deutsch'],['fr','Français']].forEach(function(x){
+  var url=location.origin+'/merchant-feed-'+x[0]+'.xml',li=document.createElement('li');
+  li.innerHTML='<b>'+x[1]+'</b><br>'+url+'<br><a href="'+url+'" target="_blank">Aç</a><a href="'+url+'" download>İndir</a><button>Linki kopyala</button>';
+  li.querySelector('button').onclick=function(){var b=this;navigator.clipboard.writeText(url).then(function(){b.textContent='Kopyalandı';});};
+  u.appendChild(li);
+});
+</script>
