@@ -78,7 +78,10 @@ a:hover { color: var(--ty-orange-dark); }
 }
 .brand-name { font-size: 20px; font-weight: 800; color: var(--ty-orange); letter-spacing: -.01em; }
 .brand-sub { display: none; }
-.brand-mark { --logo-w: 48px; --logo-h: 48px; }
+.brand-mark { width: var(--logo-w, 72px); height: var(--logo-h, 72px); border-radius: 0; }
+@media (max-width: 640px) {
+  .brand-mark { width: min(var(--logo-w, 60px), 64px); height: min(var(--logo-h, 60px), 64px); }
+}
 
 /* Arama (index.html'de header içine taşındı) */
 .header-search { width: 100%; max-width: 720px; justify-self: center; }
