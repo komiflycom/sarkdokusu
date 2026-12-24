@@ -48,7 +48,7 @@
     var n = Number(v);
     if (v===null||v===undefined||v===''||!isFinite(n)) return '—';
     /* Panelde kur girildiyse Türkçe sitede fiyat TL gösterilir (Merchant TR feed'i ile aynı olmalı) */
-    var rate = curLang()==='tr' ? Number(((state.settings||{}).shipping_config||{}).try_rate) : 0;
+    var rate = curLang()==='tr' ? Number(window.SARK_TRY_RATE || ((state.settings||{}).shipping_config||{}).try_rate) : 0;
     if (rate>0) return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n*rate);
     try { return new Intl.NumberFormat(curLang()==='tr'?'tr-TR':'en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n); }
     catch(e){ return '$'+n.toFixed(2); }

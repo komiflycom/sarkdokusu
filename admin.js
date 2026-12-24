@@ -427,6 +427,7 @@
     var cfg = (settings && settings.shipping_config) || {};
     byId('ship-rate').value = cfg.try_rate || '';
     byId('ship-store').value = cfg.store_code || '';
+    byId('ship-auto').checked = !!cfg.try_auto;
     var saved = cfg.kargo && Object.keys(cfg.kargo).length ? Promise.resolve(cfg.kargo)
       : fetch('/kargo.json').then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
     saved.then(function(kargo){
@@ -449,7 +450,7 @@
     if (rateText && !(rate>0)) error = 'Kur pozitif bir sayı olmalı.';
     if (!Object.keys(kargo).length) error = 'En az bir ülke olmalı.';
     if (error){ toast(error,'error'); return; }
-    upsertSettings({ shipping_config: { try_rate: rate, store_code: byId('ship-store').value.trim(), kargo: kargo }, updated_at: new Date().toISOString() })
+    upsertSettings({ shipping_config: { try_rate: rate, try_auto: byId('ship-auto').checked, store_code: byId('ship-store').value.trim(), kargo: kargo }, updated_at: new Date().toISOString() })
       .then(function(){ toast('Kargo ayarları kaydedildi.','success'); return loadSettings(); })
       .catch(function(err){ showAlert(els.globalAlert,'Kaydedilemedi (006_kargo_ayari.sql çalıştırıldı mı?): '+errText(err),'error'); });
   }

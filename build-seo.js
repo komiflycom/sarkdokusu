@@ -422,7 +422,28 @@ function socials(settings) {
   const logo = url('/logo.png');
 
   /* Ürün adres tablosu: id → { lang → yol } */
-  TRY_RATE = Number(((data.settings || {}).shipping_config || {}).try_rate) || 0;
+  const shipCfg = (data.settings || {}).shipping_config || {};
+  TRY_RATE = Number(shipCfg.try_rate) || 0;
+  if (shipCfg.try_auto) {
+    /* TCMB günlük USD döviz satış kuru. Alınamazsa elle girilen kur; o da yoksa derleme durur (USD yayınlanmasın). */
+    try {
+      let xml;
+      if (process.env.TCMB_FILE) xml = fs.readFileSync(process.env.TCMB_FILE, 'utf8');
+      else {
+        const r = await fetch('https://www.tcmb.gov.tr/kurlar/today.xml', { signal: AbortSignal.timeout(20000) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        xml = await r.text();
+      }
+      const usd = (xml.match(/<Currency[^>]*CurrencyCode="USD"[^>]*>[\s\S]*?<\/Currency>/) || [''])[0];
+      const rate = Number((usd.match(/<ForexSelling>([\d.]+)<\/ForexSelling>/) || [])[1]);
+      if (!(rate > 0)) throw new Error('USD satış kuru bulunamadı');
+      TRY_RATE = rate;
+      console.log('  TCMB kuru: 1 USD = ' + rate + ' TL');
+    } catch (e) {
+      if (!(TRY_RATE > 0)) throw new Error('TCMB kuru alınamadı ve yedek kur girilmemiş: ' + e.message);
+      console.warn('  ! TCMB kuru alınamadı (' + e.message + '), yedek kur kullanılıyor: ' + TRY_RATE);
+    }
+  }
   const products = (data.products || []).filter((p) => p && p.id != null);
   const ppath = {};
   products.forEach((p) => {
@@ -641,7 +662,7 @@ function socials(settings) {
         '\n      <div class="pp-info">\n        ' + (cat ? '<p class="pp-cat">' + (catHref ? '<a href="' + esc(catHref) + '">' + esc(cat) + '</a>' : esc(cat)) + '</p>' : '') + '<h1>' + esc(name) + '</h1>\n        ' + (hidePrice ? '<p class="pp-price price-ask">' + esc(dict['price.ask']) + '</p>' : price ? '<p class="pp-price">' + esc(price) + '</p>' : '') +
         (stockTxt ? '<p class="pp-stock">' + esc(stockTxt) + '</p>' : '') + (!out && !hidePrice && (settings.shipping_config || {}).store_code ? '<p class="pp-stock">' + { tr: 'Mağazamızda görebilir ve satın alabilirsiniz.', en: 'Available to view and buy in our store.', ar: 'متوفر للمعاينة والشراء في متجرنا.', de: 'In unserem Geschäft ansehen und kaufen.', fr: 'Disponible à la vente dans notre boutique.' }[lang] + ' <a href="' + aboutPath(lang) + '">' + { tr: 'Adres', en: 'Address', ar: 'العنوان', de: 'Adresse', fr: 'Adresse' }[lang] + '</a></p>' : '') + (desc ? '<p class="pp-desc">' + esc(desc) + '</p>' : '') +
         (out ? '' : '\n        <button type="button" class="btn" data-sepet="' + esc(String(p.id)) + '">' + { tr: 'Sepete ekle', en: 'Add to cart', ar: 'أضف إلى السلة', de: 'In den Warenkorb', fr: 'Ajouter au panier' }[lang] + '</button>') +
-        '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict[hidePrice ? 'product.price_btn' : 'product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n  <script src="/config.js?v=fix7"></script>\n  <script src="/sepet.js?v=1"></script>\n</body>\n</html>\n';
+        '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict[hidePrice ? 'product.price_btn' : 'product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n  <script src="/config.js?v=fix7"></script>\n  <script src="/sepet.js?v=2"></script>\n</body>\n</html>\n';
       write(altPaths[lang].replace(/^\//, '') + 'index.html', page);
       pageRecords.push({ id: p.id, lang, file: altPaths[lang].replace(/^\//, '') + 'index.html', url: pageUrl, title, description, hasImg: !!img });
     });
@@ -865,6 +886,9 @@ function socials(settings) {
   write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + sitemap.join('\n') + '\n</urlset>\n');
   write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 
+
+  /* Tarayıcı da derlemedeki kurun aynısını kullansın (sayfa ve XML fiyatı eşleşmeli) */
+  if (TRY_RATE > 0) fs.appendFileSync(path.join(OUT, 'config.js'), '\nwindow.SARK_TRY_RATE=' + TRY_RATE + ';\n');
 
   const hiddenCount = products.filter((p) => p.show_price === false).length;
   if (hiddenCount) console.warn('  ! DİKKAT: ' + hiddenCount + ' üründe fiyat sitede gizli ama feed fiyat gönderiyor. Google bunu uyumsuzluk sayar; admin panelinden fiyatı gösterin.');
