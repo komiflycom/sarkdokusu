@@ -45,6 +45,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Marineblau</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -88,6 +89,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Blau</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -131,6 +133,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Mehrfarbig</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -174,6 +177,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Smaragdgrün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -217,6 +221,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Rot</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -260,6 +265,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Blau</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -303,6 +309,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Beige</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -346,6 +353,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Rot</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -389,6 +397,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Grün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -432,6 +441,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Grün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -475,6 +485,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Grün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -518,6 +529,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Blau</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -561,6 +573,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Smaragdgrün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -604,6 +617,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Mehrfarbig</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -647,6 +661,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Grau</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -691,6 +706,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Grün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -735,6 +751,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Rot</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -778,6 +795,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Grau</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -821,6 +839,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Senfgelb</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -907,6 +926,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Senfgelb</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
     <item>
@@ -993,6 +1013,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Smaragdgrün</g:color>
+      <g:material>Samt</g:material>
       <g:size>Einheitsgröße</g:size>
     </item>
   </channel>

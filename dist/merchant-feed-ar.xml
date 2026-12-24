@@ -37,6 +37,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>كحلي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -72,6 +73,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أزرق</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -107,6 +109,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>متعدد الألوان</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -142,6 +145,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر زمردي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -177,6 +181,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أحمر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -212,6 +217,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أزرق</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -247,6 +253,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>بيج</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -282,6 +289,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أحمر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -317,6 +325,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -352,6 +361,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -387,6 +397,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -422,6 +433,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أزرق</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -457,6 +469,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر زمردي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -492,6 +505,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>متعدد الألوان</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -527,6 +541,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>رمادي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -563,6 +578,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -599,6 +615,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أحمر</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -634,6 +651,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>رمادي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -669,6 +687,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أصفر خردلي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -739,6 +758,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أصفر خردلي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -809,6 +829,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>أخضر زمردي</g:color>
+      <g:material>مخمل</g:material>
       <g:size>مقاس واحد</g:size>
     </item>
   </channel>

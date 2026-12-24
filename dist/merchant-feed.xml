@@ -29,6 +29,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Lacivert</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -56,6 +57,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Mavi</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -83,6 +85,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Çok Renkli</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -110,6 +113,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Zümrüt Yeşili</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -137,6 +141,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Kırmızı</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -164,6 +169,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Mavi</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -191,6 +197,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Bej</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -218,6 +225,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Kırmızı</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -245,6 +253,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Yeşil</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -272,6 +281,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Yeşil</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -299,6 +309,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Yeşil</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -326,6 +337,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Mavi</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -353,6 +365,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Zümrüt Yeşili</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -380,6 +393,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Çok Renkli</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -407,6 +421,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Gri</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -435,6 +450,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Yeşil</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -463,6 +479,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Kırmızı</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -490,6 +507,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Gri</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -517,6 +535,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Hardal Sarısı</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -571,6 +590,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Hardal Sarısı</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -625,6 +645,7 @@
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Zümrüt Yeşili</g:color>
+      <g:material>Kadife</g:material>
       <g:size>Standart</g:size>
     </item>
   </channel>
