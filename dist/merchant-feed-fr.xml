@@ -29,6 +29,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -59,6 +99,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -101,6 +181,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -131,6 +251,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -173,6 +333,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -203,6 +403,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -245,6 +485,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -275,6 +555,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -317,6 +637,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -347,6 +707,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -389,6 +789,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -419,6 +859,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -461,6 +941,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -497,6 +1017,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -527,6 +1087,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -570,6 +1170,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -601,6 +1241,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -643,6 +1323,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -673,6 +1393,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -715,6 +1475,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -744,6 +1544,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
@@ -786,6 +1626,46 @@
         <g:min_transit_time>5</g:min_transit_time>
         <g:max_transit_time>15</g:max_transit_time>
       </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
       <g:condition>new</g:condition>
       <g:brand>Şark Dokusu</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -815,6 +1695,46 @@
       </g:shipping>
       <g:shipping>
         <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
         <g:price>30.00 USD</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>3</g:max_handling_time>
