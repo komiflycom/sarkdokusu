@@ -796,7 +796,15 @@
   function translateText(text, target){
     text = String(text||'').trim();
     if (!text) return Promise.resolve('');
-    return translateViaGoogle(text, target).catch(function(){ return translateViaMyMemory(text, target); });
+    /* uzun metin adres sınırını aşmasın diye parça parça çevrilir; parça sonundaki boşluk/satır sonu korunur */
+    return splitForTranslate(text, 1200).reduce(function(chain, part){
+      return chain.then(function(acc){
+        var tail = part.match(/\s*$/)[0], body = part.trim();
+        if (!body) return acc + part;
+        return translateViaGoogle(body, target).catch(function(){ return translateViaMyMemory(body, target); })
+          .then(function(out){ return acc + String(out).trim() + (tail || ' '); });
+      });
+    }, Promise.resolve('')).then(function(out){ return out.trim(); });
   }
 
   function autoTranslateProduct(onlyLang){
@@ -811,7 +819,7 @@
     var jobs = [];
     targets.forEach(function(l){
       if (nameTr && (overwrite || !(els['pName_'+l]||'').trim())) jobs.push({ key:'pName_'+l, lang:l, text:nameTr, max:120 });
-      if (descTr && (overwrite || !(els['pDesc_'+l]||'').trim())) jobs.push({ key:'pDesc_'+l, lang:l, text:descTr, max:1200 });
+      if (descTr && (overwrite || !(els['pDesc_'+l]||'').trim())) jobs.push({ key:'pDesc_'+l, lang:l, text:descTr, max:4900 });
     });
     if (!jobs.length){ toast('Çevrilecek boş alan yok (üzerine yazmayı işaretleyebilirsiniz).','info'); return; }
 
@@ -848,7 +856,7 @@
     LANGS.forEach(function(l){
       if (l==='tr') return;
       if (nameTr && !String(get('name',l)||'').trim()) jobs.push({ field:'name', lang:l, text:nameTr, max:120 });
-      if (descTr && !String(get('desc',l)||'').trim()) jobs.push({ field:'desc', lang:l, text:descTr, max:1200 });
+      if (descTr && !String(get('desc',l)||'').trim()) jobs.push({ field:'desc', lang:l, text:descTr, max:4900 });
     });
     return jobs;
   }
