@@ -69,7 +69,7 @@ const RETURN_DAYS = parseInt(process.env.RETURN_DAYS || '14', 10);          // i
 const REFUND_DAYS = parseInt(process.env.REFUND_DAYS || '14', 10);          // ödeme iadesi süresi (gün)
 const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (örn. TRY)
 const FEED_PRICE_RATE = parseFloat(process.env.FEED_PRICE_RATE || '1') || 1; // siteyi USD tutup feed'i TRY yapmak için kur (örn. 35.5): feed fiyatı = site fiyatı × kur
-const FEED_INCLUDE_HIDDEN_PRICE = process.env.FEED_INCLUDE_HIDDEN_PRICE !== '0';  // fiyatı gizli ürünler de feed'e girsin (varsayılan: evet)
+const FEED_INCLUDE_HIDDEN_PRICE = process.env.FEED_INCLUDE_HIDDEN_PRICE === '1';  // fiyatı gizli ürünler feed'e GİRMEZ (sayfa ile XML fiyatı uyuşmalı)
 /* Kargo: virgülle ayrılmış ülke listesi (ISO kodu). Merchant Center'da hedeflediğiniz HER ülke burada olmalı; kargo yapmadığınız ülkeyi Merchant Center'dan kaldırın. */
 const FEED_SHIP_COUNTRIES = (process.env.FEED_SHIP_COUNTRIES || process.env.FEED_SHIP_COUNTRY || 'TR').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
 const FEED_SHIP_HOME = (process.env.FEED_SHIP_HOME || 'TR').toUpperCase();             // yurt içi ülke kodu
@@ -891,7 +891,7 @@ function socials(settings) {
   if (TRY_RATE > 0) fs.appendFileSync(path.join(OUT, 'config.js'), '\nwindow.SARK_TRY_RATE=' + TRY_RATE + ';\n');
 
   const hiddenCount = products.filter((p) => p.show_price === false).length;
-  if (hiddenCount) console.warn('  ! DİKKAT: ' + hiddenCount + ' üründe fiyat sitede gizli ama feed fiyat gönderiyor. Google bunu uyumsuzluk sayar; admin panelinden fiyatı gösterin.');
+  if (hiddenCount) console.warn('  Bilgi: ' + hiddenCount + ' ürünün fiyatı gizli; bu ürünler XML\'e alınmadı.');
 
   /* ===== Doğrulama raporu (üretilen dosyalar diskten geri okunur) ===== */
   const errors = [], warnings = [];
