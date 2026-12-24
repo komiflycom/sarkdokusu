@@ -69,7 +69,7 @@ const RETURN_DAYS = parseInt(process.env.RETURN_DAYS || '14', 10);          // i
 const REFUND_DAYS = parseInt(process.env.REFUND_DAYS || '14', 10);          // ödeme iadesi süresi (gün)
 const FEED_CURRENCY = process.env.FEED_CURRENCY || 'USD';                   // feed para birimi (örn. TRY)
 const FEED_PRICE_RATE = parseFloat(process.env.FEED_PRICE_RATE || '1') || 1; // siteyi USD tutup feed'i TRY yapmak için kur (örn. 35.5): feed fiyatı = site fiyatı × kur
-const FEED_INCLUDE_HIDDEN_PRICE = process.env.FEED_INCLUDE_HIDDEN_PRICE === '1';  // fiyatı gizli ürünler feed'e GİRMEZ (sayfa ile XML fiyatı uyuşmalı)
+const FEED_INCLUDE_HIDDEN_PRICE = process.env.FEED_INCLUDE_HIDDEN_PRICE !== '0';  // fiyatı gizli ürünler de feed'e girer (kapatmak için: 0)
 /* Kargo: virgülle ayrılmış ülke listesi (ISO kodu). Merchant Center'da hedeflediğiniz HER ülke burada olmalı; kargo yapmadığınız ülkeyi Merchant Center'dan kaldırın. */
 const FEED_SHIP_COUNTRIES = (process.env.FEED_SHIP_COUNTRIES || process.env.FEED_SHIP_COUNTRY || 'TR').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
 const FEED_SHIP_HOME = (process.env.FEED_SHIP_HOME || 'TR').toUpperCase();             // yurt içi ülke kodu
@@ -870,7 +870,7 @@ function socials(settings) {
   /* Mağaza içi stok dosyası (ücretsiz yerel listelemeler). Mağaza kodu ve TL kuru girilince üretilir. */
   const storeCode = String((settings.shipping_config || {}).store_code || '').trim();
   if (storeCode && TRY_RATE > 0) {
-    const rows = products.filter((p) => p.show_price !== false && Number(p.price) > 0 && ppath[p.id].tr).map((p) => {
+    const rows = products.filter((p) => (FEED_INCLUDE_HIDDEN_PRICE || p.show_price !== false) && Number(p.price) > 0 && ppath[p.id].tr).map((p) => {
       const n = p.stock === null || p.stock === undefined || p.stock === '' ? null : Number(p.stock);
       const av = n === null || n >= 3 ? 'in_stock' : n > 0 ? 'limited_availability' : 'out_of_stock';
       return '    <item>\n      <g:id>' + xmlEsc(String(p.id)) + '</g:id>\n      <g:store_code>' + xmlEsc(storeCode) + '</g:store_code>\n      <g:availability>' + av + '</g:availability>\n      <g:price>' + inCurrency(p.price, 'tr').toFixed(2) + ' TRY</g:price>\n    </item>';
@@ -891,7 +891,7 @@ function socials(settings) {
   if (TRY_RATE > 0) fs.appendFileSync(path.join(OUT, 'config.js'), '\nwindow.SARK_TRY_RATE=' + TRY_RATE + ';\n');
 
   const hiddenCount = products.filter((p) => p.show_price === false).length;
-  if (hiddenCount) console.warn('  Bilgi: ' + hiddenCount + ' ürünün fiyatı gizli; bu ürünler XML\'e alınmadı.');
+  if (hiddenCount) console.warn('  Bilgi: ' + hiddenCount + ' ürünün fiyatı gizli; bu ürünler XML\'e ' + (FEED_INCLUDE_HIDDEN_PRICE ? 'alındı.' : 'alınmadı.'));
 
   /* ===== Doğrulama raporu (üretilen dosyalar diskten geri okunur) ===== */
   const errors = [], warnings = [];
