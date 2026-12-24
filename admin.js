@@ -918,6 +918,7 @@
   }
 
   function clearProductForm(){
+    if (byId('p-ai-status')) byId('p-ai-status').textContent = '';
     editingId = null; setGallery([], []);
     LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l]=''; }); });
     seoManual = {};
@@ -1038,6 +1039,59 @@
       if (skipped) msg.push('En fazla '+MAX_IMAGES+' fotoğraf eklenebilir; '+skipped+' dosya atlandı.');
       showAlert(els.globalAlert, msg.join(' '), msg.length ? 'error' : '');
     });
+  }
+  /* ---- Resimden otomatik ad / açıklama / SEO (Supabase Edge Function: urun-analiz) ---- */
+  function aiImageData(item){
+    var get = item.file ? Promise.resolve(item.file) : fetch(imgPublicUrl(item.path)).then(function(r){
+      if (!r.ok) throw new Error('Fotoğraf indirilemedi.'); return r.blob(); });
+    return get.then(function(blob){
+      return new Promise(function(ok, fail){
+        var r = new FileReader();
+        r.onload = function(){ ok({ image: String(r.result).split(',')[1], media_type: blob.type || 'image/jpeg' }); };
+        r.onerror = function(){ fail(new Error('Fotoğraf okunamadı.')); };
+        r.readAsDataURL(blob);
+      });
+    });
+  }
+  function aiFill(){
+    var btn = byId('p-ai'), status = byId('p-ai-status');
+    if (!gallery.length){ toast('Önce bir ürün fotoğrafı ekleyin.','error'); return; }
+    saveProductLangFromFields(prodLang);
+    var full = LANGS.some(function(l){ return (els['pName_'+l]||'').trim() || (els['pDesc_'+l]||'').trim(); });
+    if (full && !window.confirm('Dolu ad, açıklama ve SEO alanlarının üzerine yazılsın mı?')) return;
+    var target = gallery[0], forId = editingId;
+    btn.disabled = true; status.textContent = 'Fotoğraf inceleniyor… (yaklaşık 20-40 saniye)';
+    aiImageData(target).then(function(body){
+      body.categories = categories.map(function(c){ return { id: String(c.id), name: c.name_tr || c.name || '' }; });
+      return sb.functions.invoke('urun-analiz', { body: body });
+    }).then(function(res){
+      if (!res.error) return res.data;
+      var ctx = res.error.context;
+      if (ctx && ctx.status === 404) throw new Error('urun-analiz fonksiyonu henüz kurulmamış (KURULUM.md dosyasına bakın).');
+      if (ctx && ctx.json) return ctx.json().then(function(j){ throw new Error(j.error || j.message || res.error.message); });
+      throw res.error;
+    }).then(function(data){
+      /* Bu arada başka ürüne geçildiyse sonucu yazma */
+      if (gallery[0] !== target || editingId !== forId){ status.textContent = 'Form değiştiği için sonuç uygulanmadı.'; return; }
+      saveProductLangFromFields(prodLang);
+      LANGS.forEach(function(l){
+        var d = data[l]; if (!d) return;
+        els['pName_'+l] = String(d.name||'').slice(0,120);
+        els['pDesc_'+l] = String(d.desc||'').slice(0,4900);
+        SEO_FIELDS.forEach(function(f){
+          var v = f==='slug' ? seoSlugify(d.name) : String(d[f]||'');
+          if (!v) return;
+          els['pSeo_'+f+'_'+l] = v;
+          if (f !== 'slug') seoManual[SEO_COL[f]+'_'+l] = true; /* kayıtta şablon metinle ezilmesin */
+        });
+      });
+      loadProductLangToFields(prodLang);
+      if (els.categoryId && !els.categoryId.value && data.category_id) els.categoryId.value = data.category_id;
+      status.textContent = 'Alanlar dolduruldu. Kontrol edip Kaydet’e basın.';
+      toast('Ad, açıklama ve SEO 5 dilde dolduruldu.','success');
+    }).catch(function(e){
+      status.textContent = 'Olmadı: ' + errText(e);
+    }).then(function(){ btn.disabled = false; });
   }
   function uploadImage(file){
     var ext = ALLOWED[String(file.type).toLowerCase()];
@@ -2097,6 +2151,7 @@
     if (els.resetBtn) els.resetBtn.addEventListener('click', function(){
       setTimeout(function(){ if (editingId){ var p=products.filter(function(x){return x.id===editingId;})[0]; if (p){ startEditProduct(p); return; } } clearProductForm(); },0);
     });
+    if (byId('p-ai')) byId('p-ai').addEventListener('click', aiFill);
     if (els.images) els.images.addEventListener('change', onGalleryFilesChange);
     if (els.camera) els.camera.addEventListener('change', onGalleryFilesChange);
     if (els.cameraBtn && els.camera) els.cameraBtn.addEventListener('click', function(){ els.camera.click(); });

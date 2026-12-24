@@ -337,6 +337,9 @@
                   <span class="hint" id="img2-warn" hidden style="color:#b3261e">Veritabanında <b>images</b> sütunu yok; şu an yalnızca 2 fotoğraf kaydedilebilir. Supabase SQL Editor'de şunu çalıştırın: <code>alter table public.products add column if not exists images jsonb not null default '[]'::jsonb;</code></span>
                   <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
                   <div class="gallery-empty" id="gallery-empty">Henüz fotoğraf yok</div>
+                  <button class="btn" id="p-ai" type="button" style="margin-top:10px">✨ Resimden ad, açıklama ve SEO oluştur</button>
+                  <span class="hint">İlk (ana) fotoğrafa bakarak 5 dilde metinleri ve boşsa kategoriyi doldurur. Kaydetmeden önce kontrol edin; malzeme, ölçü ve yaş gibi bilgiler fotoğraftan kesin anlaşılamaz.</span>
+                  <span class="hint" id="p-ai-status" role="status"></span>
                 </div>
               </div>
 
@@ -714,6 +717,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=kur1"></script>
+<script src="admin.js?v=ai1"></script>
 </body>
 </html>
