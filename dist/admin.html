@@ -602,6 +602,7 @@
             <p class="hint">Bu değerler Google Merchant XML'ine yazılır. Kaydettikten sonra XML en geç yaklaşık 30 dakikada yenilenir.</p>
             <div class="field"><label for="ship-rate">1 USD kaç TL? (doldurursanız Türkçe site ve TR XML'i TL olur; boş = USD)</label>
               <input class="input" id="ship-rate" inputmode="decimal" style="max-width:200px"></div>
+            <label class="hint" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="ship-auto"> Kuru Merkez Bankası'ndan otomatik al (döviz satış). Yukarıdaki kur, alınamazsa yedek olarak kullanılır.</label>
             <div class="field"><label for="ship-store">Google İşletme Profili mağaza kodu (mağaza stok dosyası için; TL kuru da gerekir)</label>
               <input class="input" id="ship-store" maxlength="64" style="max-width:260px"></div>
             <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
@@ -713,6 +714,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=magaza1"></script>
+<script src="admin.js?v=kur1"></script>
 </body>
 </html>

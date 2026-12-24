@@ -49,7 +49,7 @@
       .catch(function () { body.textContent = t('err'); });
   }
   function render(body, products, settings) {
-    var l = lang(), rate = l === 'tr' ? Number((settings.shipping_config || {}).try_rate) || 0 : 0;
+    var l = lang(), rate = l === 'tr' ? Number(window.SARK_TRY_RATE || (settings.shipping_config || {}).try_rate) || 0 : 0;
     var money = new Intl.NumberFormat(l === 'tr' ? 'tr-TR' : 'en-US', { style: 'currency', currency: rate ? 'TRY' : 'USD' });
     var total = 0, lines = [];
     body.textContent = '';
