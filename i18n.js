@@ -459,16 +459,30 @@
     return true;
   }
   var ASK_TITLE = { tr: 'Dilinizi seçin', en: 'Choose your language', ar: 'اختر لغتك', de: 'Sprache wählen', fr: 'Choisissez votre langue' };
+  /* Seçici başlığı: listedeki her dilde bir satır (seçili dil en üstte) */
+  function askTitles() {
+    var codes = LANGS.map(function (l) { return l.code; });
+    codes.sort(function (a, b) { return (b === current) - (a === current); });
+    return codes;
+  }
   function askLanguage() {
     if (!window.SARK_LANG_URLS || isBot() || getChoice() || document.getElementById('sark-lang-ask')) return;
     var box = document.createElement('div');
     box.id = 'sark-lang-ask';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', ASK_TITLE[current]);
+    box.setAttribute('dir', 'ltr');
     box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:460px;margin:0 auto;background:#fff;color:#2b2420;border:1px solid #d8cbbb;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px;text-align:center';
-    var h = document.createElement('strong');
-    h.textContent = ASK_TITLE[current];
-    h.style.cssText = 'display:block;margin-bottom:10px;font-size:17px';
+    var h = document.createElement('div');
+    h.style.cssText = 'margin-bottom:10px;line-height:1.5';
+    askTitles().forEach(function (code, i) {
+      var line = document.createElement(i ? 'span' : 'strong');
+      line.textContent = ASK_TITLE[code];
+      line.lang = code;
+      line.dir = code === 'ar' ? 'rtl' : 'ltr';
+      line.style.cssText = i ? 'display:inline-block;margin:0 6px;font-size:13px;opacity:.75' : 'display:block;font-size:17px';
+      h.appendChild(line);
+    });
     box.appendChild(h);
     LANGS.forEach(function (lang) {
       var b = document.createElement('button');
