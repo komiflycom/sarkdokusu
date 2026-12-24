@@ -34,6 +34,21 @@ jobs:
 
       - name: SEO sayfalarını, sitemap ve robots.txt üret
         run: node build-seo.js
+        env:
+          FEED_INCLUDE_HIDDEN_PRICE: "1"
+          FEED_SHIP_COUNTRIES: "TR,DE,AT,CH,FR,BE,NL,GB,IE,US,CA,AU,AE,SA,KW,QA,BH,OM,IT,ES,SE,NO,DK"
+          FEED_SHIP_HOME: "TR"
+          FEED_SHIP_PRICE: "0"
+          FEED_SHIP_PRICE_INTL: "25"
+          FEED_HANDLING_MIN: "1"
+          FEED_HANDLING_MAX: "3"
+          FEED_TRANSIT_MIN: "2"
+          FEED_TRANSIT_MAX: "5"
+          FEED_TRANSIT_MIN_INTL: "5"
+          FEED_TRANSIT_MAX_INTL: "12"
+          FEED_GENDER: "female"
+          FEED_AGE_GROUP: "adult"
+          FEED_SIZE: "One Size"
 
       - name: Üretilen dosyaları depoya kaydet
         uses: stefanzweifel/git-auto-commit-action@v5

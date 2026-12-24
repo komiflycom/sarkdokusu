@@ -835,7 +835,7 @@ function socials(settings) {
       const price = Number(p.price), gallery = productImageList(cfg, p), name = pName(p, lang, DICT);
       /* Fiyatı sitede gizli ürünler de (kayıtlı bir fiyatı varsa) feed'e girer. Kapatmak için: FEED_INCLUDE_HIDDEN_PRICE=0 */
       const hiddenOk = FEED_INCLUDE_HIDDEN_PRICE || p.show_price !== false;
-      if (p.price === '' || p.price === null || p.price === undefined || !isFinite(price) || price <= 0) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat girilmemiş veya 0)'); return; }
+      if (p.price === '' || p.price === null || p.price === undefined || !isFinite(price) || price <= 1) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat girilmemiş veya 0)'); return; }
       if (!hiddenOk) { if (lang === 'tr') feedSkipped.push(name + ' (fiyat gizli)'); return; }
       if (!gallery.length) { if (lang === 'tr') feedSkipped.push(name + ' (görsel yok)'); return; }
       const stock = Number(p.stock), outOfStock = p.stock !== null && p.stock !== undefined && p.stock !== '' && isFinite(stock) && stock <= 0;
