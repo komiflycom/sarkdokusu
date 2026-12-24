@@ -111,6 +111,13 @@ const feedColor = (p, lang) => {
   for (const [re, m] of FEED_COLORS) if (re.test(txt)) return m[lang] || m.en;
   return FEED_COLOR_FALLBACK[lang] || FEED_COLOR_FALLBACK.en;
 };
+/* Malzeme: önce ürünün material/malzeme alanı, yoksa yalnızca ürün adında açıkça yazıyorsa; tahmin yapılmaz */
+const feedMaterial = (p, lang) => {
+  const own = String(p['material_' + lang] || p.material || p.malzeme || '').trim();
+  if (own) return own;
+  if (/kadife|velvet/i.test([p.name_tr, p.name, p.name_en].filter(Boolean).join(' '))) return { tr: 'Kadife', en: 'Velvet', de: 'Samt', fr: 'Velours', ar: 'مخمل' }[lang];
+  return '';
+};
 const feedSize = (p) => {
   const raw = p.size || p.sizes || p.beden;
   const v = Array.isArray(raw) ? raw.join('/') : String(raw || '').trim();
@@ -861,6 +868,7 @@ function socials(settings) {
         '      <g:gender>' + xmlEsc(String(p.gender || (/unisex/i.test([p.name_tr, p.name, p.name_en].join(' ')) ? 'unisex' : FEED_GENDER))) + '</g:gender>\n' +
         '      <g:age_group>' + xmlEsc(String(p.age_group || FEED_AGE_GROUP)) + '</g:age_group>\n' +
         '      <g:color>' + xmlEsc(feedColor(p, lang)) + '</g:color>\n' +
+        (feedMaterial(p, lang) ? '      <g:material>' + xmlEsc(feedMaterial(p, lang)) + '</g:material>\n' : '') +
         '      <g:size>' + xmlEsc(String(p.size || p.beden || { tr: 'Standart', en: 'One Size', ar: 'مقاس واحد', de: 'Einheitsgröße', fr: 'Taille unique' }[lang])) + '</g:size>\n' +
         '    </item>');
     });
