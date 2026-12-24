@@ -34,9 +34,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>كحلي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -69,9 +69,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أزرق</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -104,7 +104,7 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>متعدد الألوان</g:color>
       <g:size>مقاس واحد</g:size>
@@ -139,9 +139,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر زمردي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -174,9 +174,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أحمر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -209,9 +209,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أزرق</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -246,7 +246,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>بيج</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -281,7 +281,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أحمر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -316,7 +316,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -351,7 +351,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -386,7 +386,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -421,7 +421,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أزرق</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -454,9 +454,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر زمردي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -489,7 +489,7 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>متعدد الألوان</g:color>
       <g:size>مقاس واحد</g:size>
@@ -526,7 +526,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>رمادي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -560,9 +560,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>موديلات جاكيت مطرز يدوياً</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -598,7 +598,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أحمر</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -633,7 +633,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>رمادي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -668,7 +668,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أصفر خردلي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -703,7 +703,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أزرق</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -738,7 +738,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أصفر خردلي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -773,7 +773,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أزرق بترولي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
     <item>
@@ -808,7 +808,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>متعدد الألوان</g:color>
+      <g:color>أخضر زمردي</g:color>
       <g:size>مقاس واحد</g:size>
     </item>
   </channel>

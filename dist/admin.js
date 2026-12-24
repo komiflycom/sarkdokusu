@@ -338,6 +338,122 @@
         if (window.console&&console.error) console.error('[admin] ürün listesi:',err);
       });
   }
+  /* ===================== Arama + toplu işlem ===================== */
+  var selected = {}, lastBulk = null;
+  function normText(s){
+    return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  function filteredProducts(){
+    var box = byId('admin-search'), words = normText(box && box.value).split(/\s+/).filter(Boolean);
+    if (!words.length) return products;
+    return products.filter(function(p){
+      var hay = normText([p.name, p.name_tr, p.name_en, p.name_ar, p.name_de, p.name_fr, 'SD-'+String(p.id).padStart(4,'0'), categoryNameForProduct(p)].join(' '));
+      return words.every(function(w){ return hay.indexOf(w) >= 0; });
+    });
+  }
+  /* Yalnızca ekranda listelenen seçili ürünler işlenir: gizli kalan seçim yanlışlıkla değişmesin. */
+  function selectedVisible(){ return filteredProducts().filter(function(p){ return selected[p.id]; }); }
+  function updateBulkCount(){
+    var el = byId('bulk-count'), all = byId('bulk-all'), n = selectedVisible().length;
+    if (el) el.textContent = n+' seçili';
+    if (all) all.checked = n>0 && n===filteredProducts().length;
+  }
+  function writeRows(changes){
+    var done = [], failed = 0;
+    return changes.reduce(function(chain, c){
+      return chain.then(function(){
+        return sb.from('products').update(c.next).eq('id', c.id).select('id').then(function(res){
+          if (res.error || !res.data || !res.data.length) failed++; else done.push(c);
+        }, function(){ failed++; });
+      });
+    }, Promise.resolve()).then(function(){ return { done: done, failed: failed }; });
+  }
+  function applyBulk(){
+    var list = selectedVisible(), op = byId('bulk-op').value;
+    if (!list.length){ toast('Önce ürün seçin.','error'); return; }
+    var priceOp = op==='pct' || op==='add' || op==='set';
+    var val = Number(String(byId('bulk-value').value).trim().replace(',','.'));
+    if (priceOp && (!String(byId('bulk-value').value).trim() || !isFinite(val))){ toast('Geçerli bir değer yazın.','error'); return; }
+    if (!priceOp && !hasShowPriceCol){ toast('Önce 003_show_price.sql çalıştırılmalı.','error'); return; }
+    var changes = [], skipped = 0;
+    list.forEach(function(p){
+      if (!priceOp){ changes.push({ id:p.id, next:{ show_price: op==='show' }, prev:{ show_price: p.show_price!==false } }); return; }
+      var old = Number(p.price);
+      if (op!=='set' && (p.price===null || p.price==='' || !isFinite(old))){ skipped++; return; }
+      var nw = Math.round((op==='pct' ? old*(1+val/100) : op==='add' ? old+val : val)*100)/100;
+      if (!(nw>0)){ skipped++; return; }
+      changes.push({ id:p.id, next:{ price:nw }, prev:{ price:p.price } });
+    });
+    if (!changes.length){ toast('Değiştirilecek ürün yok (yeni fiyat 0 veya altında olamaz).','error'); return; }
+    var sample = priceOp ? '\nÖrnek: '+formatPrice(changes[0].prev.price)+' → '+formatPrice(changes[0].next.price) : '';
+    if (!window.confirm(changes.length+' ürün güncellenecek.'+sample+(skipped?'\n'+skipped+' ürün atlanacak.':'')+'\nDevam edilsin mi?')) return;
+    var btn = byId('bulk-apply'); btn.disabled = true;
+    writeRows(changes).then(function(r){
+      lastBulk = r.done; byId('bulk-undo').hidden = !r.done.length;
+      toast(r.done.length+' ürün güncellendi'+(r.failed?', '+r.failed+' hata':'')+'.', r.failed?'error':'success');
+      btn.disabled = false; return loadProducts();
+    });
+  }
+  function undoBulk(){
+    if (!lastBulk || !window.confirm(lastBulk.length+' ürün eski haline dönsün mü?')) return;
+    writeRows(lastBulk.map(function(c){ return { id:c.id, next:c.prev }; })).then(function(r){
+      if (!r.failed){ lastBulk = null; byId('bulk-undo').hidden = true; }
+      toast(r.done.length+' ürün geri alındı'+(r.failed?', '+r.failed+' hata':'')+'.', r.failed?'error':'success');
+      return loadProducts();
+    });
+  }
+
+  /* ===================== Kargo & kur ===================== */
+  function shipRow(code, k){
+    var tr = document.createElement('tr');
+    var vals = [code||'', (k.diller||['en']).join(','), k.ucret, (k.hazirlik||[1,3])[0], (k.hazirlik||[1,3])[1], (k.teslimat||[5,15])[0], (k.teslimat||[5,15])[1]];
+    var cells = [[0],[1],[2],[3,4],[5,6]];
+    cells.forEach(function(idx){
+      var td = document.createElement('td'); td.style.whiteSpace='nowrap';
+      idx.forEach(function(i){
+        var inp = document.createElement('input'); inp.className='input'; inp.dataset.i=i;
+        inp.value = vals[i]==null?'':vals[i]; inp.style.cssText='width:'+(i===1?'90px':'64px')+';margin:2px';
+        td.appendChild(inp);
+      });
+      tr.appendChild(td);
+    });
+    var del = document.createElement('button'); del.type='button'; del.className='btn btn-outline btn-sm'; del.textContent='Sil';
+    del.addEventListener('click', function(){ tr.remove(); });
+    var last = document.createElement('td'); last.appendChild(del); tr.appendChild(last);
+    byId('ship-rows').appendChild(tr);
+  }
+  function renderShippingForm(){
+    if (!byId('ship-rows')) return;
+    var cfg = (settings && settings.shipping_config) || {};
+    byId('ship-rate').value = cfg.try_rate || '';
+    byId('ship-store').value = cfg.store_code || '';
+    var saved = cfg.kargo && Object.keys(cfg.kargo).length ? Promise.resolve(cfg.kargo)
+      : fetch('/kargo.json').then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
+    saved.then(function(kargo){
+      byId('ship-rows').textContent='';
+      Object.keys(kargo).forEach(function(c){ shipRow(c, kargo[c]); });
+    });
+  }
+  function saveShipping(){
+    var kargo = {}, error = '';
+    function num(s){ s=String(s).trim().replace(',','.'); return s==='' ? NaN : Number(s); }
+    byId('ship-rows').querySelectorAll('tr').forEach(function(tr){
+      var v = []; tr.querySelectorAll('input').forEach(function(i){ v[Number(i.dataset.i)] = i.value.trim(); });
+      var code = v[0].toUpperCase(), diller = v[1].toLowerCase().split(/[\s,]+/).filter(function(l){ return LANGS.indexOf(l)>=0; });
+      var n = [num(v[2]),num(v[3]),num(v[4]),num(v[5]),num(v[6])];
+      if (!/^[A-Z]{2}$/.test(code) || kargo[code] || !diller.length || n.some(function(x){ return !(x>=0); }) || n[1]>n[2] || n[3]>n[4])
+        error = 'Hatalı satır: '+(code||'(boş)')+' (ülke kodu 2 harf ve tekil, dil tr/en/ar/de/fr, sayılar dolu olmalı)';
+      kargo[code] = { diller: diller, ucret: n[0], hazirlik: [n[1],n[2]], teslimat: [n[3],n[4]] };
+    });
+    var rateText = byId('ship-rate').value.trim(), rate = rateText ? num(rateText) : null;
+    if (rateText && !(rate>0)) error = 'Kur pozitif bir sayı olmalı.';
+    if (!Object.keys(kargo).length) error = 'En az bir ülke olmalı.';
+    if (error){ toast(error,'error'); return; }
+    upsertSettings({ shipping_config: { try_rate: rate, store_code: byId('ship-store').value.trim(), kargo: kargo }, updated_at: new Date().toISOString() })
+      .then(function(){ toast('Kargo ayarları kaydedildi.','success'); return loadSettings(); })
+      .catch(function(err){ showAlert(els.globalAlert,'Kaydedilemedi (006_kargo_ayari.sql çalıştırıldı mı?): '+errText(err),'error'); });
+  }
+
   function getProdName(p, lang){
     lang = lang || 'tr';
     return p['name_'+lang] || p.name || p.name_tr || '';
@@ -357,9 +473,19 @@
       return;
     }
     if (els.listState) els.listState.hidden=true;
+    var list = filteredProducts();
+    var q = byId('admin-search') && byId('admin-search').value.trim();
+    if (q && els.productCount) els.productCount.textContent = list.length+' / '+products.length+' ürün';
     var frag = document.createDocumentFragment();
-    products.forEach(function(p){ frag.appendChild(buildProductRow(p)); });
+    list.forEach(function(p){
+      var li = buildProductRow(p), cb = document.createElement('input');
+      cb.type='checkbox'; cb.checked=!!selected[p.id]; cb.setAttribute('aria-label','Seç: '+getProdName(p,'tr'));
+      cb.addEventListener('change', function(){ if (cb.checked) selected[p.id]=true; else delete selected[p.id]; updateBulkCount(); });
+      li.insertBefore(cb, li.firstChild);
+      frag.appendChild(li);
+    });
     els.list.appendChild(frag);
+    updateBulkCount();
   }
   function buildProductRow(p){
     var li = document.createElement('li');
@@ -1351,6 +1477,7 @@
       renderBannerForm();
       renderAboutForm();
       renderHeroBackgroundForm();
+      renderShippingForm();
       applySettingsToSidebar();
     }).catch(function(err){
       showAlert(els.globalAlert,'Site ayarları yüklenemedi: '+errText(err),'error');
@@ -1947,6 +2074,15 @@
     if (els.catAutoTranslate) els.catAutoTranslate.addEventListener('click', autoTranslateCategory);
     var exportBtn = byId('export-xlsx-btn');
     if (exportBtn) exportBtn.addEventListener('click', exportProductsExcel);
+    byId('admin-search').addEventListener('input', renderProductList);
+    byId('bulk-all').addEventListener('change', function(){
+      var on = this.checked; filteredProducts().forEach(function(p){ if (on) selected[p.id]=true; else delete selected[p.id]; });
+      renderProductList();
+    });
+    byId('bulk-apply').addEventListener('click', applyBulk);
+    byId('bulk-undo').addEventListener('click', undoBulk);
+    byId('ship-add').addEventListener('click', function(){ shipRow('', {}); });
+    byId('ship-save').addEventListener('click', saveShipping);
     if (els.logoutBtn) els.logoutBtn.addEventListener('click', signOut);
     if (els.cancelEdit) els.cancelEdit.addEventListener('click', function(){ clearProductForm(); showAlert(els.globalAlert,''); });
     if (els.resetBtn) els.resetBtn.addEventListener('click', function(){

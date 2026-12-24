@@ -26,9 +26,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Lacivert</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -53,9 +53,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Mavi</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -80,7 +80,7 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Çok Renkli</g:color>
       <g:size>Standart</g:size>
@@ -107,9 +107,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Zümrüt Yeşili</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -134,9 +134,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Kırmızı</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -161,9 +161,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Mavi</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -190,7 +190,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Bej</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -217,7 +217,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Kırmızı</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -244,7 +244,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Yeşil</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -271,7 +271,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Yeşil</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -298,7 +298,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Yeşil</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -325,7 +325,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Mavi</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -350,9 +350,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Zümrüt Yeşili</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -377,7 +377,7 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>Çok Renkli</g:color>
       <g:size>Standart</g:size>
@@ -406,7 +406,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Gri</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -432,9 +432,9 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>El İşlemesi Ceket Modelleri</g:product_type>
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
-      <g:gender>female</g:gender>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Yeşil</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -462,7 +462,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Kırmızı</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -489,7 +489,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Gri</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -516,7 +516,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Hardal Sarısı</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -543,7 +543,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Mavi</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -570,7 +570,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Hardal Sarısı</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -597,7 +597,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Petrol Mavisi</g:color>
       <g:size>Standart</g:size>
     </item>
     <item>
@@ -624,7 +624,7 @@
       <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Çok Renkli</g:color>
+      <g:color>Zümrüt Yeşili</g:color>
       <g:size>Standart</g:size>
     </item>
   </channel>
