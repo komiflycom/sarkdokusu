@@ -333,7 +333,7 @@
     var ar=o.ratio==='auto'?(file?'':'16 / 9'):o.ratio.replace(':',' / ');
     box.style.aspectRatio=ar||'auto';
     if(file){
-      var v=document.createElement('video'); v.src=file+'#t=0.1'; v.controls=true; v.playsInline=true; v.preload='metadata';
+      var v=document.createElement('video'); v.src=file; v.controls=true; v.playsInline=true; v.preload='metadata';
       v.setAttribute('playsinline','');
       if(o.autoplay){ v.muted=true; v.autoplay=true; v.loop=true; v.setAttribute('muted',''); v.setAttribute('autoplay',''); v.setAttribute('loop',''); }
       v.style.cssText='display:block;width:100%;height:'+(ar?'100%':'auto')+';object-fit:contain';

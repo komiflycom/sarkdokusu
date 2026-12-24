@@ -13,7 +13,7 @@
   var DICT = {
     tr: {
       'page.title': 'Suzani Nakışlı Kadife Ceket ve Kaftan | Şark Dokusu',
-      'nav.aria': 'Ana menü', 'nav.collection': 'Koleksiyon', 'nav.home': 'Ana Sayfa', 'nav.contact': 'İletişim', 'nav.about': 'Hakkımızda', 'nav.order': 'Sipariş Ver', 'nav.support': 'Canlı Destek', 'nav.support_aria': 'Canlı Destek — WhatsApp', 'wa.support_greeting': 'Merhaba, {store} hakkında bilgi almak istiyorum.',
+      'nav.aria': 'Ana menü', 'nav.collection': 'Koleksiyon', 'nav.about': 'Hakkımızda', 'nav.order': 'Sipariş Ver', 'nav.support': 'Canlı Destek', 'nav.support_aria': 'Canlı Destek — WhatsApp', 'wa.support_greeting': 'Merhaba, {store} hakkında bilgi almak istiyorum.',
       'hero.eyebrow': 'Antika · El Dokuma · Şark Mirası',
       'hero.title': 'Asırlık motifler, <em>el dokuma halılar</em> ve tarihi parçalar',
       'hero.lead': 'Şark Dokusu; usta ellerden çıkan halılar, el işi giysiler ve geçmişten gelen özel parçaları tek koleksiyonda buluşturur. Beğendiğiniz ürünü seçin, WhatsApp\'tan saniyeler içinde sipariş verin.',
@@ -71,7 +71,7 @@
     },
     en: {
       'page.title': 'Suzani Embroidered Velvet Jackets & Kaftans | Şark Dokusu',
-      'nav.aria': 'Main navigation', 'nav.collection': 'Collection', 'nav.home': 'Home', 'nav.contact': 'Contact', 'nav.about': 'About', 'nav.order': 'Order Now', 'nav.support': 'Live Support', 'nav.support_aria': 'Live Support — WhatsApp', 'wa.support_greeting': 'Hello, I would like some information about {store}.',
+      'nav.aria': 'Main navigation', 'nav.collection': 'Collection', 'nav.about': 'About', 'nav.order': 'Order Now', 'nav.support': 'Live Support', 'nav.support_aria': 'Live Support — WhatsApp', 'wa.support_greeting': 'Hello, I would like some information about {store}.',
       'hero.eyebrow': 'Handcrafted · Heritage · Natural',
       'hero.title': 'Handmade <em>rugs, clothing</em> &amp; heritage pieces',
       'hero.lead': 'Şark Dokusu brings together rugs from master hands, handcrafted clothing and special pieces from the past in one collection. Pick what you love and order on WhatsApp in seconds.',
@@ -129,7 +129,7 @@
     },
     ar: {
       'page.title': 'جاكيتات وقفاطين مخملية بتطريز سوزاني | شرق دوقوسو',
-      'nav.aria': 'القائمة الرئيسية', 'nav.collection': 'المجموعة', 'nav.home': 'الرئيسية', 'nav.contact': 'تواصل معنا', 'nav.about': 'من نحن', 'nav.order': 'اطلب الآن', 'nav.support': 'دعم مباشر', 'nav.support_aria': 'دعم مباشر — WhatsApp', 'wa.support_greeting': 'مرحبًا، أرغب في الحصول على معلومات عن {store}.',
+      'nav.aria': 'القائمة الرئيسية', 'nav.collection': 'المجموعة', 'nav.about': 'من نحن', 'nav.order': 'اطلب الآن', 'nav.support': 'دعم مباشر', 'nav.support_aria': 'دعم مباشر — WhatsApp', 'wa.support_greeting': 'مرحبًا، أرغب في الحصول على معلومات عن {store}.',
       'hero.eyebrow': 'صناعة يدوية · تراث · طبيعي',
       'hero.title': 'سجاد وملابس <em>يدوية</em> وقطع تراثية',
       'hero.lead': 'يجمع شرق دوقوسو سجادًا من أيدي الحرفيين وملابس يدوية وقطعًا خاصة من الماضي في مجموعة واحدة. اختر ما يعجبك واطلب عبر واتساب في ثوانٍ.',
@@ -187,7 +187,7 @@
     },
     de: {
       'page.title': 'Bestickte Suzani-Samtjacken & Kaftane | Şark Dokusu',
-      'nav.aria': 'Hauptnavigation', 'nav.collection': 'Kollektion', 'nav.home': 'Startseite', 'nav.contact': 'Kontakt', 'nav.about': 'Über uns', 'nav.order': 'Jetzt bestellen', 'nav.support': 'Live-Support', 'nav.support_aria': 'Live-Support — WhatsApp', 'wa.support_greeting': 'Hallo, ich hätte gerne Informationen zu {store}.',
+      'nav.aria': 'Hauptnavigation', 'nav.collection': 'Kollektion', 'nav.about': 'Über uns', 'nav.order': 'Jetzt bestellen', 'nav.support': 'Live-Support', 'nav.support_aria': 'Live-Support — WhatsApp', 'wa.support_greeting': 'Hallo, ich hätte gerne Informationen zu {store}.',
       'hero.eyebrow': 'Handarbeit · Tradition · Natur',
       'hero.title': 'Handgefertigte <em>Teppiche, Kleidung</em> &amp; historische Stücke',
       'hero.lead': 'Şark Dokusu vereint Teppiche aus Meisterhand, handgefertigte Kleidung und besondere Stücke aus der Vergangenheit in einer Kollektion. Auswählen und in Sekunden per WhatsApp bestellen.',
@@ -245,7 +245,7 @@
     },
     fr: {
       'page.title': 'Vestes et caftans en velours brodés Suzani | Şark Dokusu',
-      'nav.aria': 'Navigation principale', 'nav.collection': 'Collection', 'nav.home': 'Accueil', 'nav.contact': 'Contact', 'nav.about': 'À propos', 'nav.order': 'Commander', 'nav.support': 'Assistance en direct', 'nav.support_aria': 'Assistance en direct — WhatsApp', 'wa.support_greeting': 'Bonjour, je souhaite obtenir des informations sur {store}.',
+      'nav.aria': 'Navigation principale', 'nav.collection': 'Collection', 'nav.about': 'À propos', 'nav.order': 'Commander', 'nav.support': 'Assistance en direct', 'nav.support_aria': 'Assistance en direct — WhatsApp', 'wa.support_greeting': 'Bonjour, je souhaite obtenir des informations sur {store}.',
       'hero.eyebrow': 'Fait main · Patrimoine · Naturel',
       'hero.title': 'Tapis, <em>vêtements</em> faits main &amp; pièces historiques',
       'hero.lead': 'Şark Dokusu réunit en une collection des tapis de maîtres artisans, des vêtements faits main et des pièces rares du passé. Choisissez et commandez sur WhatsApp en quelques secondes.',
