@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-23T22:05:41.443Z",
+  "generated_at": "2026-12-24T02:54:09.295Z",
   "site": "https://www.sarkdokusu.com",
-  "products": 22,
-  "product_pages": 110,
+  "products": 23,
+  "product_pages": 115,
   "pages_per_language": {
-    "tr": 22,
-    "en": 22,
-    "ar": 22,
-    "de": 22,
-    "fr": 22
+    "tr": 23,
+    "en": 23,
+    "ar": 23,
+    "de": 23,
+    "fr": 23
   },
   "categories_total": 7,
   "category_pages": 10,
@@ -26,15 +26,15 @@
     "Suzani Duvar ve Ev Dekorasyonu",
     "İpek Runner (Masa Şalı) Modelleri"
   ],
-  "sitemap_urls": 135,
-  "missing_stored_seo_title": 110,
-  "missing_stored_seo_description": 110,
+  "sitemap_urls": 140,
+  "missing_stored_seo_title": 115,
+  "missing_stored_seo_description": 115,
   "missing_translation_products": {
     "tr": 0,
-    "en": 1,
-    "ar": 1,
-    "de": 1,
-    "fr": 1
+    "en": 0,
+    "ar": 0,
+    "de": 0,
+    "fr": 0
   },
   "errors": [],
   "warnings": []
