@@ -655,3 +655,6 @@ body { background: #f6f2e9; color: #26352c; }
 
 /* Fiyatı gizli ürünler */
 .price.price-ask,.pd-price.price-ask,.pp-price.price-ask{font-size:.95rem;font-weight:500;line-height:1.3}
+
+/* Tam amblem: sayfanın en altında, koyu zeminde */
+.footer-logo { display: block; width: min(320px, 80%); height: auto; margin: 28px auto 0; }
