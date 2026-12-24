@@ -47,6 +47,9 @@
   function formatPrice(v){
     var n = Number(v);
     if (v===null||v===undefined||v===''||!isFinite(n)) return '—';
+    /* Panelde kur girildiyse Türkçe sitede fiyat TL gösterilir (Merchant TR feed'i ile aynı olmalı) */
+    var rate = curLang()==='tr' ? Number(((state.settings||{}).shipping_config||{}).try_rate) : 0;
+    if (rate>0) return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n*rate);
     try { return new Intl.NumberFormat(curLang()==='tr'?'tr-TR':'en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n); }
     catch(e){ return '$'+n.toFixed(2); }
   }
@@ -559,6 +562,7 @@
       wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=orderLabel(product);
       wa.setAttribute('aria-label',t('product.order_aria',{name:name}));
     }
+    if (!isOut){ var add=document.createElement('button'); add.type='button'; add.className='btn'; add.setAttribute('data-sepet',product.id); add.textContent={tr:'Sepete ekle',en:'Add to cart',ar:'أضف إلى السلة',de:'In den Warenkorb',fr:'Ajouter au panier'}[curLang()]; foot.appendChild(add); }
     foot.appendChild(wa); body.appendChild(foot); li.appendChild(body);
     return li;
   }
@@ -721,6 +725,7 @@
       wa.href=link; wa.target='_blank'; wa.rel='noopener noreferrer'; wa.textContent=orderLabel(product);
       wa.setAttribute('aria-label',t('product.order_aria',{name:name}));
     }
+    if (!isOut){ var addD=document.createElement('button'); addD.type='button'; addD.className='btn'; addD.setAttribute('data-sepet',product.id); addD.textContent={tr:'Sepete ekle',en:'Add to cart',ar:'أضف إلى السلة',de:'In den Warenkorb',fr:'Ajouter au panier'}[curLang()]; info.appendChild(addD); }
     info.appendChild(wa);
     inner.appendChild(mediaWrap); inner.appendChild(info);
     panel.appendChild(inner);

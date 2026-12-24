@@ -229,7 +229,7 @@ function absolutize(html) {
 
 function hreflangLinks(altUrls) {
   return LANGS.filter((l) => altUrls[l]).map((l) => '<link rel="alternate" hreflang="' + l + '" href="' + esc(altUrls[l]) + '">').join('\n  ') +
-    '\n  <link rel="alternate" hreflang="x-default" href="' + esc(altUrls.tr) + '">';
+    '\n  <link rel="alternate" hreflang="x-default" href="' + esc(altUrls.en || altUrls.tr) + '">';
 }
 
 function headBlock(o) {
@@ -265,14 +265,15 @@ function langNav(lang, altPaths) {
     '<a href="' + esc(altPaths[l]) + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="true"' : '') + '>' + LANG_NAME[l] + '</a>').join('') + '</nav>';
 }
 
+let TRY_RATE = 0;   // panelden girilen USD→TL kuru (0 = TR de USD)
+const currencyOf = (lang) => (lang === 'tr' && TRY_RATE > 0 ? 'TRY' : 'USD');
+const inCurrency = (v, lang) => Number(v) * (currencyOf(lang) === 'TRY' ? TRY_RATE : 1);
 function formatPrice(v, lang) {
   const n = Number(v);
   if (v === null || v === undefined || v === '' || !isFinite(n)) return '';
-  try { return new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(n); }
+  try { return new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { style: 'currency', currency: currencyOf(lang), minimumFractionDigits: 2 }).format(inCurrency(n, lang)); }
   catch (e) { return n.toFixed(2); }
 }
-const currencyOf = () => 'USD';
-
 function imageUrl(cfg, p, field) {
   const v = p[field || 'image_url'];
   if (!v || typeof v !== 'string' || /^data:/i.test(v)) return '';
@@ -411,7 +412,7 @@ function socials(settings) {
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png', 'ortak.js', 'urun.html', 'katalog.html', 'xml.html', 'veri.html'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
+  ['style.css', 'storefront.css', 'heritage.css', 'lite-supabase.js', 'config.js', 'i18n.js', 'store.js', 'admin.html', 'admin.js', 'logo.png', 'ortak.js', 'kargo.json', 'sepet.js', 'urun.html', 'katalog.html', 'xml.html', 'veri.html'].forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
 
   ['CNAME', '.nojekyll'].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); });
   fs.readdirSync(ROOT).filter((f) => /^google[0-9a-f]+\.html$/i.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
@@ -421,6 +422,7 @@ function socials(settings) {
   const logo = url('/logo.png');
 
   /* Ürün adres tablosu: id → { lang → yol } */
+  TRY_RATE = Number(((data.settings || {}).shipping_config || {}).try_rate) || 0;
   const products = (data.products || []).filter((p) => p && p.id != null);
   const ppath = {};
   products.forEach((p) => {
@@ -465,7 +467,7 @@ function socials(settings) {
   const smEntry = (altPaths, lastmod, prio, freq) => LANGS.filter((l) => altPaths[l]).map((l) =>
     '  <url>\n    <loc>' + esc(url(altPaths[l])) + '</loc>\n    <lastmod>' + lastmod + '</lastmod>\n    <changefreq>' + freq + '</changefreq>\n    <priority>' + prio + '</priority>\n' +
     LANGS.filter((k) => altPaths[k]).map((k) => '    <xhtml:link rel="alternate" hreflang="' + k + '" href="' + esc(url(altPaths[k])) + '"/>').join('\n') +
-    '\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(url(altPaths.tr)) + '"/>\n  </url>').join('\n');
+    '\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(url(altPaths.en || altPaths.tr)) + '"/>\n  </url>').join('\n');
 
   /* ===== Ana sayfalar ===== */
   LANGS.forEach((lang) => {
@@ -613,7 +615,7 @@ function socials(settings) {
         { '@context': 'https://schema.org', '@type': 'Product', '@id': pageUrl + '#product', name, description: desc || description, sku: String(p.id),
           image: gallery.length ? gallery : undefined, brand: { '@type': 'Brand', name: brand }, category: cat || undefined, inLanguage: lang,
           offers: !hidePrice && Number.isFinite(Number(p.price)) && p.price !== '' && p.price !== null ? {
-            '@type': 'Offer', url: pageUrl, price: Number(p.price).toFixed(2), priceCurrency: currencyOf(lang),
+            '@type': 'Offer', url: pageUrl, price: inCurrency(p.price, lang).toFixed(2), priceCurrency: currencyOf(lang),
             availability: out ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition',
             seller: { '@type': 'Organization', name: brand } } : undefined },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -637,8 +639,9 @@ function socials(settings) {
         '\n  <main class="product-page"><div class="wrap">\n    <nav class="breadcrumb" aria-label="breadcrumb"><a href="' + home + '">' + esc(brand) + '</a> › <a href="' + home + '#koleksiyon">' + esc(dict['catalog.title']) + '</a> › ' + (catHref ? '<a href="' + esc(catHref) + '">' + esc(cat) + '</a> › ' : '') + '<span>' + esc(name) + '</span></nav>\n    <article class="pp-grid">\n      ' +
         (img ? '<img class="pp-img" src="' + esc(img) + '" alt="' + esc(alt) + '" width="800" height="800" decoding="async">' : '<div class="pp-img" role="img" aria-label="' + esc(alt) + '" style="aspect-ratio:1/1"></div>') +
         '\n      <div class="pp-info">\n        ' + (cat ? '<p class="pp-cat">' + (catHref ? '<a href="' + esc(catHref) + '">' + esc(cat) + '</a>' : esc(cat)) + '</p>' : '') + '<h1>' + esc(name) + '</h1>\n        ' + (hidePrice ? '<p class="pp-price price-ask">' + esc(dict['price.ask']) + '</p>' : price ? '<p class="pp-price">' + esc(price) + '</p>' : '') +
-        (stockTxt ? '<p class="pp-stock">' + esc(stockTxt) + '</p>' : '') + (desc ? '<p class="pp-desc">' + esc(desc) + '</p>' : '') +
-        '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict[hidePrice ? 'product.price_btn' : 'product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n</body>\n</html>\n';
+        (stockTxt ? '<p class="pp-stock">' + esc(stockTxt) + '</p>' : '') + (!out && !hidePrice && (settings.shipping_config || {}).store_code ? '<p class="pp-stock">' + { tr: 'Mağazamızda görebilir ve satın alabilirsiniz.', en: 'Available to view and buy in our store.', ar: 'متوفر للمعاينة والشراء في متجرنا.', de: 'In unserem Geschäft ansehen und kaufen.', fr: 'Disponible à la vente dans notre boutique.' }[lang] + ' <a href="' + aboutPath(lang) + '">' + { tr: 'Adres', en: 'Address', ar: 'العنوان', de: 'Adresse', fr: 'Adresse' }[lang] + '</a></p>' : '') + (desc ? '<p class="pp-desc">' + esc(desc) + '</p>' : '') +
+        (out ? '' : '\n        <button type="button" class="btn" data-sepet="' + esc(String(p.id)) + '">' + { tr: 'Sepete ekle', en: 'Add to cart', ar: 'أضف إلى السلة', de: 'In den Warenkorb', fr: 'Ajouter au panier' }[lang] + '</button>') +
+        '\n        <a class="btn" href="' + esc(wa) + '" rel="noopener" target="_blank">' + esc(dict[hidePrice ? 'product.price_btn' : 'product.order_btn']) + '</a>\n      </div>\n    </article>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n  <script src="/config.js?v=fix7"></script>\n  <script src="/sepet.js?v=1"></script>\n</body>\n</html>\n';
       write(altPaths[lang].replace(/^\//, '') + 'index.html', page);
       pageRecords.push({ id: p.id, lang, file: altPaths[lang].replace(/^\//, '') + 'index.html', url: pageUrl, title, description, hasImg: !!img });
     });
@@ -691,7 +694,7 @@ function socials(settings) {
       const page = '<!doctype html>\n<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  ' + head +
         '\n  <link rel="icon" href="/logo.png" type="image/png">\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/style.css?v=fix5">\n  <link rel="stylesheet" href="/storefront.css?v=ty1">\n</head>\n<body' + (lang === 'ar' ? ' class="is-rtl"' : '') + '>\n  ' + header +
         '\n  <main class="category-page"><div class="wrap">\n    <nav class="breadcrumb" aria-label="breadcrumb">' + crumbHtml + '</nav>\n    <h1>' + esc(name) + '</h1>\n    <p class="cat-sub">' + esc(dict['catalog.subtitle']) + ' <a href="' + esc(home + '#kategori=' + encodeURIComponent(c.id)) + '">' + esc(dict['cat.view_all']) + '</a></p>\n    ' + kidsHtml +
-        '\n    <ul class="cat-grid">' + cards + '</ul>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n</body>\n</html>\n';
+        '\n    <ul class="cat-grid">' + cards + '</ul>\n    ' + langNav(lang, altPaths) + '\n  </div></main>\n  ' + footer + '\n  <script src="/config.js?v=fix7"></script>\n  <script src="/sepet.js?v=1"></script>\n</body>\n</html>\n';
       write(altPaths[lang].replace(/^\//, '') + 'index.html', page);
       catRecords.push({ id: c.id, lang, file: altPaths[lang].replace(/^\//, '') + 'index.html', url: pageUrl, count: list.length });
     });
@@ -797,7 +800,9 @@ function socials(settings) {
   /* ===== Google Merchant Center ürün feed'i (RSS 2.0 + g: alanları), her dil için ayrı dosya ===== */
   const xmlEsc = (v) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const feedSkipped = [];
-  const KARGO = JSON.parse(fs.readFileSync(path.join(ROOT, 'kargo.json'), 'utf8'));
+  /* Kargo: yönetici panelinde kaydedilen ayar; yoksa kargo.json */
+  const panelKargo = (settings.shipping_config || {}).kargo;
+  const KARGO = panelKargo && Object.keys(panelKargo).length ? panelKargo : JSON.parse(fs.readFileSync(path.join(ROOT, 'kargo.json'), 'utf8'));
   const buildFeed = (lang) => {
     const brandMap = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
     const brand = (brandMap && (brandMap[lang] || brandMap.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
@@ -825,22 +830,34 @@ function socials(settings) {
         '      <g:image_link>' + xmlEsc(gallery[0]) + '</g:image_link>\n' +
         gallery.slice(1, 10).map((g) => '      <g:additional_image_link>' + xmlEsc(g) + '</g:additional_image_link>\n').join('') +
         '      <g:availability>' + (outOfStock ? 'out_of_stock' : 'in_stock') + '</g:availability>\n' +
-        '      <g:price>' + (price * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n' +
-        Object.entries(KARGO).filter(([, k]) => k.diller.includes(lang) && typeof k.ucret === 'number').map(([c, k]) => '      <g:shipping>\n        <g:country>' + c + '</g:country>\n        <g:price>' + k.ucret.toFixed(2) + ' ' + FEED_CURRENCY + '</g:price>\n        <g:min_handling_time>' + k.hazirlik[0] + '</g:min_handling_time>\n        <g:max_handling_time>' + k.hazirlik[1] + '</g:max_handling_time>\n        <g:min_transit_time>' + k.teslimat[0] + '</g:min_transit_time>\n        <g:max_transit_time>' + k.teslimat[1] + '</g:max_transit_time>\n      </g:shipping>\n').join('') +
+        '      <g:price>' + (currencyOf(lang) === 'TRY' ? inCurrency(price, lang).toFixed(2) + ' TRY' : (price * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY) + '</g:price>\n' +
+        Object.entries(KARGO).filter(([, k]) => k.diller.includes(lang) && typeof k.ucret === 'number').map(([c, k]) => '      <g:shipping>\n        <g:country>' + c + '</g:country>\n        <g:price>' + (currencyOf(lang) === 'TRY' ? inCurrency(k.ucret, lang).toFixed(2) + ' TRY' : (k.ucret * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY) + '</g:price>\n        <g:min_handling_time>' + k.hazirlik[0] + '</g:min_handling_time>\n        <g:max_handling_time>' + k.hazirlik[1] + '</g:max_handling_time>\n        <g:min_transit_time>' + k.teslimat[0] + '</g:min_transit_time>\n        <g:max_transit_time>' + k.teslimat[1] + '</g:max_transit_time>\n      </g:shipping>\n').join('') +
         '      <g:condition>new</g:condition>\n' +
         '      <g:brand>' + xmlEsc(brand) + '</g:brand>\n' +
         (gtin ? '      <g:gtin>' + gtin + '</g:gtin>\n' : '      <g:identifier_exists>no</g:identifier_exists>\n') +
         (ptype ? '      <g:product_type>' + xmlEsc(ptype) + '</g:product_type>\n' : '') +
         '      <g:google_product_category>' + xmlEsc(FEED_GOOGLE_CATEGORY) + '</g:google_product_category>\n' +
-        '      <g:gender>' + xmlEsc(String(p.gender || FEED_GENDER)) + '</g:gender>\n' +
+        '      <g:gender>' + xmlEsc(String(p.gender || (/unisex/i.test([p.name_tr, p.name, p.name_en].join(' ')) ? 'unisex' : FEED_GENDER))) + '</g:gender>\n' +
         '      <g:age_group>' + xmlEsc(String(p.age_group || FEED_AGE_GROUP)) + '</g:age_group>\n' +
-        '      <g:color>' + xmlEsc(FEED_COLOR_FALLBACK[lang]) + '</g:color>\n' +
+        '      <g:color>' + xmlEsc(feedColor(p, lang)) + '</g:color>\n' +
         '      <g:size>' + xmlEsc(String(p.size || p.beden || { tr: 'Standart', en: 'One Size', ar: 'مقاس واحد', de: 'Einheitsgröße', fr: 'Taille unique' }[lang])) + '</g:size>\n' +
         '    </item>');
     });
     const skipNote = (lang === 'tr' && feedSkipped.length) ? '\n  <!-- Feed\'e alınmayan ürünler (Merchant Center fiyat ve görsel ister): ' + feedSkipped.map((x) => String(x).replace(/--+/g, '-').replace(/[<>&]/g, ' ')).join(' | ') + ' -->' : '';
     return { count: items.length, xml: '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>' + xmlEsc(brand) + '</title>\n    <link>' + xmlEsc(url(homePath(lang))) + '</link>\n    <description>' + xmlEsc(META_DESC[lang]) + '</description>' + skipNote + '\n' + items.join('\n') + '\n  </channel>\n</rss>\n' };
   };
+  /* Mağaza içi stok dosyası (ücretsiz yerel listelemeler). Mağaza kodu ve TL kuru girilince üretilir. */
+  const storeCode = String((settings.shipping_config || {}).store_code || '').trim();
+  if (storeCode && TRY_RATE > 0) {
+    const rows = products.filter((p) => p.show_price !== false && Number(p.price) > 0 && ppath[p.id].tr).map((p) => {
+      const n = p.stock === null || p.stock === undefined || p.stock === '' ? null : Number(p.stock);
+      const av = n === null || n >= 3 ? 'in_stock' : n > 0 ? 'limited_availability' : 'out_of_stock';
+      return '    <item>\n      <g:id>' + xmlEsc(String(p.id)) + '</g:id>\n      <g:store_code>' + xmlEsc(storeCode) + '</g:store_code>\n      <g:availability>' + av + '</g:availability>\n      <g:price>' + inCurrency(p.price, 'tr').toFixed(2) + ' TRY</g:price>\n    </item>';
+    });
+    write('merchant-local-inventory.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>Mağaza stoku</title>\n    <link>' + SITE + '/</link>\n    <description>Mağaza içi stok</description>\n' + rows.join('\n') + '\n  </channel>\n</rss>\n');
+    console.log('  Mağaza stok dosyası: ' + rows.length + ' ürün');
+  }
+
   const feedCounts = {};
   LANGS.forEach((lang) => { const f = buildFeed(lang); feedCounts[lang] = f.count; write('merchant-feed-' + lang + '.xml', f.xml); if (lang === 'tr') write('merchant-feed.xml', f.xml); });
   console.log('  Merchant feed: ' + SITE + '/merchant-feed.xml · ürün sayısı ' + JSON.stringify(feedCounts) + (feedSkipped.length ? ' · atlanan: ' + feedSkipped.join('; ') : ''));
@@ -848,6 +865,9 @@ function socials(settings) {
   write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + sitemap.join('\n') + '\n</urlset>\n');
   write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 
+
+  const hiddenCount = products.filter((p) => p.show_price === false).length;
+  if (hiddenCount) console.warn('  ! DİKKAT: ' + hiddenCount + ' üründe fiyat sitede gizli ama feed fiyat gönderiyor. Google bunu uyumsuzluk sayar; admin panelinden fiyatı gösterin.');
 
   /* ===== Doğrulama raporu (üretilen dosyalar diskten geri okunur) ===== */
   const errors = [], warnings = [];

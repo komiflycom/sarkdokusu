@@ -47,8 +47,28 @@ function sigdir(i,x,y,w,h){if(!i)return;var k=Math.min(w/i.width,h/i.height);g.d
 function yaz(s,x,y,px,w,n,renk){g.font=px+'px Georgia,serif';g.fillStyle=renk||'#2f3528';g.textAlign='center';g.direction=l==='ar'?'rtl':'ltr';
   var sat=[''];String(s).split(/\s+/).forEach(function(k){var a=sat[sat.length-1],y2=a?a+' '+k:k;if(a&&g.measureText(y2).width>w)sat.push(k);else sat[sat.length-1]=y2;});
   if(sat.length>n){sat.length=n;sat[n-1]+='…';}sat.forEach(function(m,i){g.fillText(m,x,y+i*px*1.3,w);});}
-function alt(no){kutu(80,1680,1080,2,'#b08d57');yaz('www.sarkdokusu.com  •  +'+SARK_CONFIG.whatsappNumber+'  •  '+no,W/2,1722,22,1080,1,'#777');}
 var MM=210/1240;
+var SITE='https://www.sarkdokusu.com';
+var IL={tr:['Siteye git','WhatsApp’tan yazın','Haritada yerimiz','Adres'],en:['Visit website','Message on WhatsApp','View on map','Address'],ar:['زيارة الموقع','راسلنا على واتساب','موقعنا على الخريطة','العنوان'],de:['Zur Website','Per WhatsApp schreiben','Auf der Karte ansehen','Adresse'],fr:['Voir le site','Écrire sur WhatsApp','Voir sur la carte','Adresse']};
+function bag(pdf,x,y,w,h,u){pdf.link(x*MM,y*MM,w*MM,h*MM,{url:u});}
+function siteUrl(){return SITE+(l==='tr'?'/':'/'+l+'/');}
+function waUrl(){return 'https://wa.me/'+String(SARK_CONFIG.whatsappNumber).replace(/\D/g,'');}
+/* Her sayfanın altı: tıklanabilir site ve WhatsApp */
+function alt(pdf,no){kutu(80,1680,1080,2,'#b08d57');
+  yaz('www.sarkdokusu.com',330,1722,24,420,1,'#4d5a3a');bag(pdf,120,1690,420,48,siteUrl());
+  yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber,800,1722,24,420,1,'#1f7a4d');bag(pdf,590,1690,420,48,waUrl());
+  yaz(no,1120,1722,22,80,1,'#777');}
+/* Adres ve harita bağlantısı: yönetici panelindeki İletişim ve Hakkımızda alanlarından */
+async function iletisim(){
+  var r=await fetch(SARK_CONFIG.supabaseUrl+'/rest/v1/site_settings?id=eq.1&select=address,about_items',{headers:{apikey:SARK_CONFIG.supabaseKey}});
+  if(!r.ok)throw new Error('İletişim bilgisi okunamadı');
+  var s=(await r.json())[0]||{},it=s.about_items;
+  try{if(typeof it==='string')it=JSON.parse(it);}catch(e){it=[];}
+  var st=(Array.isArray(it)?it:[]).find(function(i){return i&&i.type==='story';})||{};
+  var adres=String(s.address||'').trim(),harita=String(st.location_url||'').trim();
+  if(!/^https?:\/\//i.test(harita)||/\/maps\/embed/.test(harita))harita=adres?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(adres):'';
+  return {adres:adres,harita:harita};
+}
 function git(pdf,x,y,w,h,s){pdf.link(x*MM,y*MM,w*MM,h*MM,{pageNumber:s});}
 function menu(pdf,list,ilk,aktif){
   var tum=[t[1]].concat(list),sat=Math.ceil(tum.length/4),h=Math.min(52,112/sat),w=270;
@@ -58,7 +78,7 @@ function menu(pdf,list,ilk,aktif){
     git(pdf,x+3,y+2,w-6,h-4,i?ilk[i-1]:2);});
 }
 kb.onclick=function(){calis(kb,async function(){
-  var v=await veri(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),no=1,logo=await resim(SARK_CONFIG.logo||'/logo.png');
+  var v=await veri(),il=await iletisim(),pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),no=1,logo=await resim(SARK_CONFIG.logo||'/logo.png');
   function ekle(){pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);}
   function yeni(){pdf.addPage();no++;kutu(0,0,W,H,'#faf6ee');}
   var G='#22301f',A='#b08d57',K='#faf6ee';
@@ -74,7 +94,7 @@ kb.onclick=function(){calis(kb,async function(){
   /* içindekiler */
   for(var j=0;j<iS;j++){yeni();yaz(t[1],W/2,200,64,1000,1,G);cizgi(540,240,160);
     ad.slice(j*18,j*18+18).forEach(function(a,i){var y=360+i*68,n=ilk[j*18+i];
-      yaz(a,l==='ar'?740:500,y,32,740,1,G);yaz(n,l==='ar'?160:1080,y,32,80,1,A);kutu(130,y+22,980,1,'#d9cdb4');git(pdf,130,y-40,980,62,n);});alt(no);ekle();}
+      yaz(a,l==='ar'?740:500,y,32,740,1,G);yaz(n,l==='ar'?160:1080,y,32,80,1,A);kutu(130,y+22,980,1,'#d9cdb4');git(pdf,130,y-40,980,62,n);});alt(pdf,no);ekle();}
   for(var a of ad){
     /* kategori açılış sayfası */
     yeni();sigdir(await foto(gr[a][0]),100,100,1040,1150);kutu(0,1300,W,H-1300,G);
@@ -89,11 +109,16 @@ kb.onclick=function(){calis(kb,async function(){
         yaz(u.ac.replace(/<[^>]*>/g,' '),tx,y+375,23,440,6,'#666');
         kutu(tx-130,y+580,260,56,G);yaz(t[2]+': '+u.kod,tx,y+617,24,240,1,K);
       }
-      menu(pdf,ad,ilk,a);alt(no);ekle();
+      menu(pdf,ad,ilk,a);alt(pdf,no);ekle();
     }
   }
   yeni();kutu(0,0,W,H,G);sigdir(logo,470,380,300,300);yaz(t[11],W/2,850,60,900,1,K);cizgi(540,900,160);
-  yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber,W/2,1010,40,900,1,K);yaz('www.sarkdokusu.com',W/2,1090,40,900,1,A);ekle();
+  function dugme(y,yazi,u,renk){kutu(320,y,600,100,renk);yaz(yazi,W/2,y+64,36,560,1,'#fff');bag(pdf,320,y,600,100,u);}
+  dugme(980,IL[l][0],siteUrl(),'#8a5a3b');dugme(1110,IL[l][1],waUrl(),'#1f7a4d');
+  yaz('WhatsApp: +'+SARK_CONFIG.whatsappNumber+'  •  www.sarkdokusu.com',W/2,1270,30,1000,1,K);
+  if(il.adres){yaz(IL[l][3],W/2,1360,34,900,1,A);yaz(il.adres,W/2,1420,32,900,3,K);}
+  if(il.harita)dugme(1550,IL[l][2],il.harita,'#4d5a3a');
+  ekle();
   pdf.save('sark-dokusu-katalog-'+l+'.pdf');return v.not;
 });};
 /* Yalnızca yönetici: admin panelindeki oturum kullanılır */

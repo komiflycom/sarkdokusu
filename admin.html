@@ -366,6 +366,23 @@
                 </button>
               </div>
             </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+              <input class="input" type="search" id="admin-search" placeholder="Ürün ara: isim, kod (SD-0041) veya kategori" aria-label="Ürün ara">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <label class="hint" style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="bulk-all"> Listelenenlerin tümünü seç</label>
+                <span class="count" id="bulk-count">0 seçili</span>
+                <select class="input" id="bulk-op" style="width:auto" aria-label="Toplu işlem">
+                  <option value="pct">Fiyatı yüzde değiştir (%10 veya -10)</option>
+                  <option value="add">Fiyata tutar ekle/çıkar ($)</option>
+                  <option value="set">Fiyatı şuna eşitle ($)</option>
+                  <option value="show">Fiyatı sitede göster</option>
+                  <option value="hide">Fiyatı sitede gizle</option>
+                </select>
+                <input class="input" id="bulk-value" inputmode="decimal" style="width:110px" placeholder="Değer" aria-label="Değer">
+                <button class="btn btn-sm" type="button" id="bulk-apply">Uygula</button>
+                <button class="btn btn-outline btn-sm" type="button" id="bulk-undo" hidden>Son işlemi geri al</button>
+              </div>
+            </div>
             <div id="list-state" class="admin-empty" hidden></div>
             <ul class="admin-list" id="admin-list" aria-live="polite"></ul>
           </section>
@@ -463,6 +480,7 @@
             <button class="stab" data-stab="contact"  role="tab" type="button">İletişim</button>
             <button class="stab" data-stab="hero"     role="tab" type="button">Hero Bölümü</button>
             <button class="stab" data-stab="about"    role="tab" type="button">Hakkımızda</button>
+            <button class="stab" data-stab="shipping" role="tab" type="button">Kargo &amp; Kur</button>
           </div>
 
           <section class="stab-panel is-active panel" id="stab-branding" aria-label="Logo ve Marka">
@@ -580,6 +598,21 @@
             </form>
           </section>
 
+          <section class="stab-panel panel" id="stab-shipping" hidden aria-label="Kargo ve Kur">
+            <p class="hint">Bu değerler Google Merchant XML'ine yazılır. Kaydettikten sonra XML en geç yaklaşık 30 dakikada yenilenir.</p>
+            <div class="field"><label for="ship-rate">1 USD kaç TL? (doldurursanız Türkçe site ve TR XML'i TL olur; boş = USD)</label>
+              <input class="input" id="ship-rate" inputmode="decimal" style="max-width:200px"></div>
+            <div class="field"><label for="ship-store">Google İşletme Profili mağaza kodu (mağaza stok dosyası için; TL kuru da gerekir)</label>
+              <input class="input" id="ship-store" maxlength="64" style="max-width:260px"></div>
+            <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">
+              <thead><tr><th>Ülke kodu</th><th>XML dilleri</th><th>Kargo ($)</th><th>Hazırlık (gün, en az / en çok)</th><th>Teslimat (gün, en az / en çok)</th><th></th></tr></thead>
+              <tbody id="ship-rows"></tbody></table></div>
+            <div class="form-actions" style="margin-top:12px">
+              <button class="btn btn-outline" type="button" id="ship-add">Ülke ekle</button>
+              <button class="btn" type="button" id="ship-save">Kargo ayarlarını kaydet</button>
+            </div>
+          </section>
+
           <section class="stab-panel panel" id="stab-contact" hidden aria-label="İletişim">
             <h2 class="panel-section-title">İletişim &amp; Adres</h2>
             <form id="contact-form" novalidate>
@@ -680,6 +713,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=sil1"></script>
+<script src="admin.js?v=magaza1"></script>
 </body>
 </html>

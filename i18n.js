@@ -12,7 +12,7 @@
   var subscribers = [], current = DEFAULT_LANG;
   var DICT = {
     tr: {
-      'page.title': 'Şark Dokusu — Doğal Dokunuşlu El Emeği Ürünler',
+      'page.title': 'Suzani Nakışlı Kadife Ceket ve Kaftan | Şark Dokusu',
       'nav.aria': 'Ana menü', 'nav.collection': 'Koleksiyon', 'nav.about': 'Hakkımızda', 'nav.order': 'Sipariş Ver', 'nav.support': 'Canlı Destek', 'nav.support_aria': 'Canlı Destek — WhatsApp', 'wa.support_greeting': 'Merhaba, {store} hakkında bilgi almak istiyorum.',
       'hero.eyebrow': 'Antika · El Dokuma · Şark Mirası',
       'hero.title': 'Asırlık motifler, <em>el dokuma halılar</em> ve tarihi parçalar',
@@ -70,7 +70,7 @@
       "price.ask": "Fiyat için WhatsApp'tan yazın", "product.price_btn": "Fiyat sor / WhatsApp", "wa.price_ask": "Bu ürünün fiyat bilgisini almak istiyorum."
     },
     en: {
-      'page.title': 'Şark Dokusu — Natural Handmade Products',
+      'page.title': 'Suzani Embroidered Velvet Jackets & Kaftans | Şark Dokusu',
       'nav.aria': 'Main navigation', 'nav.collection': 'Collection', 'nav.about': 'About', 'nav.order': 'Order Now', 'nav.support': 'Live Support', 'nav.support_aria': 'Live Support — WhatsApp', 'wa.support_greeting': 'Hello, I would like some information about {store}.',
       'hero.eyebrow': 'Handcrafted · Heritage · Natural',
       'hero.title': 'Handmade <em>rugs, clothing</em> &amp; heritage pieces',
@@ -128,7 +128,7 @@
       "price.ask": "Message us on WhatsApp for price", "product.price_btn": "Ask price / WhatsApp", "wa.price_ask": "I would like to know the price of this product."
     },
     ar: {
-      'page.title': 'شرق دوقوسو — منتجات طبيعية يدوية الصنع',
+      'page.title': 'جاكيتات وقفاطين مخملية بتطريز سوزاني | شرق دوقوسو',
       'nav.aria': 'القائمة الرئيسية', 'nav.collection': 'المجموعة', 'nav.about': 'من نحن', 'nav.order': 'اطلب الآن', 'nav.support': 'دعم مباشر', 'nav.support_aria': 'دعم مباشر — WhatsApp', 'wa.support_greeting': 'مرحبًا، أرغب في الحصول على معلومات عن {store}.',
       'hero.eyebrow': 'صناعة يدوية · تراث · طبيعي',
       'hero.title': 'سجاد وملابس <em>يدوية</em> وقطع تراثية',
@@ -186,7 +186,7 @@
       "price.ask": "راسلنا عبر واتساب لمعرفة السعر", "product.price_btn": "اسأل عن السعر / واتساب", "wa.price_ask": "أرغب في معرفة سعر هذا المنتج."
     },
     de: {
-      'page.title': 'Şark Dokusu — Natürliche Handgemachte Produkte',
+      'page.title': 'Bestickte Suzani-Samtjacken & Kaftane | Şark Dokusu',
       'nav.aria': 'Hauptnavigation', 'nav.collection': 'Kollektion', 'nav.about': 'Über uns', 'nav.order': 'Jetzt bestellen', 'nav.support': 'Live-Support', 'nav.support_aria': 'Live-Support — WhatsApp', 'wa.support_greeting': 'Hallo, ich hätte gerne Informationen zu {store}.',
       'hero.eyebrow': 'Handarbeit · Tradition · Natur',
       'hero.title': 'Handgefertigte <em>Teppiche, Kleidung</em> &amp; historische Stücke',
@@ -244,7 +244,7 @@
       "price.ask": "Preis per WhatsApp anfragen", "product.price_btn": "Preis anfragen / WhatsApp", "wa.price_ask": "Ich möchte den Preis für dieses Produkt erfahren."
     },
     fr: {
-      'page.title': 'Şark Dokusu — Produits Naturels Faits Main',
+      'page.title': 'Vestes et caftans en velours brodés Suzani | Şark Dokusu',
       'nav.aria': 'Navigation principale', 'nav.collection': 'Collection', 'nav.about': 'À propos', 'nav.order': 'Commander', 'nav.support': 'Assistance en direct', 'nav.support_aria': 'Assistance en direct — WhatsApp', 'wa.support_greeting': 'Bonjour, je souhaite obtenir des informations sur {store}.',
       'hero.eyebrow': 'Fait main · Patrimoine · Naturel',
       'hero.title': 'Tapis, <em>vêtements</em> faits main &amp; pièces historiques',
@@ -390,6 +390,7 @@
       li.textContent = lang.label;
       li.addEventListener('click', function () {
         /* Her dilin kendi URL'si var: seçilen dile ait adrese git */
+        setChoice(lang.code);
         var urls = window.SARK_LANG_URLS;
         if (urls && urls[lang.code]) {
           try { localStorage.setItem(STORAGE_KEY, lang.code); } catch (e) { /* sessiz */ }
@@ -424,6 +425,65 @@
     wrapper.appendChild(btn);
     wrapper.appendChild(dropdown);
     nav.insertBefore(wrapper, nav.firstChild);
+  }
+
+  /* ---- İlk giriş: ülkeye (saat dilimi) göre dil + dil seçim penceresi ---- */
+  var CHOICE_KEY = 'sark_lang_secim';   /* yalnızca ziyaretçi kendisi seçince yazılır */
+  function getChoice() {
+    try { var c = localStorage.getItem(CHOICE_KEY); return LANGS.some(function (l) { return l.code === c; }) ? c : null; }
+    catch (e) { return null; }
+  }
+  function setChoice(code) { try { localStorage.setItem(CHOICE_KEY, code); } catch (e) { /* sessiz */ } }
+  function detectLang() {
+    var tz = '', nav = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* sessiz */ }
+    try { nav = String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase(); } catch (e) { /* sessiz */ }
+    if (/^(Europe|Asia)\/Istanbul$/.test(tz)) return 'tr';
+    if (/^Europe\/(Berlin|Busingen|Vienna|Vaduz)$/.test(tz)) return 'de';
+    if (/^Europe\/(Zurich|Brussels|Luxembourg)$/.test(tz)) return (nav === 'de' || nav === 'fr') ? nav : (tz === 'Europe/Zurich' ? 'de' : 'fr');
+    if (/^Europe\/(Paris|Monaco)$/.test(tz)) return 'fr';
+    if (/^(Asia\/(Riyadh|Dubai|Qatar|Kuwait|Bahrain|Muscat|Baghdad|Amman|Beirut|Damascus|Aden|Gaza|Hebron)|Africa\/(Cairo|Casablanca|Algiers|Tunis|Tripoli|Khartoum))$/.test(tz)) return 'ar';
+    if (tz && !/^(UTC|Etc\/)/.test(tz)) return 'en';   /* diğer ülkeler: İngilizce */
+    return LANGS.some(function (l) { return l.code === nav; }) ? nav : 'en';
+  }
+  function isBot() {
+    return /bot|crawl|spider|slurp|lighthouse|Google-InspectionTool|GoogleOther|facebookexternalhit/i.test((window.navigator && navigator.userAgent) || '');
+  }
+  /* Yalnızca kök adreste yönlendirir: ürün sayfaları asla yönlendirilmez (Google Merchant/SEO için). */
+  function redirectRoot() {
+    var urls = window.SARK_LANG_URLS, loc = window.location;
+    if (!urls || !loc || isBot() || !/^\/(index\.html)?$/.test(loc.pathname)) return false;
+    var target = getChoice() || detectLang();
+    if (target === 'tr' || !urls[target]) return false;
+    loc.replace(urls[target] + loc.search + loc.hash);
+    return true;
+  }
+  var ASK_TITLE = { tr: 'Dilinizi seçin', en: 'Choose your language', ar: 'اختر لغتك', de: 'Sprache wählen', fr: 'Choisissez votre langue' };
+  function askLanguage() {
+    if (!window.SARK_LANG_URLS || isBot() || getChoice() || document.getElementById('sark-lang-ask')) return;
+    var box = document.createElement('div');
+    box.id = 'sark-lang-ask';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', ASK_TITLE[current]);
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:100000;max-width:460px;margin:0 auto;background:#fff;color:#2b2420;border:1px solid #d8cbbb;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px;text-align:center';
+    var h = document.createElement('strong');
+    h.textContent = ASK_TITLE[current];
+    h.style.cssText = 'display:block;margin-bottom:10px;font-size:17px';
+    box.appendChild(h);
+    LANGS.forEach(function (lang) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = lang.label;
+      var on = lang.code === current;
+      b.style.cssText = 'margin:4px;padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit;border:1px solid #8a5a3b;background:' + (on ? '#8a5a3b' : '#fff') + ';color:' + (on ? '#fff' : '#2b2420');
+      b.addEventListener('click', function () {
+        setChoice(lang.code);
+        box.remove();
+        if (lang.code !== current && window.SARK_LANG_URLS[lang.code]) window.location.href = window.SARK_LANG_URLS[lang.code];
+      });
+      box.appendChild(b);
+    });
+    document.body.appendChild(box);
   }
 
   /* ---- Genel DOM güncelleme (data-i18n) ---- */
@@ -510,15 +570,18 @@
     var forced = window.SARK_PAGE_LANG;
     if (forced && LANGS.some(function (l) { return l.code === forced; })) current = forced;
     applyLang(current);
+    if (redirectRoot()) return;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () {
         buildLangPicker();
         applyDomTranslations();
+        askLanguage();
       });
     } else {
       buildLangPicker();
       applyDomTranslations();
+      askLanguage();
     }
   })();
 
