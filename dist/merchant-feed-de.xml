@@ -5,6 +5,364 @@
     <link>https://www.sarkdokusu.com/de/</link>
     <description>Şark Dokusu: eine ausgewählte Kollektion natürlicher, handgemachter Produkte nach traditionellen Methoden. Kein Konto nötig – einfach per WhatsApp bestellen.</description>
     <item>
+      <g:id>54</g:id>
+      <g:title>Handgestickter Suzani-Kissenbezug mit Granatapfelmuster / Zierkissenbezug</g:title>
+      <g:description>Handgestickter Kissenbezug mit traditionellem Granatapfelmotiv, gestickt mit roten, blauen, senfgelben und grünen Fäden auf cremefarbenem Grund. Es verleiht Wohnzimmern, Sesseln oder Projekten im Boho-/Ethno-Stil eine warme Note mit Charakter.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/handgestickter-suzani-kissenbezug-mit-granatapfelmuster-zier-54/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/dba6fa8e-3317-4f74-a041-fa01b7f421cf.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/40ad2a98-95ee-422a-b704-c710b77123ef.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Susani-Kissenbezüge aus Seide</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Mehrfarbig</g:color>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
+      <g:id>53</g:id>
+      <g:title>Handgewebter Läufer / Gewebter Stoffbehang mit geometrischem Muster in Petrolblau und Cremeweiß-Gold mit Samtstruktur</g:title>
+      <g:description>Dekorativer Textilläufer mit samtiger Garnstruktur und ineinandergreifenden Vierpass-Motiven in cremefarbenen und goldenen Tönen auf einem satten petrolblauen Hintergrund. Es ist ein starker Blickfang für Esstische, Sideboards oder spezielle Ausstattungs-/Designprojekte.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/handgewebter-laufer-gewebter-stoffbehang-mit-geometrischem-m-53/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/a57434a9-accd-4d56-8ca1-de463489bbbf.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/fb0e6d70-477a-4775-bc78-39990ac1ba68.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Seidentischdecken</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Petrolblau</g:color>
+      <g:material>Samt</g:material>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
+      <g:id>52</g:id>
+      <g:title>Handgewebter Tischläufer mit Ikatmuster in Burgunderrot, Blau und Grau mit samtiger Textur / Dekoratives Textilpaneel</g:title>
+      <g:description>Dekorativer Textilläufer mit samtiger Garnstruktur und symmetrischen Ikat-/Medaillonmotiven, in dem sich Burgunderrot und antik-blau-graue Farbtöne vereinen. Er verleiht Sideboards, Esstischen oder speziellen Polster-/Designprojekten einen charaktervollen Look.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/handgewebter-tischlaufer-mit-ikatmuster-in-burgunderrot-blau-52/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/3ac458aa-6ac8-4ba7-8284-39bcaebdcc2d.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/787d699e-a619-43c2-9445-c13ab5a84cd7.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Bordeaux</g:color>
+      <g:material>Samt</g:material>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
+      <g:id>51</g:id>
+      <g:title>Handgewebter schwarz-weißer Läufer mit geometrischem Muster / gewebte Stoffbahn</g:title>
+      <g:description>Handgewebter Textilläufer mit natürlicher Fadenstruktur und schwarz-weißen geometrischen Blatt- und Rautenmotiven (Klima-/Ikat-inspiriert). Geeignet für Tischdecken, Konsolentische oder dekorative Wand-/Möbelverkleidungsprojekte.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/handgewebter-schwarz-wei-er-laufer-mit-geometrischem-muster--51/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d65bc914-2943-4df5-83d6-19ee4f4ad315.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/359cb28b-fd75-4fa1-9bae-3d6c0fd8f2b7.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Schwarz</g:color>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
+      <g:id>50</g:id>
+      <g:title>Authentischer Flur- und Flurläufer mit geometrischer Samtstruktur – Smaragdgrau</g:title>
+      <g:description>Der Läufer mit Samtstruktur bietet einen schlichten und geräumigen Look mit benzinblauen Rauten-Ikat-Motiven auf cremefarbenem Hintergrund und verleiht Fluren und Eingangsbereichen eine ausgewogene Eleganz. Mit seiner sanft glänzenden Oberfläche und der soliden grauen Kanteneinfassung ist es für den täglichen Gebrauch geeignet; Es kann mit einem feuchten Tuch abgewischt oder in einem Schonprogramm gewaschen werden.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/authentischer-flur-und-flurlaufer-mit-geometrischer-samtstru-50/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4145ba5c-7cff-475c-a726-d911da8a5268.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/5fe8a35c-4fc2-44a2-b335-751f22af3fee.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Smaragdgrün</g:color>
+      <g:material>Samt</g:material>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
+      <g:id>49</g:id>
+      <g:title>Authentischer Flur- und Flurläufer mit geometrischer Samtstruktur – Pflaumenrosa</g:title>
+      <g:description>Der Läufer mit Samtstruktur, der durch goldgelbe Ikat-Medaillonmotive auf einem leuchtend fuchsia-pflaumenfarbenen Hintergrund hervorsticht, verleiht Fluren und Eingangsbereichen einen starken Charakter. Mit seiner sanft glänzenden Oberfläche und der soliden grauen Kanteneinfassung ist es für den täglichen Gebrauch geeignet; Es kann mit einem feuchten Tuch abgewischt oder in einem Schonprogramm gewaschen werden.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/authentischer-flur-und-flurlaufer-mit-geometrischer-samtstru-49/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/c95af6d2-95ff-41c5-8544-08f789e7e074.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/5fbcb74c-ea00-4863-b51f-dd368e0c8184.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Rosa</g:color>
+      <g:material>Samt</g:material>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
       <g:id>48</g:id>
       <g:title>Traditioneller Läuferteppich aus geprägtem Samt mit Ikat- und Suzani-Muster – Teppich für den Eingangs- und Flurbereich</g:title>
       <g:description>Traditioneller Läuferteppich aus geprägtem Samt mit Ikat- und Suzani-Muster, der dem Eingang, dem Vorraum und den Fluren Ihres Hauses authentische Eleganz und Eleganz verleiht und Ihre Wohnräume mit seiner lebendigen Farbpalette und einzigartigen Textur verwandelt. Spezielle Ikat-Motive, inspiriert von der tief verwurzelten Webkultur Zentralasiens und Anatoliens; Mit der wunderbaren Harmonie der Details in Rosa, Fuchsia, Gelb, Türkis und Schwarz bringt es Bewegung auf Ihre Böden. Höhepunkte: • 100 % hochwertiges Samtgewebe: Dank seiner speziellen Prägestruktur bietet es ein weiches und volles Druckgefühl. • Lebendige und dauerhafte Farben: Mit fortschrittlicher Produktionstechnologie gewebte Motive verblassen nicht mit der Zeit; Es bewahrt den natürlichen und hellen Glanz von Samt unter Licht. • Hohe Flauschigkeit und Komfort: Mit seiner dichten und weichen Textur sorgt es für ein warmes, kuscheliges und angenehmes Tragegefühl unter den Füßen. • Ideal für Flure und Eingänge: Dank seiner langen Struktur und langlebigen Textur passt es perfekt in die am häufigsten genutzten Übergangsbereiche Ihres Zuhauses. • Einfache Wartung und Reinigung: Dank der fussel- und staubfreien Struktur ist die tägliche Reinigung (Abwischen mit Staubsauger und feuchtem Tuch) sehr praktisch. • Rutschfester Untergrund: Geeignet für den sicheren und rutschfesten Einsatz auf Holz-, Parkett- und Marmorböden. Einsatzgebiete: Es ist eine ideale dekorative Ergänzung für lange Flure, schmale Eingänge, vor Treppen, Küchendurchgängen und Schlafzimmerkanten. Es passt perfekt sowohl zu klassischen als auch zu modernen/böhmischen Wohndekorationen. Einsatzgebiete: Es ist eine ideale dekorative Ergänzung für lange Flure, schmale Eingänge, vor Treppen, Küchendurchgängen und Schlafzimmerkanten. Es passt perfekt sowohl zu klassischen als auch zu modernen/böhmischen Wohndekorationen.</g:description>

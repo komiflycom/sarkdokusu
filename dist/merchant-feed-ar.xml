@@ -5,6 +5,700 @@
     <link>https://www.sarkdokusu.com/ar/</link>
     <description>شرق دوقوسو: مجموعة منتقاة من المنتجات الطبيعية المصنوعة يدويًا بأساليب تقليدية. لا حاجة لحساب، اطلب بسهولة عبر واتساب.</description>
     <item>
+      <g:id>54</g:id>
+      <g:title>غطاء وسادة سوزاني مطرز يدويًا بنقشة الرمان / غطاء وسادة ديكور</g:title>
+      <g:description>غطاء وسادة مطرز يدويًا بنقش الرمان التقليدي بخيوط حمراء وزرقاء وخردلية وخضراء على خلفية كريمية. تضفي لمسة دافئة ومميزة على الصالونات أو الكراسي ذات الذراعين أو مشاريع الديكور البوهيمي/العِرقي.</g:description>
+      <g:link>https://www.sarkdokusu.com/ar/p/hand-embroidered-pomegranate-pattern-suzani-throw-pillow-cov-54/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/dba6fa8e-3317-4f74-a041-fa01b7f421cf.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/40ad2a98-95ee-422a-b704-c710b77123ef.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>JO</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DZ</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>TN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>أكياس وسائد سوزاني الحريرية</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>متعدد الألوان</g:color>
+      <g:size>مقاس واحد</g:size>
+    </item>
+    <item>
+      <g:id>53</g:id>
+      <g:title>مفرش طاولة منسوج يدويًا بنمط هندسي باللونين الأزرق البترولي والكريمي الذهبي وملمس مخملي / لوحة قماش منسوجة</g:title>
+      <g:description>مفرش منسوج مزخرف بقوام خيوط مخملية، يتميز بزخارف شبكية متداخلة (كوتروفويل) بدرجات اللون الكريمي والذهبي على خلفية زرقاء بترولية غنية. إنها قطعة محورية قوية لطاولة الطعام أو الكونسول أو مشاريع التنجيد/التصميم الخاصة.</g:description>
+      <g:link>https://www.sarkdokusu.com/ar/p/handwoven-runner-woven-fabric-panel-with-velvet-texture-in-p-53/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/a57434a9-accd-4d56-8ca1-de463489bbbf.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/fb0e6d70-477a-4775-bc78-39990ac1ba68.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>JO</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DZ</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>TN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>مفارش المائدة الحريرية</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>أزرق بترولي</g:color>
+      <g:material>مخمل</g:material>
+      <g:size>مقاس واحد</g:size>
+    </item>
+    <item>
+      <g:id>52</g:id>
+      <g:title>مفرش طاولة منسوج يدويًا بنمط إيكات أزرق رمادي وبوردو بقوام مخملي / لوحة منسوجات ديكورية</g:title>
+      <g:description>مفرش طاولة منسوج مزخرف يتميّز بمزيج من درجات اللون الأرجواني الداكن والأزرق الرمادي الباهت، ويتميز بقوام خيوطه المخملية وزخارفه المتماثلة من الإيكات/المداليات. يضفي مظهرًا مميزًا على الخزائن الجانبية أو طاولات الطعام أو مشاريع المفروشات/التصميم الخاصة.</g:description>
+      <g:link>https://www.sarkdokusu.com/ar/p/handwoven-runner-decorative-textile-panel-with-velvet-textur-52/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/3ac458aa-6ac8-4ba7-8284-39bcaebdcc2d.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/787d699e-a619-43c2-9445-c13ab5a84cd7.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>JO</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DZ</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>TN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>عنابي</g:color>
+      <g:material>مخمل</g:material>
+      <g:size>مقاس واحد</g:size>
+    </item>
+    <item>
+      <g:id>51</g:id>
+      <g:title>عداء بنمط هندسي أسود وأبيض منسوج يدويًا / لوحة قماش منسوجة</g:title>
+      <g:description>مفرش قماش منسوج يدويًا بنسيج من الخيوط الطبيعية وأوراق الشجر باللونين الأبيض والأسود والزخارف الهندسية الماسية (مستوحاة من المناخ/الإيكات). مناسب لمفارش المائدة أو طاولة التحكم أو مشاريع تغطية الجدران/الأثاث المزخرفة.</g:description>
+      <g:link>https://www.sarkdokusu.com/ar/p/hand-woven-black-white-geometric-pattern-runner-woven-fabric-51/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d65bc914-2943-4df5-83d6-19ee4f4ad315.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/359cb28b-fd75-4fa1-9bae-3d6c0fd8f2b7.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>JO</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DZ</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>TN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>أسود</g:color>
+      <g:size>مقاس واحد</g:size>
+    </item>
+    <item>
+      <g:id>50</g:id>
+      <g:title>المدخل المخملي الهندسي الأصلي ومفرش المدخل - رمادي زمردي</g:title>
+      <g:description>يوفر مظهرًا بسيطًا وواسعًا مع زخارف إيكات من الألماس الأزرق البترولي على خلفية كريمية، ويضيف المفرش المخملي أناقة متوازنة إلى الممرات والمداخل. إنها مناسبة للاستخدام اليومي مع سطحها الناعم اللامع وحوافها الرمادية الصلبة؛ يمكن مسحها بقطعة قماش مبللة أو غسلها في برنامج دقيق.</g:description>
+      <g:link>https://www.sarkdokusu.com/ar/p/authentic-geometric-velvet-textured-hallway-and-hallway-runn-50/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4145ba5c-7cff-475c-a726-d911da8a5268.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/5fe8a35c-4fc2-44a2-b335-751f22af3fee.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>JO</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DZ</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>TN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>أخضر زمردي</g:color>
+      <g:material>مخمل</g:material>
+      <g:size>مقاس واحد</g:size>
+    </item>
+    <item>
+      <g:id>49</g:id>
+      <g:title>مدخل وممر مخملي هندسي أصلي مزخرف - وردي خوخي</g:title>
+      <g:description>يضيف العداء ذو ​​النسيج المخملي، الذي يبرز بزخارف ميدالية إيكات صفراء ذهبية على خلفية فوشيا برقوقية نابضة بالحياة، طابعًا قويًا للممرات والمداخل. إنها مناسبة للاستخدام اليومي مع سطحها الناعم اللامع وحوافها الرمادية الصلبة؛ يمكن مسحها بقطعة قماش مبللة أو غسلها في برنامج دقيق.</g:description>
+      <g:link>https://www.sarkdokusu.com/ar/p/authentic-geometric-velvet-textured-hallway-and-hallway-runn-49/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/c95af6d2-95ff-41c5-8544-08f789e7e074.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/5fbcb74c-ea00-4863-b51f-dd368e0c8184.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>SA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>KW</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>QA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>OM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>JO</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LB</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MA</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DZ</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>TN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Suzani Duvar ve Ev Dekorasyonu</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>وردي</g:color>
+      <g:material>مخمل</g:material>
+      <g:size>مقاس واحد</g:size>
+    </item>
+    <item>
       <g:id>48</g:id>
       <g:title>سجادة عداء مخملية منقوشة من نوع إيكات وسوزاني التقليدية - سجادة المدخل والممر</g:title>
       <g:description>سجادة إيكات وسوزاني المخملية المنقوشة التقليدية، والتي ستضيف الأناقة والأناقة الأصيلة إلى مدخل وردهة وممرات منزلك، تحول مساحات المعيشة الخاصة بك بلوحة الألوان النابضة بالحياة والملمس الفريد. زخارف إيكات خاصة مستوحاة من ثقافة النسيج العميقة الجذور في آسيا الوسطى والأناضول؛ فهو يضيف حركة إلى أرضياتك مع التناغم الرائع بين التفاصيل الوردية والفوشيا والأصفر والفيروزي والأسود. أبرز النقاط: • نسيج مخملي فاخر بنسبة 100%: يوفر إحساسًا ناعمًا وكاملاً بالطباعة بفضل نسيجه المنقوش الخاص. • ألوان زاهية ودائمة: الزخارف المنسوجة باستخدام تكنولوجيا إنتاج متقدمة لا تبهت بمرور الوقت. يحافظ على اللمعان الطبيعي والمشرق للمخمل تحت الضوء. • زغب عالي ومريح: بفضل قوامه الكثيف والناعم، يوفر استخدامًا دافئًا ومريحًا تحت القدمين. • مثالية للممرات والمداخل: بفضل هيكلها الطويل وملمسها المتين، فإنها تتناسب تمامًا مع المناطق الانتقالية الأكثر استخدامًا في منزلك. • سهولة الصيانة والتنظيف: بفضل هيكلها الخالي من الوبر والغبار، يعد التنظيف اليومي (المسح باستخدام مكنسة كهربائية وقطعة قماش مبللة) أمرًا عمليًا للغاية. • متوافقة مع قاعدة مضادة للانزلاق: مناسبة للاستخدام الآمن وغير القابل للانزلاق على الأرضيات الخشبية والباركيه والرخام. مجالات الاستخدام: وهو مكمل ديكور مثالي للممرات الطويلة والمداخل الضيقة وأمام السلالم وممرات المطبخ وحواف غرفة النوم. يتناسب تمامًا مع ديكورات المنزل الكلاسيكية والحديثة/البوهيمية. مجالات الاستخدام: وهو مكمل ديكور مثالي للممرات الطويلة والمداخل الضيقة وأمام السلالم وممرات المطبخ وحواف غرفة النوم. يتناسب تمامًا مع ديكورات المنزل الكلاسيكية والحديثة/البوهيمية.</g:description>

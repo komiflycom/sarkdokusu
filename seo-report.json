@@ -1,39 +1,37 @@
 {
-  "generated_at": "2026-12-24T17:12:00.621Z",
+  "generated_at": "2026-12-24T22:08:57.202Z",
   "site": "https://www.sarkdokusu.com",
-  "products": 27,
-  "product_pages": 135,
+  "products": 34,
+  "product_pages": 170,
   "pages_per_language": {
-    "tr": 27,
-    "en": 27,
-    "ar": 27,
-    "de": 27,
-    "fr": 27
+    "tr": 34,
+    "en": 34,
+    "ar": 34,
+    "de": 34,
+    "fr": 34
   },
   "categories_total": 7,
-  "category_pages": 15,
+  "category_pages": 25,
   "category_pages_per_language": {
-    "tr": 3,
-    "en": 3,
-    "ar": 3,
-    "de": 3,
-    "fr": 3
+    "tr": 5,
+    "en": 5,
+    "ar": 5,
+    "de": 5,
+    "fr": 5
   },
   "empty_categories_skipped": [
     "Suzani İpek Yatak Örtüleri",
-    "Suzani İpek Yastık Kılıfları",
-    "İpek Masa Örtüleri",
     "İpek Runner (Masa Şalı) Modelleri"
   ],
-  "sitemap_urls": 165,
-  "missing_stored_seo_title": 135,
-  "missing_stored_seo_description": 135,
+  "sitemap_urls": 210,
+  "missing_stored_seo_title": 170,
+  "missing_stored_seo_description": 170,
   "missing_translation_products": {
     "tr": 0,
     "en": 0,
-    "ar": 0,
-    "de": 0,
-    "fr": 0
+    "ar": 1,
+    "de": 1,
+    "fr": 1
   },
   "errors": [],
   "warnings": []
