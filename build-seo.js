@@ -830,7 +830,16 @@ function socials(settings) {
   const feedSkipped = [];
   /* Kargo: yönetici panelinde kaydedilen ayar; yoksa kargo.json */
   const panelKargo = (settings.shipping_config || {}).kargo;
-  const KARGO = panelKargo && Object.keys(panelKargo).length ? panelKargo : JSON.parse(fs.readFileSync(path.join(ROOT, 'kargo.json'), 'utf8'));
+  const KARGO = Object.assign({}, panelKargo && Object.keys(panelKargo).length ? panelKargo : JSON.parse(fs.readFileSync(path.join(ROOT, 'kargo.json'), 'utf8')));
+  /* Tüm ülkeler: panelde/kargo.json'da olmayan ülkeler varsayılan ücretle eklenir. Dili sitede yoksa İngilizce. Kapatmak için FEED_ALL_COUNTRIES=0 */
+  if (process.env.FEED_ALL_COUNTRIES !== '0') {
+    const UCRET = parseFloat(process.env.FEED_SHIP_DEFAULT || '30');
+    const DIL = { tr: 'TR', de: 'DE AT CH LI', fr: 'FR BE LU CI SN CM MG', ar: 'SA AE KW QA BH OM JO LB EG MA DZ TN',
+      en: 'US GB CA AU NZ IE AO AR BD BY BR BG CZ DK DO EC SV ID EE ET PH FI GH GT ZA KR GE HR IN NL HK ES IL SE IT JP KH KZ KE CY CO CR LV LT HU MY MT MU MX MZ MM NP NG NI NO UZ PK PA PY PE PL PT PR RO RU SG SK LK CL TZ TH TW UG UA UY VE VN ZM ZW GR' };
+    Object.entries(DIL).forEach(([l, codes]) => codes.split(' ').forEach((c) => {
+      if (!KARGO[c]) KARGO[c] = { diller: [l], ucret: c === 'TR' ? 0 : UCRET, hazirlik: [1, 3], teslimat: c === 'TR' ? [2, 5] : [5, 15] };
+    }));
+  }
   const buildFeed = (lang) => {
     const brandMap = settings.store_name_i18n && typeof settings.store_name_i18n === 'object' ? settings.store_name_i18n : null;
     const brand = (brandMap && (brandMap[lang] || brandMap.tr)) || settings.store_name || cfg.storeName || 'Şark Dokusu';
@@ -859,7 +868,7 @@ function socials(settings) {
         gallery.slice(1, 10).map((g) => '      <g:additional_image_link>' + xmlEsc(g) + '</g:additional_image_link>\n').join('') +
         '      <g:availability>' + (outOfStock ? 'out_of_stock' : 'in_stock') + '</g:availability>\n' +
         '      <g:price>' + (currencyOf(lang) === 'TRY' ? inCurrency(price, lang).toFixed(2) + ' TRY' : (price * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY) + '</g:price>\n' +
-        Object.entries(KARGO).filter(([, k]) => k.diller.includes(lang) && typeof k.ucret === 'number').map(([c, k]) => '      <g:shipping>\n        <g:country>' + c + '</g:country>\n        <g:price>' + (currencyOf(lang) === 'TRY' ? inCurrency(k.ucret, lang).toFixed(2) + ' TRY' : (k.ucret * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY) + '</g:price>\n        <g:min_handling_time>' + k.hazirlik[0] + '</g:min_handling_time>\n        <g:max_handling_time>' + k.hazirlik[1] + '</g:max_handling_time>\n        <g:min_transit_time>' + k.teslimat[0] + '</g:min_transit_time>\n        <g:max_transit_time>' + k.teslimat[1] + '</g:max_transit_time>\n      </g:shipping>\n').join('') +
+        Object.entries(KARGO).filter(([, k]) => k.diller.includes(lang) && typeof k.ucret === 'number').slice(0, 100)   /* Google sınırı: ürün başına en fazla 100 */.map(([c, k]) => '      <g:shipping>\n        <g:country>' + c + '</g:country>\n        <g:price>' + (currencyOf(lang) === 'TRY' ? inCurrency(k.ucret, lang).toFixed(2) + ' TRY' : (k.ucret * FEED_PRICE_RATE).toFixed(2) + ' ' + FEED_CURRENCY) + '</g:price>\n        <g:min_handling_time>' + k.hazirlik[0] + '</g:min_handling_time>\n        <g:max_handling_time>' + k.hazirlik[1] + '</g:max_handling_time>\n        <g:min_transit_time>' + k.teslimat[0] + '</g:min_transit_time>\n        <g:max_transit_time>' + k.teslimat[1] + '</g:max_transit_time>\n      </g:shipping>\n').join('') +
         '      <g:condition>new</g:condition>\n' +
         '      <g:brand>' + xmlEsc(brand) + '</g:brand>\n' +
         (gtin ? '      <g:gtin>' + gtin + '</g:gtin>\n' : '      <g:identifier_exists>no</g:identifier_exists>\n') +
