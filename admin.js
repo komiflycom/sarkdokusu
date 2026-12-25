@@ -293,6 +293,76 @@
   function upper(lang){ return String(lang||'tr').toUpperCase(); }
 
   /* ===================== ÜRÜNLER ===================== */
+  /* ---- Sosyal medya (products.social_media jsonb) ---- */
+  var hasSocialCol = false;
+  function probeSocial(){
+    return sb.from('products').select('social_media').limit(1).then(function(r){
+      hasSocialCol = !r.error;
+      byId('social-warn').hidden = hasSocialCol;
+    }, function(){});
+  }
+  function normTags(raw){
+    var seen = {}, out = [];
+    (Array.isArray(raw) ? raw : String(raw||'').split(/[\s,،#]+/)).forEach(function(t){
+      t = String(t).replace(/[^\p{L}\p{M}\p{N}_]/gu,'');
+      if (t && !seen[t.toLowerCase()]){ seen[t.toLowerCase()] = 1; out.push('#'+t); }
+    });
+    return out;
+  }
+  function setSocial(data, overwrite){
+    LANGS.forEach(function(l){
+      var d = (data && data[l]) || {}, n = byId('p-sname-'+l), t = byId('p-stags-'+l), tags = normTags(d.tags).slice(0,5);
+      if (d.name && (overwrite || !n.value.trim())) n.value = String(d.name).slice(0,120);
+      if (tags.length && (overwrite || !t.value.trim())) t.value = tags.join(' ');
+    });
+  }
+  function collectSocial(){
+    var out = {}, bad = [];
+    LANGS.forEach(function(l){
+      var name = byId('p-sname-'+l).value.trim(), tags = normTags(byId('p-stags-'+l).value);
+      if ((name || tags.length) && (!name || tags.length !== 5)) bad.push(l.toUpperCase()+(name ? '' : ' ad boş,')+' ('+tags.length+' etiket)');
+      if (name || tags.length) out[l] = { name: name, tags: tags };
+    });
+    return { value: out, bad: bad };
+  }
+  /* Aynı 5 etiketin (sıra ve büyük/küçük harf fark etmez) başka üründe kullanıldığı diller */
+  function sameTagLangs(value){
+    var key = function(tags){ return normTags(tags).map(function(t){ return t.toLowerCase(); }).sort().join(' '); };
+    return LANGS.filter(function(l){
+      var mine = value[l] && key(value[l].tags);
+      return !!mine && (products||[]).some(function(p){
+        var d = p.id !== editingId && p.social_media && p.social_media[l];
+        return !!d && key(d.tags) === mine;
+      });
+    }).map(upper);
+  }
+  function socialFill(){
+    var btn = byId('p-social-ai'), status = byId('p-social-status');
+    if (!gallery.length){ toast('Önce bir ürün fotoğrafı ekleyin.','error'); return; }
+    saveProductLangFromFields(prodLang);
+    var full = LANGS.some(function(l){ return byId('p-sname-'+l).value.trim() || byId('p-stags-'+l).value.trim(); });
+    var overwrite = full && window.confirm('Sosyal medya alanları dolu.\n\nTamam: değiştir\nİptal: yalnızca boşları doldur');
+    var target = gallery[0], forId = editingId;
+    btn.disabled = true; status.style.color = ''; status.textContent = 'Oluşturuluyor…';
+    aiImageData(target).then(function(body){
+      body.mode = 'social';
+      body.seller_notes = [els.pName_tr, els.pDesc_tr].filter(Boolean).join('\n').slice(0,1500);
+      return sb.functions.invoke('urun-analiz', { body: body });
+    }).then(function(res){
+      if (res.error){
+        var ctx = res.error.context;
+        if (ctx && ctx.json) return ctx.json().then(function(j){ throw new Error(j.error || j.message || res.error.message); });
+        throw new Error('urun-analiz fonksiyonuna ulaşılamadı.');
+      }
+      if (gallery[0] !== target || editingId !== forId) throw new Error('Form değiştiği için sonuç uygulanmadı.');
+      var s = res.data && res.data.social;
+      if (!s || !LANGS.every(function(l){ return s[l] && s[l].name && normTags(s[l].tags).length >= 5; })) throw new Error('Eksik yanıt geldi. Fonksiyonun güncel sürümünü yayınlayıp tekrar deneyin.');
+      setSocial(s, overwrite);
+      status.style.color = '#1e6b34'; status.textContent = 'Hazır. Kontrol edip Kaydet’e basın.';
+    }).catch(function(e){ status.style.color = '#b3261e'; status.textContent = 'Olmadı: ' + errText(e); })
+      .then(function(){ btn.disabled = false; });
+  }
+
   function probeShowPrice(){
     return sb.from('products').select('show_price').limit(1).then(function(r){
       hasShowPriceCol = !(r.error && (String(r.error.code||'')==='42703' || /show_price|does not exist|schema cache/i.test(String(r.error.message||''))));
@@ -304,11 +374,11 @@
     var r = byId('p-price-req'); if (r) r.hidden = !show;
   }
   function loadProducts(){
-    return probeShowPrice().then(loadProductsNow);
+    return probeShowPrice().then(probeSocial).then(loadProductsNow);
   }
   function loadProductsNow(){
     if (els.listState){ els.listState.hidden=false; els.listState.textContent='Ürünler yükleniyor…'; }
-    var COLS=(hasShowPriceCol?'show_price,':'')+'id,name,description,price,category,category_id,image_url,stock,active,sort_order,created_at,name_tr,name_en,name_ar,name_de,name_fr,desc_tr,desc_en,desc_ar,desc_de,desc_fr';
+    var COLS=(hasShowPriceCol?'show_price,':'')+(hasSocialCol?'social_media,':'')+'id,name,description,price,category,category_id,image_url,stock,active,sort_order,created_at,name_tr,name_en,name_ar,name_de,name_fr,desc_tr,desc_en,desc_ar,desc_de,desc_fr';
     function q(cols){ return sb.from('products').select(cols).order('created_at',{ascending:false}); }
     function isSchemaErr(err){ return /image_url_2|images|does not exist|schema cache/i.test(String(err.message||'')) || String(err.code||'')==='42703'; }
     return q(COLS+',image_url_2,images,'+SEO_SELECT).then(function(res0){
@@ -422,6 +492,40 @@
     var last = document.createElement('td'); last.appendChild(del); tr.appendChild(last);
     byId('ship-rows').appendChild(tr);
   }
+  /* ---- Arama motoru doğrulama kodları (HTML etiketi yöntemi) ---- */
+  var SEO_META = {google:'google-site-verification',bing:'msvalidate.01',yandex:'yandex-verification',pinterest:'p:domain_verify',facebook:'facebook-domain-verification'};
+  function parseVerifyCode(key, raw){
+    var s = String(raw||'').trim();
+    if (!s) return '';
+    if (s.charAt(0)==='<'){
+      var name = (s.match(/name\s*=\s*["']([^"']+)["']/i)||[])[1];
+      if (name !== SEO_META[key]) return null;
+      s = (s.match(/content\s*=\s*["']([^"']*)["']/i)||[])[1]||'';
+    }
+    s = s.replace(/^google-site-verification=/i,'');
+    return /^[A-Za-z0-9_\-]{8,128}$/.test(s) ? s : null;
+  }
+  function renderSeoForm(){
+    var v = (settings && settings.seo_verification) || {};
+    Object.keys(SEO_META).forEach(function(k){ byId('v-'+k).value = v[k]||''; });
+    var ready = !!settings && Object.prototype.hasOwnProperty.call(settings,'seo_verification');
+    byId('seo-save').disabled = !ready;
+    if (!ready) showAlert(byId('seo-alert'),'Bu bölüm için veritabanı kolonu henüz yok. 008_seo_verification.sql dosyasını Supabase SQL Editor\'de çalıştırıp sayfayı yenileyin.','error');
+  }
+  function saveSeoVerification(e){
+    e.preventDefault();
+    var out = {}, bad = [];
+    Object.keys(SEO_META).forEach(function(k){
+      var c = parseVerifyCode(k, byId('v-'+k).value);
+      if (c===null) bad.push(k); else if (c) out[k]=c;
+    });
+    if (bad.length) return showAlert(byId('seo-alert'),'Geçersiz kod: '+bad.join(', '),'error');
+    upsertSettings({seo_verification:out, updated_at:new Date().toISOString()}).then(function(){
+      settings.seo_verification = out; renderSeoForm();
+      showAlert(byId('seo-alert'),'Kaydedildi. Sitede sonraki SEO derlemesinden sonra görünür.','success');
+    }).catch(function(err){ showAlert(byId('seo-alert'),'Kaydedilemedi: '+errText(err),'error'); });
+  }
+
   function renderShippingForm(){
     if (!byId('ship-rows')) return;
     var cfg = (settings && settings.shipping_config) || {};
@@ -676,54 +780,154 @@
     });
     return { payload: payload, filled: filled };
   }
-  /* Ürün listesinden: tüm ürünlerde (1) boş dilleri Türkçeden çevirir, (2) 5 dilde SEO başlığı, açıklaması,
-     anahtar kelimeler, URL adı ve görsel alt metnini hazırlar, (3) veritabanına kaydeder. */
-  function bulkAutoSeo(){
-    if (busy) return;
-    if (!hasSeoCols){ toast('Önce supabase/migrations/001_seo_fields.sql dosyasını Supabase SQL Editor\'de çalıştırın.','error'); return; }
-    if (!products.length){ toast('Ürün yok.','info'); return; }
-    var refresh = !!(els.bulkSeoRefresh && els.bulkSeoRefresh.checked);
-    var doTr = !els.bulkSeoTranslate || els.bulkSeoTranslate.checked;
-    function nameTrOf(p){ return String(p.name_tr || p.name || '').trim(); }
-    function descTrOf(p){ return String(p.desc_tr || p.description || '').trim(); }
-    function trJobsOf(p){
-      return doTr ? missingTranslationJobs(function(f,l){ return p[(f==='name'?'name_':'desc_')+l]; }, nameTrOf(p), descTrOf(p)) : [];
-    }
-    var need = products.filter(function(p){ return trJobsOf(p).length || seoPayloadForProduct(p, refresh).filled; });
-    if (!need.length){ toast('Hazırlanacak bir şey yok: çeviriler ve SEO alanları dolu.','info'); return; }
-    var nTr = need.filter(function(p){ return trJobsOf(p).length; }).length;
-    if (!window.confirm(need.length+' ürün işlenecek'+(nTr ? ' ('+nTr+' ürünün boş dilleri önce Türkçeden otomatik çevrilecek)' : '')+
-      '. Her dil için SEO başlığı, açıklama, anahtar kelime, URL adı ve görsel alt metni hazırlanıp kaydedilecek.\nElle girdikleriniz korunur. Devam edilsin mi?')) return;
-    setBusy(true, 'Hazırlanıyor…');
-    var done = 0, failed = 0, trFailed = 0, firstErr = '';
-    need.reduce(function(chain, p){
-      return chain.then(function(){
-        var payload = {};
-        var tj = trJobsOf(p);
-        return runTranslationJobs(tj, function(job, out){ payload[(job.field==='name'?'name_':'desc_')+job.lang] = out; })
-          .then(function(f){
-            trFailed += f;
-            var merged = {}; Object.keys(p).forEach(function(k){ merged[k] = p[k]; });
-            Object.keys(payload).forEach(function(k){ merged[k] = payload[k]; });
-            var seo = seoPayloadForProduct(merged, refresh);
-            Object.keys(seo.payload).forEach(function(k){ payload[k] = seo.payload[k]; });
-            if (!Object.keys(payload).length) return;
-            return sb.from('products').update(payload).eq('id', p.id).select('id').then(function(r){
-              expectOneRow(r, false);
-              Object.keys(payload).forEach(function(k){ p[k] = payload[k]; });
-            });
-          })
-          .then(function(){ done++; if (els.saveLabel) els.saveLabel.textContent = 'Hazırlanıyor… '+done+'/'+need.length; })
-          .catch(function(err){ failed++; if (!firstErr) firstErr = errText(err); });
-      });
-    }, Promise.resolve()).then(function(){
-      setBusy(false);
-      var msg = done+' ürün hazırlandı ve kaydedildi.';
-      if (trFailed) msg += ' '+trFailed+' çeviri yapılamadı (tekrar basarsanız eksikler denenir).';
-      if (failed) toast(msg+' '+failed+' ürün kaydedilemedi: '+firstErr,'error');
-      else toast(msg,'success');
-      renderProductList();
+  /* ===================== TOPLU ÇEVİRİ + SEO (urun-analiz, mode:'bulk') =====================
+     Tamamlanma durumu ayrı tabloda değil, ürünün kendi verisinden okunur; yarıda kalırsa kaldığı yerden sürer. */
+  var BULK_WORKERS = 2, BULK_TRIES = 4, BULK_TIMEOUT = 140000, BULK_ERR_KEY = 'sark-bulk-errors';
+  var bulk = { running:false, paused:false, rows:[], errors:{}, active:{}, cooldown:0, note:'' };
+  var bulkWait = 2000;
+  function str(v){ return String(v||'').trim(); }
+  function socialOk(s){ return !!(s && str(s.name) && normTags(s.tags).length === 5); }
+  function bulkComplete(p){
+    var hasDesc = !!str(p.desc_tr || p.description);
+    return LANGS.every(function(l){
+      return str(p['name_'+l]) && (!hasDesc || str(p['desc_'+l])) && str(p['seo_title_'+l]) && str(p['seo_description_'+l])
+        && socialOk(p.social_media && p.social_media[l]);
     });
+  }
+  function bulkFail(msg, o){ var e = new Error(msg); Object.assign(e, o||{}); return e; }
+  function bulkSleep(ms){ return new Promise(function(ok){ setTimeout(ok, ms); }); }
+  /* Sunucu satır sınırı ne olursa olsun tüm ürünler sayfa sayfa okunur. */
+  async function fetchAllProducts(){
+    var all = [];
+    for (;;){
+      var r = await sb.from('products').select('*').order('id').range(all.length, all.length+199);
+      if (r.error) throw r.error;
+      if (!r.data.length) return all;
+      all = all.concat(r.data);
+    }
+  }
+  async function bulkGenerate(p, avoid){
+    var timer;
+    var res = await Promise.race([
+      sb.functions.invoke('urun-analiz', { body:{ mode:'bulk', name:str(p.name_tr||p.name), desc:str(p.desc_tr||p.description), avoid:avoid } }),
+      new Promise(function(_, no){ timer = setTimeout(function(){ no(bulkFail('Zaman aşımı', {retry:true})); }, BULK_TIMEOUT); })
+    ]).finally(function(){ clearTimeout(timer); });
+    if (!res.error) return res.data;
+    var ctx = res.error.context, status = ctx && ctx.status, body = {};
+    if (ctx && ctx.json){ try { body = await ctx.json(); } catch(e){} }
+    var msg = body.error || body.message || res.error.message || 'Bilinmeyen hata';
+    var fatal = [401,403,404].indexOf(status) > -1 || /ANTHROPIC_API_KEY|is_admin|credit balance|billing|x-api-key|authentication|Geçerli bir fotoğraf/i.test(msg);
+    if (/Geçerli bir fotoğraf/.test(msg)) msg = 'urun-analiz fonksiyonunun yeni sürümü yayınlanmamış.';
+    throw bulkFail(msg, { fatal:fatal, retry:!fatal && (!status || status===408 || status===429 || status>=500), rate:status===429 || status===529, after:Number(body.retry_after)||0 });
+  }
+  async function bulkOne(id){
+    /* Güncel satır okunur: bu arada elle yapılan değişiklikler ezilmez. */
+    var r = await sb.from('products').select('*').eq('id', id).single();
+    if (r.error) throw bulkFail(errText(r.error), {retry:true});
+    var p = r.data;
+    if (bulkComplete(p)) return p;
+    var nameTr = str(p.name_tr||p.name), descTr = str(p.desc_tr||p.description);
+    if (!nameTr) throw bulkFail('Türkçe ürün adı boş.');
+    var key = function(t){ return normTags(t).map(function(x){ return x.toLowerCase(); }).sort().join(' '); };
+    var others = bulk.rows.filter(function(x){ return x.id!==id && x.social_media; });
+    var out = await bulkGenerate(p, others.slice(-15).map(function(x){ return x.social_media.tr && x.social_media.tr.tags; }).filter(Boolean));
+    var payload = {}, social = Object.assign({}, p.social_media||{}), manual = p.seo_manual || {};
+    LANGS.forEach(function(l){
+      var d = (out && out[l]) || {}, fresh = l!=='tr' && (!str(p['name_'+l]) || (descTr && !str(p['desc_'+l])));
+      function put(col, v, max, force){ v = str(v).slice(0,max); if (v && (!str(p[col]) || force)) payload[col] = v; }
+      put('name_'+l, l==='tr' ? nameTr : d.name, 120);
+      if (descTr) put('desc_'+l, l==='tr' ? descTr : d.desc, 4900);
+      /* Yeni çevrilen dilde eski şablon SEO yenilenir; elle girilen korunur. */
+      put('seo_title_'+l, d.seotitle, 120, fresh && !manual['seo_title_'+l]);
+      put('seo_description_'+l, d.seodesc, 320, fresh && !manual['seo_description_'+l]);
+      if (!socialOk(social[l])){
+        var s = out && out.social && out.social[l], tags = normTags(s && s.tags).slice(0,5);
+        if (!s || !str(s.name) || tags.length!==5) throw bulkFail('Eksik sosyal medya yanıtı ('+upper(l)+')', {retry:true});
+        if (others.some(function(x){ return x.social_media[l] && key(x.social_media[l].tags)===key(tags); })) throw bulkFail('Hashtag seti başka üründe var ('+upper(l)+')', {retry:true});
+        social[l] = { name:str(s.name).slice(0,120), tags:tags };
+      }
+    });
+    payload.social_media = social;
+    var merged = Object.assign({}, p, payload);
+    /* slug, görsel alt metni, anahtar kelimeler: mevcut şablon (yalnızca boşsa) */
+    var extra = seoPayloadForProduct(merged, false).payload;
+    Object.assign(payload, extra); Object.assign(merged, extra);
+    if (!bulkComplete(merged)) throw bulkFail('Yapay zekâ yanıtı eksik.', {retry:true});
+    var u = await sb.from('products').update(payload).eq('id', id).select('*');
+    if (u.error) throw bulkFail(errText(u.error), {retry:/fetch|network|timeout|50\d/i.test(u.error.message||''), fatal:/row-level security|permission denied|JWT/i.test(u.error.message||'')});
+    /* Yazıldığını dönen satırdan doğrula (RLS engelinde 0 satır döner). */
+    if (!u.data || u.data.length!==1 || !bulkComplete(u.data[0])) throw bulkFail('Kayıt Supabase\'e yazılamadı (yetkiyi kontrol edin).');
+    return u.data[0];
+  }
+  async function bulkWorker(queue){
+    while (queue.length && !bulk.paused){
+      var row = queue.shift();
+      bulk.active[row.id] = str(row.name_tr||row.name) || row.id; bulkRender();
+      for (var n=1; ; n++){
+        try {
+          while (Date.now() < bulk.cooldown) await bulkSleep(500);
+          Object.assign(row, await bulkOne(row.id));
+          delete bulk.errors[row.id];
+          break;
+        } catch(e){
+          if (e.fatal){ bulk.paused = true; bulk.note = 'Durduruldu: '+errText(e); break; }
+          var retry = e.retry || /fetch|network/i.test(e.message||'');
+          if (retry && n < BULK_TRIES && !bulk.paused){
+            var wait = Math.max((e.after||0)*1000, bulkWait*Math.pow(3, n-1));
+            if (e.rate) bulk.cooldown = Date.now()+wait;
+            await bulkSleep(wait); continue;
+          }
+          if (!(retry && bulk.paused)) bulk.errors[row.id] = errText(e);
+          break;
+        }
+      }
+      delete bulk.active[row.id];
+      try { localStorage.setItem(BULK_ERR_KEY, JSON.stringify(bulk.errors)); } catch(e){}
+      bulkRender();
+      if (queue.length && !bulk.paused) await bulkSleep(bulkWait/2);
+    }
+  }
+  async function bulkRun(retryFailed){
+    if (bulk.running || busy) return;
+    if (!hasSeoCols || !hasSocialCol){ toast('Önce 001_seo_fields.sql ve 009_social_media.sql çalıştırılmalı.','error'); return; }
+    bulk.running = true; bulk.paused = false; bulk.note = ''; bulk.cooldown = 0;
+    try { bulk.errors = JSON.parse(localStorage.getItem(BULK_ERR_KEY)) || {}; } catch(e){}
+    byId('bulk-panel').hidden = false; bulkRender();
+    try {
+      bulk.rows = await fetchAllProducts();
+      bulk.rows.forEach(function(p){ if (retryFailed || bulkComplete(p)) delete bulk.errors[p.id]; });
+      var queue = bulk.rows.filter(function(p){ return !bulkComplete(p) && !bulk.errors[p.id]; });
+      var jobs = []; for (var i=0;i<BULK_WORKERS;i++) jobs.push(bulkWorker(queue));
+      await Promise.all(jobs);
+    } catch(e){ bulk.note = 'Durduruldu: '+errText(e); }
+    bulk.running = false; bulkRender();
+    await loadProducts();
+  }
+  function bulkRender(){
+    var total = bulk.rows.length, done = bulk.rows.filter(bulkComplete).length;
+    var active = Object.keys(bulk.active).map(function(k){ return bulk.active[k]; });
+    var failed = bulk.rows.filter(function(p){ return bulk.errors[p.id] && !bulkComplete(p); });
+    var pending = Math.max(0, total-done-failed.length-active.length), pct = total ? Math.floor(done*100/total) : 0;
+    var state = bulk.note || (bulk.running ? (bulk.paused ? 'Duraklatılıyor: süren ürünler bitiriliyor…' : 'Çalışıyor. Sayfayı açık tutun.')
+      : !total ? 'Ürün yok.' : done===total ? '✓ Tüm ürünler tamamlandı.' : bulk.paused ? 'Duraklatıldı.' : 'Bitmedi: '+(total-done)+' ürün eksik.');
+    byId('bulk-progress').value = pct;
+    byId('bulk-stats').textContent = 'Toplam '+total+' · Tamamlanan '+done+' · İşlemde '+active.length+' · Bekleyen '+pending+' · Hatalı '+failed.length+' · %'+pct;
+    byId('bulk-state').textContent = state + (active.length ? ' İşlenen: '+active.join(', ') : '');
+    var list = byId('bulk-errors'); list.textContent = '';
+    failed.forEach(function(p){ var li = document.createElement('li'); li.textContent = str(p.name_tr||p.name||p.id)+': '+bulk.errors[p.id]; list.appendChild(li); });
+    var pause = byId('bulk-pause');
+    pause.textContent = bulk.running ? 'Duraklat' : 'Devam et';
+    pause.disabled = bulk.running ? bulk.paused : (!!total && done===total);
+    byId('bulk-retry').disabled = bulk.running || !failed.length;
+  }
+  function bulkStart(){
+    if (bulk.running) return;
+    if (window.confirm('Eksik ürünler Türkçe metinden çevrilip SEO ve sosyal medya içeriğiyle kaydedilecek. Dolu alanlar korunur. Her ürün ücretli bir yapay zekâ isteğidir. Başlansın mı?')) bulkRun(false);
+  }
+  function bulkBind(){
+    byId('bulk-pause').addEventListener('click', function(){ if (bulk.running){ bulk.paused = true; bulkRender(); } else bulkRun(false); });
+    byId('bulk-retry').addEventListener('click', function(){ bulkRun(true); });
+    window.addEventListener('beforeunload', function(e){ if (bulk.running){ e.preventDefault(); e.returnValue = ''; } });
   }
 
   /* Boş / otomatik alanları doldurur. overwriteManual=true ise elle girilenler de yenilenir (slug hariç, bkz. ipucu). */
@@ -922,6 +1126,7 @@
     editingId = null; setGallery([], []);
     LANGS.forEach(function(l){ els['pName_'+l]=''; els['pDesc_'+l]=''; SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l]=''; }); });
     seoManual = {};
+    if (byId('p-social-status')) byId('p-social-status').textContent = '';
     if (els.productForm) els.productForm.reset();
     if (els.productId) els.productId.value='';
     if (els.active) els.active.checked=true;
@@ -943,6 +1148,9 @@
       els['pDesc_'+l] = p['desc_'+l] || (l==='tr' ? (p.description||'') : '');
       SEO_FIELDS.forEach(function(f){ els['pSeo_'+f+'_'+l] = p[SEO_COL[f]+'_'+l] || ''; });
     });
+    LANGS.forEach(function(l){ byId('p-sname-'+l).value=''; byId('p-stags-'+l).value=''; });
+    byId('p-social-status').textContent = '';
+    setSocial(p.social_media, true);
     var sm = p.seo_manual;
     if (typeof sm === 'string'){ try { sm = JSON.parse(sm); } catch(e){ sm = null; } }
     seoManual = (sm && typeof sm==='object' && !Array.isArray(sm)) ? JSON.parse(JSON.stringify(sm)) : {};
@@ -1057,41 +1265,54 @@
     var btn = byId('p-ai'), status = byId('p-ai-status');
     if (!gallery.length){ toast('Önce bir ürün fotoğrafı ekleyin.','error'); return; }
     saveProductLangFromFields(prodLang);
-    var full = LANGS.some(function(l){ return (els['pName_'+l]||'').trim() || (els['pDesc_'+l]||'').trim(); });
-    if (full && !window.confirm('Dolu ad, açıklama ve SEO alanlarının üzerine yazılsın mı?')) return;
+    var filled = function(k){ return !!String(els[k]||'').trim(); };
+    var full = LANGS.some(function(l){ return filled('pName_'+l) || filled('pDesc_'+l) || SEO_FIELDS.some(function(f){ return f!=='slug' && filled('pSeo_'+f+'_'+l); }); });
+    var overwrite = full && window.confirm('Bazı alanlar dolu.\n\nTamam: yeni metinlerle değiştir\nİptal: dolu alanları koru, yalnızca boşları doldur\n\n(Mevcut sayfa adresleri her durumda korunur.)');
     var target = gallery[0], forId = editingId;
-    btn.disabled = true; status.textContent = 'Fotoğraf inceleniyor… (yaklaşık 20-40 saniye)';
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = '⏳ Analiz ediliyor…'; btn.setAttribute('aria-busy','true');
+    status.style.color = ''; status.textContent = 'Fotoğraf inceleniyor, lütfen bekleyin…';
+    var sellerNotes = [els.pName_tr, els.pDesc_tr].filter(Boolean).join('\n').slice(0,1500);
+    var otherNames = (products||[]).filter(function(p){ return p.id!==forId; }).map(function(p){ return p.name_tr||p.name||''; }).filter(Boolean).slice(0,200);
+    var fail = function(msg){ status.style.color = '#b3261e'; status.textContent = 'Olmadı: ' + msg; toast('İçerik oluşturulamadı.','error'); };
     aiImageData(target).then(function(body){
       body.categories = categories.map(function(c){ return { id: String(c.id), name: c.name_tr || c.name || '' }; });
+      body.seller_notes = sellerNotes; body.other_names = otherNames;
       return sb.functions.invoke('urun-analiz', { body: body });
     }).then(function(res){
       if (!res.error) return res.data;
       var ctx = res.error.context;
       if (ctx && ctx.status === 404) throw new Error('urun-analiz fonksiyonu henüz kurulmamış (KURULUM.md dosyasına bakın).');
+      if (res.error.name === 'FunctionsFetchError') throw new Error('urun-analiz fonksiyonuna ulaşılamadı. Supabase > Edge Functions altında yayınlandığını ve internet bağlantınızı kontrol edin.');
       if (ctx && ctx.json) return ctx.json().then(function(j){ throw new Error(j.error || j.message || res.error.message); });
       throw res.error;
     }).then(function(data){
       /* Bu arada başka ürüne geçildiyse sonucu yazma */
       if (gallery[0] !== target || editingId !== forId){ status.textContent = 'Form değiştiği için sonuç uygulanmadı.'; return; }
+      if (!data || !LANGS.every(function(l){ return data[l] && data[l].name && data[l].desc; })) throw new Error('Servis eksik yanıt verdi. Tekrar deneyin.');
       saveProductLangFromFields(prodLang);
+      var put = function(k, v){ if (!v || (!overwrite && filled(k))) return false; els[k] = v; return true; };
       LANGS.forEach(function(l){
-        var d = data[l]; if (!d) return;
-        els['pName_'+l] = String(d.name||'').slice(0,120);
-        els['pDesc_'+l] = String(d.desc||'').slice(0,4900);
+        var d = data[l];
+        put('pName_'+l, String(d.name).slice(0,120));
+        put('pDesc_'+l, String(d.desc).slice(0,4900));
         SEO_FIELDS.forEach(function(f){
           var v = f==='slug' ? seoSlugify(d.name) : String(d[f]||'');
-          if (!v) return;
-          els['pSeo_'+f+'_'+l] = v;
+          if (f === 'slug' && filled('pSeo_slug_'+l)) return; /* yayındaki adres değişmesin */
+          if (!put('pSeo_'+f+'_'+l, v)) return;
           if (f !== 'slug') seoManual[SEO_COL[f]+'_'+l] = true; /* kayıtta şablon metinle ezilmesin */
         });
       });
+      setSocial(data.social, overwrite);
       loadProductLangToFields(prodLang);
       if (els.categoryId && !els.categoryId.value && data.category_id) els.categoryId.value = data.category_id;
-      status.textContent = 'Alanlar dolduruldu. Kontrol edip Kaydet’e basın.';
-      toast('Ad, açıklama ve SEO 5 dilde dolduruldu.','success');
+      status.style.color = '#1e6b34'; status.textContent = 'Başarılı. Alanları kontrol edip düzenleyin, sonra Kaydet’e basın.';
+      var short = collectSocial().bad;
+      if (short.length){ status.style.color = '#b3261e'; status.textContent = 'Sosyal medya bölümünde eksik var: '+short.join(', ')+'. Kaydetmeden önce tamamlayın.'; }
+      toast(overwrite || !full ? 'Ad, açıklama ve SEO 5 dilde dolduruldu.' : 'Boş alanlar dolduruldu, mevcut metinler korundu.','success');
     }).catch(function(e){
-      status.textContent = 'Olmadı: ' + errText(e);
-    }).then(function(){ btn.disabled = false; });
+      fail(errText(e));
+    }).then(function(){ btn.disabled = false; btn.textContent = label; btn.removeAttribute('aria-busy'); });
   }
   function uploadImage(file){
     var ext = ALLOWED[String(file.type).toLowerCase()];
@@ -1140,6 +1361,15 @@
       var cleanManual = {};
       Object.keys(seoManual).forEach(function(k){ if (seoManual[k] && payload[k]) cleanManual[k] = true; });
       payload.seo_manual = cleanManual;
+    }
+    var social = collectSocial();
+    if (hasSocialCol){
+      if (social.bad.length) return { error:'Sosyal medyada her dil için ad ve tam 5 farklı hashtag gerekli: '+social.bad.join(', ') };
+      var same = sameTagLangs(social.value);
+      if (same.length) return { error:'Bu 5 hashtag başka bir üründe aynen kullanılmış ('+same.join(', ')+'). En az birini değiştirin.' };
+      payload.social_media = social.value;
+    } else if (Object.keys(social.value).length){
+      return { error:'Sosyal medya içeriği kaydedilemiyor. 009_social_media.sql çalıştırıldıktan sonra sayfayı yenileyin (yazdıklarınızı önce kopyalayın).' };
     }
     var catId = payload.category_id;
     if (catId){ for (var i=0;i<categories.length;i++){ if (categories[i].id===catId){ payload.category = categories[i].name_tr || null; break; } } }
@@ -1541,6 +1771,7 @@
       renderAboutForm();
       renderHeroBackgroundForm();
       renderShippingForm();
+      renderSeoForm();
       applySettingsToSidebar();
     }).catch(function(err){
       showAlert(els.globalAlert,'Site ayarları yüklenemedi: '+errText(err),'error');
@@ -2133,7 +2364,8 @@
     if (els.autoSeo) els.autoSeo.addEventListener('click', function(){ autoSeoProduct(!!(els.seoOverwrite && els.seoOverwrite.checked), false); });
     bindSeoManualFlags();
     if (els.showPrice) els.showPrice.addEventListener('change', syncPriceRequired);
-    if (els.bulkSeo) els.bulkSeo.addEventListener('click', bulkAutoSeo);
+    if (els.bulkSeo) els.bulkSeo.addEventListener('click', bulkStart);
+    bulkBind();
     if (els.catAutoTranslate) els.catAutoTranslate.addEventListener('click', autoTranslateCategory);
     var exportBtn = byId('export-xlsx-btn');
     if (exportBtn) exportBtn.addEventListener('click', exportProductsExcel);
@@ -2145,7 +2377,9 @@
     byId('bulk-apply').addEventListener('click', applyBulk);
     byId('bulk-undo').addEventListener('click', undoBulk);
     byId('ship-add').addEventListener('click', function(){ shipRow('', {}); });
+    byId('p-social-ai').addEventListener('click', socialFill);
     byId('ship-save').addEventListener('click', saveShipping);
+    byId('seo-verify-form').addEventListener('submit', saveSeoVerification);
     if (els.logoutBtn) els.logoutBtn.addEventListener('click', signOut);
     if (els.cancelEdit) els.cancelEdit.addEventListener('click', function(){ clearProductForm(); showAlert(els.globalAlert,''); });
     if (els.resetBtn) els.resetBtn.addEventListener('click', function(){

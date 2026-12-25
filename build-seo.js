@@ -41,6 +41,23 @@ let GSC_TOKEN = process.env.GSC_TOKEN || '';
 try { if (!GSC_TOKEN) GSC_TOKEN = fs.readFileSync(path.join(__dirname, 'gsc-token.txt'), 'utf8').trim(); } catch (e) { /* dosya yok */ }
 GSC_TOKEN = GSC_TOKEN.replace(/^google-site-verification=/, '').replace(/[^A-Za-z0-9_\-]/g, '');
 
+/* Doğrulama meta etiketleri: panel (site_settings.seo_verification) + gsc-token.txt + index.html. */
+const VERIFY_NAMES = { google: 'google-site-verification', bing: 'msvalidate.01', yandex: 'yandex-verification', pinterest: 'p:domain_verify', facebook: 'facebook-domain-verification' };
+let VERIFY_TAGS = [];
+function buildVerifyTags(panel, template) {
+  const tags = [];
+  const add = (name, raw) => {
+    const code = String(raw || '').trim();
+    if (!/^[A-Za-z0-9_\-]{8,128}$/.test(code)) return;
+    const tag = '<meta name="' + name + '" content="' + code + '">';
+    if (tags.indexOf(tag) === -1) tags.push(tag);
+  };
+  Object.keys(VERIFY_NAMES).forEach((k) => add(VERIFY_NAMES[k], (panel || {})[k]));
+  add(VERIFY_NAMES.google, GSC_TOKEN);
+  (template.match(/<meta name="google-site-verification"[^>]*>/g) || []).forEach((m) => add(VERIFY_NAMES.google, (m.match(/content="([^"]*)"/) || [])[1]));
+  return tags;
+}
+
 const META_DESC = {
   tr: 'Şark Dokusu: özenle seçilmiş doğal ürünler, el emeği dokunuşlar ve sade bir koleksiyon. Üyelik gerekmez, WhatsApp üzerinden kolay sipariş.',
   en: 'Şark Dokusu: a curated collection of natural, handmade products made with traditional methods. No account needed — order easily via WhatsApp.',
@@ -246,7 +263,7 @@ function headBlock(o) {
     o.keywords ? '<meta name="keywords" content="' + esc(o.keywords) + '">' : '',
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<meta name="theme-color" content="#f5efe6">',
-    GSC_TOKEN ? '<meta name="google-site-verification" content="' + GSC_TOKEN + '">' : '',
+    VERIFY_TAGS.join('\n  '),
     '<link rel="canonical" href="' + esc(o.canonical) + '">',
     hreflangLinks(o.alt),
     '<meta property="og:type" content="' + (o.ogType || 'website') + '">',
@@ -423,7 +440,10 @@ function socials(settings) {
 
   ['CNAME', '.nojekyll'].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); });
   fs.readdirSync(ROOT).filter((f) => /^google[0-9a-f]+\.html$/i.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
-  const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const rawTemplate = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  VERIFY_TAGS = buildVerifyTags(settings.seo_verification, rawTemplate);
+  /* Şablondaki etiketler kaldırılır; headBlock tek kez ve tekrarsız ekler. */
+  const template = rawTemplate.replace(/[ \t]*<meta name="google-site-verification"[^>]*>\r?\n?/g, '');
   const headerHtml = (template.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
   const footerHtml = (template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/) || [''])[0];
   const logo = url('/logo.png');
