@@ -316,12 +316,17 @@
       if (tags.length && (overwrite || !t.value.trim())) t.value = tags.join(' ');
     });
   }
+  /* Sosyal medya adı = o dildeki ürün adı (ürün adı boşsa alandaki değer kalır). */
+  function syncSocialNames(){
+    LANGS.forEach(function(l){ var v = String(els['pName_'+l]||'').trim(); if (v) byId('p-sname-'+l).value = v; });
+  }
   function collectSocial(){
     var out = {}, bad = [];
     LANGS.forEach(function(l){
-      var name = byId('p-sname-'+l).value.trim(), tags = normTags(byId('p-stags-'+l).value);
-      if ((name || tags.length) && (!name || tags.length !== 5)) bad.push(l.toUpperCase()+(name ? '' : ' ad boş,')+' ('+tags.length+' etiket)');
-      if (name || tags.length) out[l] = { name: name, tags: tags };
+      var tags = normTags(byId('p-stags-'+l).value);
+      var name = String(els['pName_'+l]||'').trim() || byId('p-sname-'+l).value.trim();
+      if (tags.length && (!name || tags.length !== 5)) bad.push(l.toUpperCase()+(name ? '' : ' ad boş,')+' ('+tags.length+' etiket)');
+      if (tags.length) out[l] = { name: name, tags: tags };
     });
     return { value: out, bad: bad };
   }
@@ -358,6 +363,7 @@
       var s = res.data && res.data.social;
       if (!s || !LANGS.every(function(l){ return s[l] && s[l].name && normTags(s[l].tags).length >= 5; })) throw new Error('Eksik yanıt geldi. Fonksiyonun güncel sürümünü yayınlayıp tekrar deneyin.');
       setSocial(s, overwrite);
+      syncSocialNames();
       status.style.color = '#1e6b34'; status.textContent = 'Hazır. Kontrol edip Kaydet’e basın.';
     }).catch(function(e){ status.style.color = '#b3261e'; status.textContent = 'Olmadı: ' + errText(e); })
       .then(function(){ btn.disabled = false; });
@@ -695,6 +701,7 @@
       tb.hidden = (lang==='tr');
       tb.textContent = '🌐 Türkçeden '+lang.toUpperCase()+' diline çevir';
     }
+    syncSocialNames();
   }
   /* Elle düzenlenen SEO alanını işaretle (otomatik üretim bunlara dokunmaz). */
   function bindSeoManualFlags(){
@@ -847,6 +854,7 @@
         social[l] = { name:str(s.name).slice(0,120), tags:tags };
       }
     });
+    LANGS.forEach(function(l){ social[l] = { name:str(payload['name_'+l] || p['name_'+l]).slice(0,120), tags:social[l].tags }; });
     payload.social_media = social;
     var merged = Object.assign({}, p, payload);
     /* slug, görsel alt metni, anahtar kelimeler: mevcut şablon (yalnızca boşsa) */
@@ -2378,6 +2386,7 @@
     byId('bulk-undo').addEventListener('click', undoBulk);
     byId('ship-add').addEventListener('click', function(){ shipRow('', {}); });
     byId('p-social-ai').addEventListener('click', socialFill);
+    LANGS.forEach(function(l){ byId('p-name-'+l).addEventListener('input', function(e){ byId('p-sname-'+l).value = e.target.value; }); });
     byId('ship-save').addEventListener('click', saveShipping);
     byId('seo-verify-form').addEventListener('submit', saveSeoVerification);
     if (els.logoutBtn) els.logoutBtn.addEventListener('click', signOut);
