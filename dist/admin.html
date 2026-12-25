@@ -176,6 +176,13 @@
                 <p class="hint" id="social-warn" hidden style="color:#b3261e">Kayıt için önce 009_social_media.sql dosyasını Supabase SQL Editor'de çalıştırın.</p>
                 <button class="btn btn-outline btn-sm" id="p-social-ai" type="button">✨ Sosyal medya içeriği oluştur</button>
                 <span class="hint" id="p-social-status" role="status"></span>
+                <textarea class="textarea" id="p-social-all" readonly rows="18" aria-label="Instagram metni" style="unicode-bidi:plaintext"></textarea>
+                <p style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+                  <button class="btn btn-sm" type="button" data-scopy="all">📋 Tümünü kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="tr">TR kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="en">EN kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="ar">AR kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="de">DE kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="fr">FR kopyala</button> 
+                  <button class="btn btn-outline btn-sm" type="button" id="p-social-photo">📷 Fotoğrafı indir</button>
+                </p>
+                <p class="hint">Instagram bir gönderide en fazla 5 hashtag kabul eder; paylaşırken tek bir dilin düğmesini kullanın.</p>
+                <details><summary>Etiketleri düzenle</summary>
                 <div class="field" lang="tr" dir="ltr">
                   <label for="p-sname-tr">Türkçe</label>
                   <input class="input" id="p-sname-tr" type="text" maxlength="120" placeholder="Sosyal medya adı">
@@ -201,6 +208,7 @@
                   <input class="input" id="p-sname-fr" type="text" maxlength="120" placeholder="Nom pour les réseaux sociaux">
                   <input class="input" id="p-stags-fr" type="text" maxlength="300" aria-label="Français #" placeholder="5 hashtags" style="margin-top:6px">
                 </div>
+              </details>
               </div>
 
               <div class="seo-box" id="seo-box">
@@ -775,6 +783,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=ad1"></script>
+<script src="admin.js?v=insta1"></script>
 </body>
 </html>
