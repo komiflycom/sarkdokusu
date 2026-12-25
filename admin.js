@@ -319,6 +319,31 @@
   /* Sosyal medya adı = o dildeki ürün adı (ürün adı boşsa alandaki değer kalır). */
   function syncSocialNames(){
     LANGS.forEach(function(l){ var v = String(els['pName_'+l]||'').trim(); if (v) byId('p-sname-'+l).value = v; });
+    renderSocialText();
+  }
+  function socialText(l){
+    var n = byId('p-sname-'+l).value.trim(), t = normTags(byId('p-stags-'+l).value);
+    return t.length ? (n+'\n'+t.join(' ')).trim() : '';
+  }
+  function renderSocialText(){ byId('p-social-all').value = LANGS.map(socialText).filter(Boolean).join('\n\n'); }
+  function copySocial(which){
+    var text = which==='all' ? byId('p-social-all').value : socialText(which);
+    if (!text){ toast('Önce sosyal medya içeriği oluşturun.','error'); return; }
+    navigator.clipboard.writeText(text).then(function(){ toast('Kopyalandı.','success'); },
+      function(){ toast('Kopyalanamadı. Metni kutudan seçip kopyalayın.','error'); });
+  }
+  /* Instagram için JPG olarak indirir (ilk ürün fotoğrafı). */
+  function downloadPhoto(){
+    var item = gallery[0];
+    if (!item){ toast('Fotoğraf yok.','error'); return; }
+    var get = item.file ? Promise.resolve(item.file) : fetch(imgPublicUrl(item.path)).then(function(r){ if (!r.ok) throw new Error('indirilemedi'); return r.blob(); });
+    get.then(createImageBitmap).then(function(img){
+      var c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0);
+      var a = document.createElement('a'); a.href = c.toDataURL('image/jpeg',0.92);
+      a.download = (seoSlugify(els.pName_tr) || 'urun') + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function(){ toast('Fotoğraf indirilemedi.','error'); });
   }
   function collectSocial(){
     var out = {}, bad = [];
@@ -2386,7 +2411,10 @@
     byId('bulk-undo').addEventListener('click', undoBulk);
     byId('ship-add').addEventListener('click', function(){ shipRow('', {}); });
     byId('p-social-ai').addEventListener('click', socialFill);
-    LANGS.forEach(function(l){ byId('p-name-'+l).addEventListener('input', function(e){ byId('p-sname-'+l).value = e.target.value; }); });
+    byId('social-box').addEventListener('input', renderSocialText);
+    byId('p-social-photo').addEventListener('click', downloadPhoto);
+    document.querySelectorAll('[data-scopy]').forEach(function(b){ b.addEventListener('click', function(){ copySocial(b.getAttribute('data-scopy')); }); });
+    LANGS.forEach(function(l){ byId('p-name-'+l).addEventListener('input', function(e){ byId('p-sname-'+l).value = e.target.value; renderSocialText(); }); });
     byId('ship-save').addEventListener('click', saveShipping);
     byId('seo-verify-form').addEventListener('submit', saveSeoVerification);
     if (els.logoutBtn) els.logoutBtn.addEventListener('click', signOut);
