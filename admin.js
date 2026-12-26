@@ -830,9 +830,27 @@
   }
   /* ---- Ücretsiz içerik: Chrome'un yerleşik çevirmeni (anahtar ve ücret yok) ---- */
   var translators = {};
+  /* İlk kullanımda Chrome paketi kurarken create() hemen reddedebilir: kurulum bitene kadar yeniden dene. */
+  var TR_TRIES = 12, TR_WAIT = 15000;
+  async function createTranslator(l){
+    var pair = { sourceLanguage:'tr', targetLanguage:l };
+    for (var n=1; ; n++){
+      try {
+        var t = await window.Translator.create(pair);
+        if (n > 1){ bulk.note = ''; bulkRender(); }
+        return t;
+      } catch(e){
+        var state = '';
+        try { state = await window.Translator.availability(pair); } catch(x){}
+        if (!e || e.name!=='NotSupportedError' || state==='unavailable' || n>=TR_TRIES || bulk.paused){ bulk.note = ''; throw e; }
+        bulk.note = 'Chrome dil paketi hazırlanıyor ('+l+'), deneme '+n+'/'+TR_TRIES+'. Sayfayı açık tutun.'; bulkRender();
+        await bulkSleep(TR_WAIT);
+      }
+    }
+  }
   function getTranslator(l){
     if (!('Translator' in window)) return Promise.reject(bulkFail('Ücretsiz çeviri için bilgisayarda güncel Google Chrome kullanın.', {fatal:true}));
-    if (!translators[l]) translators[l] = window.Translator.create({ sourceLanguage:'tr', targetLanguage:l }).catch(function(e){
+    if (!translators[l]) translators[l] = createTranslator(l).catch(function(e){
       delete translators[l];
       throw bulkFail('Chrome çevirmeni açılamadı ('+l+'). Düğmeye tekrar basın. '+(e && e.message || ''), {fatal:true});
     });
