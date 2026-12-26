@@ -828,20 +828,57 @@
       all = all.concat(r.data);
     }
   }
-  async function bulkGenerate(p, avoid){
-    var timer;
-    var res = await Promise.race([
-      sb.functions.invoke('urun-analiz', { body:{ mode:'bulk', name:str(p.name_tr||p.name), desc:str(p.desc_tr||p.description), avoid:avoid } }),
-      new Promise(function(_, no){ timer = setTimeout(function(){ no(bulkFail('Zaman aşımı', {retry:true})); }, BULK_TIMEOUT); })
-    ]).finally(function(){ clearTimeout(timer); });
-    if (!res.error) return res.data;
-    var ctx = res.error.context, status = ctx && ctx.status, body = {};
-    if (ctx && ctx.json){ try { body = await ctx.json(); } catch(e){} }
-    var msg = body.error || body.message || res.error.message || 'Bilinmeyen hata';
-    var fatal = [401,403,404].indexOf(status) > -1 || /ANTHROPIC_API_KEY|is_admin|credit balance|billing|x-api-key|authentication|Geçerli bir fotoğraf/i.test(msg);
-    if (/Geçerli bir fotoğraf/.test(msg)) msg = 'urun-analiz fonksiyonunun yeni sürümü yayınlanmamış.';
-    throw bulkFail(msg, { fatal:fatal, retry:!fatal && (!status || status===408 || status===429 || status>=500), rate:status===429 || status===529, after:Number(body.retry_after)||0 });
+  /* ---- Ücretsiz içerik: Chrome'un yerleşik çevirmeni (anahtar ve ücret yok) ---- */
+  var translators = {};
+  function getTranslator(l){
+    if (!('Translator' in window)) return Promise.reject(bulkFail('Ücretsiz çeviri için bilgisayarda güncel Google Chrome kullanın.', {fatal:true}));
+    if (!translators[l]) translators[l] = window.Translator.create({ sourceLanguage:'tr', targetLanguage:l }).catch(function(e){
+      delete translators[l];
+      throw bulkFail('Chrome çevirmeni açılamadı ('+l+'). Düğmeye tekrar basın. '+(e && e.message || ''), {fatal:true});
+    });
+    return translators[l];
   }
+  /* Tıklama anında çağrılır: dil paketinin indirilmesi kullanıcı tıklaması ister. */
+  function prepareTranslators(){ LANGS.forEach(function(l){ if (l!=='tr') getTranslator(l).catch(function(){}); }); }
+  async function trText(text, l){
+    if (!text || l==='tr') return text || '';
+    var t = await getTranslator(l), out = [], lines = String(text).split('\n');
+    for (var i=0;i<lines.length;i++) out.push(lines[i].trim() ? await t.translate(lines[i]) : '');
+    return out.join('\n');
+  }
+  var TAG_TYPES = [
+    [/ceket/, ['İşlemeliCeket','EmbroideredJacket','سترة_مطرزة','BestickteJacke','VesteBrodée']],
+    [/kaftan/, ['Kaftan','Kaftan','قفطان','Kaftan','Caftan']],
+    [/yastık|kırlent/, ['SuzaniYastık','SuzaniPillow','وسادة','Kissenbezug','Coussin']],
+    [/yatak/, ['YatakÖrtüsü','Bedspread','غطاء_سرير','Tagesdecke','CouvreLit']],
+    [/masa ört/, ['MasaÖrtüsü','Tablecloth','مفرش_طاولة','Tischdecke','Nappe']],
+    [/runner/, ['MasaRunner','TableRunner','ممر_طاولة','Tischläufer','CheminDeTable']],
+    [/kumaş/, ['İpekKumaş','SilkFabric','قماش_حرير','Seidenstoff','TissuSoie']],
+    [/duvar/, ['DuvarDekoru','WallDecor','ديكور_جداري','Wanddeko','DécoMurale']]
+  ];
+  var TAG_BASE = { tr:['ŞarkDokusu','Suzani','ElEmeği','ElNakışı'], en:['SarkDokusu','Suzani','Handmade','Embroidery'],
+    ar:['SarkDokusu','سوزاني','صناعة_يدوية','تطريز'], de:['SarkDokusu','Suzani','Handarbeit','Stickerei'], fr:['SarkDokusu','Suzani','FaitMain','Broderie'] };
+  /* 5. etiket ürün kodu: her ürünün etiket seti benzersiz kalır. */
+  function localTags(nameTr, l, id){
+    var n = String(nameTr).toLocaleLowerCase('tr'), i = LANGS.indexOf(l), base = TAG_BASE[l];
+    var type = TAG_TYPES.filter(function(x){ return x[0].test(n); })[0];
+    var code = 'SD' + (id ? String(id).padStart(4,'0') : String(Date.now()).slice(-6));
+    var list = [base[0]].concat(type ? [type[1][i]] : [], base.slice(1));
+    return normTags(list).slice(0,4).concat('#'+code);
+  }
+  async function freeContent(nameTr, descTr, id){
+    nameTr = String(nameTr||'').trim(); descTr = String(descTr||'').trim();
+    if (!nameTr) throw bulkFail('Önce Türkçe ürün adını yazın.');
+    var out = { social:{} };
+    for (var i=0;i<LANGS.length;i++){
+      var l = LANGS[i], name = (await trText(nameTr, l)).slice(0,120), desc = await trText(descTr, l);
+      var seodesc = (desc || name).replace(/\s+/g,' ').slice(0,300);
+      out[l] = { name:name, desc:desc, seotitle:(name+' | Şark Dokusu').slice(0,120), seodesc:seodesc };
+      out.social[l] = { name:name, tags:localTags(nameTr, l, id) };
+    }
+    return out;
+  }
+  async function bulkGenerate(p){ return freeContent(p.name_tr||p.name, p.desc_tr||p.description, p.id); }
   async function bulkOne(id){
     /* Güncel satır okunur: bu arada elle yapılan değişiklikler ezilmez. */
     var r = await sb.from('products').select('*').eq('id', id).single();
@@ -914,6 +951,7 @@
   async function bulkRun(retryFailed){
     if (bulk.running || busy) return;
     if (!hasSeoCols || !hasSocialCol){ toast('Önce 001_seo_fields.sql ve 009_social_media.sql çalıştırılmalı.','error'); return; }
+    prepareTranslators();
     bulk.running = true; bulk.paused = false; bulk.note = ''; bulk.cooldown = 0;
     try { bulk.errors = JSON.parse(localStorage.getItem(BULK_ERR_KEY)) || {}; } catch(e){}
     byId('bulk-panel').hidden = false; bulkRender();
@@ -946,7 +984,7 @@
   }
   function bulkStart(){
     if (bulk.running) return;
-    if (window.confirm('Eksik ürünler Türkçe metinden çevrilip SEO ve sosyal medya içeriğiyle kaydedilecek. Dolu alanlar korunur. Her ürün ücretli bir yapay zekâ isteğidir. Başlansın mı?')) bulkRun(false);
+    if (window.confirm('Eksik ürünler Türkçe metinden çevrilip SEO ve sosyal medya içeriğiyle kaydedilecek. Dolu alanlar korunur. Çeviri Chrome ile ücretsiz yapılır. Başlansın mı?')) bulkRun(false);
   }
   function bulkBind(){
     byId('bulk-pause').addEventListener('click', function(){ if (bulk.running){ bulk.paused = true; bulkRender(); } else bulkRun(false); });
@@ -1294,26 +1332,16 @@
     var overwrite = full && window.confirm('Bazı alanlar dolu.\n\nTamam: yeni metinlerle değiştir\nİptal: dolu alanları koru, yalnızca boşları doldur\n\n(Mevcut sayfa adresleri her durumda korunur.)');
     var target = gallery[0], forId = editingId;
     var label = btn.textContent;
-    btn.disabled = true; btn.textContent = '⏳ Analiz ediliyor…'; btn.setAttribute('aria-busy','true');
-    status.style.color = ''; status.textContent = 'Fotoğraf inceleniyor, lütfen bekleyin…';
+    btn.disabled = true; btn.textContent = '⏳ Çevriliyor…'; btn.setAttribute('aria-busy','true');
+    status.style.color = ''; status.textContent = 'Çevriliyor… (ilk seferde dil paketi inebilir)';
     var sellerNotes = [els.pName_tr, els.pDesc_tr].filter(Boolean).join('\n').slice(0,1500);
     var otherNames = (products||[]).filter(function(p){ return p.id!==forId; }).map(function(p){ return p.name_tr||p.name||''; }).filter(Boolean).slice(0,200);
     var fail = function(msg){ status.style.color = '#b3261e'; status.textContent = 'Olmadı: ' + msg; toast('İçerik oluşturulamadı.','error'); };
-    aiImageData(target).then(function(body){
-      body.categories = categories.map(function(c){ return { id: String(c.id), name: c.name_tr || c.name || '' }; });
-      body.seller_notes = sellerNotes; body.other_names = otherNames;
-      return sb.functions.invoke('urun-analiz', { body: body });
-    }).then(function(res){
-      if (!res.error) return res.data;
-      var ctx = res.error.context;
-      if (ctx && ctx.status === 404) throw new Error('urun-analiz fonksiyonu henüz kurulmamış (KURULUM.md dosyasına bakın).');
-      if (res.error.name === 'FunctionsFetchError') throw new Error('urun-analiz fonksiyonuna ulaşılamadı. Supabase > Edge Functions altında yayınlandığını ve internet bağlantınızı kontrol edin.');
-      if (ctx && ctx.json) return ctx.json().then(function(j){ throw new Error(j.error || j.message || res.error.message); });
-      throw res.error;
-    }).then(function(data){
+    saveProductLangFromFields(prodLang);
+    freeContent(els.pName_tr, els.pDesc_tr, forId).then(function(data){
       /* Bu arada başka ürüne geçildiyse sonucu yazma */
       if (gallery[0] !== target || editingId !== forId){ status.textContent = 'Form değiştiği için sonuç uygulanmadı.'; return; }
-      if (!data || !LANGS.every(function(l){ return data[l] && data[l].name && data[l].desc; })) throw new Error('Servis eksik yanıt verdi. Tekrar deneyin.');
+      if (!data || !LANGS.every(function(l){ return data[l] && data[l].name; })) throw new Error('Servis eksik yanıt verdi. Tekrar deneyin.');
       saveProductLangFromFields(prodLang);
       var put = function(k, v){ if (!v || (!overwrite && filled(k))) return false; els[k] = v; return true; };
       LANGS.forEach(function(l){
