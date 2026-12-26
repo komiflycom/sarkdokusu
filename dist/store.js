@@ -899,6 +899,8 @@
     if (!ul||!side) return;
     ul.textContent=''; side.textContent='';
     var roots=rootsList();
+    /* Alt kategori yoksa boş sağ paneli gizle, listeyi düzenli iki sütun göster */
+    byId('cat-menu').classList.toggle('is-flat', !roots.some(function(c){ return childrenOf(c.id).length>0; }));
     if (!isMobile() && (!menuState.root || !findCat(menuState.root))) menuState.root = roots.length?roots[0].id:null;
     roots.forEach(function(c){
       var li=el('li','cm-root'+(c.id===menuState.root?' is-active':''));
