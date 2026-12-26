@@ -48,7 +48,7 @@ ${JSON.stringify(categories).slice(0, 4000)}`;
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: Deno.env.get('ANTHROPIC_MODEL') || 'claude-sonnet-5-6',
+        model: Deno.env.get('ANTHROPIC_MODEL') || 'claude-sonnet-4-5-20250929',
         max_tokens: 12000,
         output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
         messages: [{ role: 'user', content: [
@@ -62,6 +62,11 @@ ${JSON.stringify(categories).slice(0, 4000)}`;
     if (data.stop_reason !== 'end_turn') return reply({ error: 'Metin üretilemedi (' + data.stop_reason + '). Tekrar deneyin.' }, 502);
     const text = data.content.filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join('');
     const out = JSON.parse(text);
+    for (const l of ['tr','en','ar','de','fr']) {
+      if (!out[l] || typeof out[l].name !== 'string' || !out[l].name.trim() || typeof out[l].desc !== 'string' || !out[l].desc.trim()) {
+        return reply({ error: 'Yapay zekâ yanıtında ' + l + ' dili eksik veya boş. Tekrar deneyin.' }, 502);
+      }
+    }
     if (!categories.some((c: { id: string }) => c.id === out.category_id)) out.category_id = '';
     return reply(out);
   } catch (e) {
