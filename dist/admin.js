@@ -804,7 +804,7 @@
   }
   /* ===================== TOPLU ÇEVİRİ + SEO (urun-analiz, mode:'bulk') =====================
      Tamamlanma durumu ayrı tabloda değil, ürünün kendi verisinden okunur; yarıda kalırsa kaldığı yerden sürer. */
-  var BULK_WORKERS = 2, BULK_TRIES = 4, BULK_TIMEOUT = 140000, BULK_ERR_KEY = 'sark-bulk-errors';
+  var BULK_WORKERS = 1, BULK_TRIES = 4, BULK_TIMEOUT = 140000, BULK_ERR_KEY = 'sark-bulk-errors';
   var bulk = { running:false, paused:false, rows:[], errors:{}, active:{}, cooldown:0, note:'' };
   var bulkWait = 2000;
   function str(v){ return String(v||'').trim(); }
@@ -858,10 +858,28 @@
   }
   /* Tıklama anında çağrılır: dil paketinin indirilmesi kullanıcı tıklaması ister. */
   function prepareTranslators(){ LANGS.forEach(function(l){ if (l!=='tr') getTranslator(l).catch(function(){}); }); }
+  /* Çeviriler tek tek yapılır; hata veren çevirmen kapatılıp yeniden açılır. */
+  var trQueue = Promise.resolve();
+  function trLine(line, l){
+    var job = trQueue.then(async function(){
+      for (var n=1; ; n++){
+        var t = await getTranslator(l);
+        try { return await t.translate(line); }
+        catch(e){
+          try { t.destroy(); } catch(x){}
+          delete translators[l];
+          if (n>=3) throw bulkFail('Çeviri başarısız (tr→'+l+', '+line.length+' karakter): '+(e && e.name || '')+' '+(e && e.message || ''));
+          await bulkSleep(2000*n);
+        }
+      }
+    });
+    trQueue = job.catch(function(){});
+    return job;
+  }
   async function trText(text, l){
     if (!text || l==='tr') return text || '';
-    var t = await getTranslator(l), out = [], lines = String(text).split('\n');
-    for (var i=0;i<lines.length;i++) out.push(lines[i].trim() ? await t.translate(lines[i]) : '');
+    var out = [], lines = String(text).split('\n');
+    for (var i=0;i<lines.length;i++) out.push(lines[i].trim() ? await trLine(lines[i], l) : '');
     return out.join('\n');
   }
   var TAG_TYPES = [
