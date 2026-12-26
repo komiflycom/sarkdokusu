@@ -936,10 +936,16 @@
     bar.hidden = roots.length===0;
     var activeRoot = state.category!=='__all__' ? (pathOf(state.category)[0]||null) : null;
     roots.forEach(function(c){
-      var b=el('button','cat-root',getCatName(c)); b.type='button';
+      var b=el('button','cat-root'); b.type='button';
+      /* Kategoriden bir ürün görseli; görsel yoksa kategori simgesi */
+      var cover=coverProduct(c.id);
+      var thumb=el('span','cat-thumb');
+      thumb.appendChild(catIcon(c.name_tr || getCatName(c)));
+      if (cover){ thumb.textContent=''; fillImg(thumb, cover.image_url, ''); }
+      b.appendChild(thumb); b.appendChild(el('span','cat-label',getCatName(c)));
       if (activeRoot && activeRoot.id===c.id) b.setAttribute('aria-current','true');
-      b.addEventListener('mouseenter',function(){ if (!isMobile()) openMenu(c.id); });
-      b.addEventListener('focus',function(){ if (!isMobile()) openMenu(c.id); });
+      b.addEventListener('mouseenter',function(){ if (!isMobile() && childrenOf(c.id).length) openMenu(c.id); });
+      b.addEventListener('focus',function(){ if (!isMobile() && childrenOf(c.id).length) openMenu(c.id); });
       b.addEventListener('click',function(){ selectCategory(c.id); });
       box.appendChild(b);
     });
