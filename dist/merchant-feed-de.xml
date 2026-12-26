@@ -5,6 +5,65 @@
     <link>https://www.sarkdokusu.com/de/</link>
     <description>Şark Dokusu: eine ausgewählte Kollektion natürlicher, handgemachter Produkte nach traditionellen Methoden. Kein Konto nötig – einfach per WhatsApp bestellen.</description>
     <item>
+      <g:id>55</g:id>
+      <g:title>Handgestickter senfgelber rechteckiger Suzani-Kissenbezug mit Blumenmuster / Lendenkissenbezug</g:title>
+      <g:description>Rechteckig (in Form einer Taille) mit einem Blumenmotiv, das mit Fliesen rot, Petrolblau und olivgrün auf lebendem Senf-Gelb-Hintergrund bestickt ist. Es verleiht dem Wohnzimmer, dem Sessel und der Schlafzimmerdekoration eine warme und charaktervolle Note.</g:description>
+      <g:link>https://www.sarkdokusu.com/de/p/handgestickter-senfgelber-rechteckiger-suzani-kissenbezug-mi-55/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d346ebdd-7011-4577-9328-e0525f9e3853.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d5f01a55-8e47-451c-b69b-c220e20ab192.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>DE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>AT</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CH</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Kissen- und Dekokissenbezüge aus reiner Seide</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Senfgelb</g:color>
+      <g:size>Einheitsgröße</g:size>
+    </item>
+    <item>
       <g:id>54</g:id>
       <g:title>Handgestickter Suzani-Kissenbezug mit Granatapfelmuster / Zierkissenbezug</g:title>
       <g:description>Handgestickter Kissenbezug mit traditionellem Granatapfelmotiv, gestickt mit roten, blauen, senfgelben und grünen Fäden auf cremefarbenem Grund. Es verleiht Wohnzimmern, Sesseln oder Projekten im Boho-/Ethno-Stil eine warme Note mit Charakter.</g:description>
@@ -127,7 +186,7 @@
       <g:id>51</g:id>
       <g:title>Handgewebter schwarz-weißer Läufer mit geometrischem Muster / gewebte Stoffbahn</g:title>
       <g:description>Handgewebter Textilläufer mit natürlicher Fadenstruktur und schwarz-weißen geometrischen Blatt- und Rautenmotiven (Klima-/Ikat-inspiriert). Geeignet für Tischdecken, Konsolentische oder dekorative Wand-/Möbelverkleidungsprojekte.</g:description>
-      <g:link>https://www.sarkdokusu.com/de/p/handgewebter-schwarz-wei-er-laufer-mit-geometrischem-muster--51/</g:link>
+      <g:link>https://www.sarkdokusu.com/de/p/handgewebter-schwarz-wei-er-laufer-mit-geometrischem-muster-51/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d65bc914-2943-4df5-83d6-19ee4f4ad315.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/359cb28b-fd75-4fa1-9bae-3d6c0fd8f2b7.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>

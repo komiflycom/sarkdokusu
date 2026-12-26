@@ -5,10 +5,85 @@
     <link>https://www.sarkdokusu.com/fr/</link>
     <description>Şark Dokusu : une collection choisie de produits naturels faits main selon des méthodes traditionnelles. Sans compte, commandez facilement par WhatsApp.</description>
     <item>
+      <g:id>55</g:id>
+      <g:title>Housse de coussin suzani rectangulaire / housse de coussin lombaire à motif floral jaune moutarde brodé à la main</g:title>
+      <g:description>Rectangulaire (en forme de coussin) avec un motif de fleur brodé de fils de tuile rouge, bleu pétrole et vert olive sur fond jaune moutarde. Il ajoute une touche chaleureuse et de caractère à la décoration du salon, du fauteuil et de la chambre.</g:description>
+      <g:link>https://www.sarkdokusu.com/fr/p/housse-de-coussin-suzani-rectangulaire-housse-de-coussin-lom-55/</g:link>
+      <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d346ebdd-7011-4577-9328-e0525f9e3853.jpg</g:image_link>
+      <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d5f01a55-8e47-451c-b69b-c220e20ab192.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>20.00 USD</g:price>
+      <g:shipping>
+        <g:country>FR</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>BE</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>LU</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CI</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>SN</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CM</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>MG</g:country>
+        <g:price>30.00 USD</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>5</g:min_transit_time>
+        <g:max_transit_time>15</g:max_transit_time>
+      </g:shipping>
+      <g:condition>new</g:condition>
+      <g:brand>Şark Dokusu</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Housses de coussins et d’oreillers en soie pure</g:product_type>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Outerwear &gt; Coats &amp; Jackets</g:google_product_category>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Jaune moutarde</g:color>
+      <g:size>Taille unique</g:size>
+    </item>
+    <item>
       <g:id>54</g:id>
       <g:title>Housse de coussin suzani à motif de grenade brodé à la main / Housse de coussin décoratif</g:title>
       <g:description>Housse de coussin brodée à la main avec un motif traditionnel de grenade, réalisée avec des fils rouges, bleus, moutarde et verts sur un fond crème. Elle apporte une touche chaleureuse et de caractère aux projets de décoration de salon, de fauteuil ou de style bohème/ethnique.</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/housse-de-coussin-suzani-a-motif-de-grenade-brode-a-la-main--54/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/housse-de-coussin-suzani-a-motif-de-grenade-brode-a-la-main-54/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/dba6fa8e-3317-4f74-a041-fa01b7f421cf.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/40ad2a98-95ee-422a-b704-c710b77123ef.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -83,7 +158,7 @@
       <g:id>52</g:id>
       <g:title>Tapis de couloir tissé à la main à motif ikat bordeaux, bleu et gris, à texture velours / Panneau textile décoratif</g:title>
       <g:description>Chemin de table décoratif en textile, alliant des tons bordeaux et bleu-gris patiné, avec une texture de fil veloutée et des motifs ikat/médaillons symétriques. Il apporte une touche de caractère aux consoles, aux tables à manger ou aux projets d'ameublement/de décoration d'intérieur sur mesure.</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/tapis-de-couloir-tisse-a-la-main-a-motif-ikat-bordeaux-bleu--52/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/tapis-de-couloir-tisse-a-la-main-a-motif-ikat-bordeaux-bleu-52/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/3ac458aa-6ac8-4ba7-8284-39bcaebdcc2d.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/787d699e-a619-43c2-9445-c13ab5a84cd7.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -386,7 +461,7 @@
       <g:id>42</g:id>
       <g:title>Veste unisexe en velours de chameau brodé ethnique - Veste en velours Boho à motifs Suzani fabriquée à la main</g:title>
       <g:description>Touche traditionnelle, style moderne : veste unisexe en velours camel avec broderie ethnique Descriptif : Combinant les couleurs vibrantes des motifs suzani traditionnels avec un style urbain moderne, cette veste en velours brodée ethnique est candidate pour devenir la pièce la plus unique et intemporelle de votre garde-robe. Les détails multicolores de broderie à la main soigneusement brodés sur un tissu de velours couleur camel doux au toucher et de haute qualité ajoutent une atmosphère artistique et bohème à chaque combinaison. Conçue comme une coupe régulière unisexe pour hommes et femmes, cette veste courte en velours est le sauveur des transitions saisonnières et des soirées fraîches avec sa longueur idéale au niveau des hanches et sa forme de col montant. Points forts : Tissu Bullet : Velours doux de qualité supérieure (ton Camel/Tan) Motif Bullet : Suzani traditionnel, broderie florale et ethnique (tons rose, turquoise, vert et jaune doré) Bullet Cut : coupe décontractée unisexe, col montant et coupe décontractée/ouverte sur le devant Longueur de balle : longueur de hanches, coupe de veste courte moderne Détail Bullet : bordure finement brodée le long de la patte de boutonn</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/veste-unisexe-en-velours-de-chameau-brode-ethnique-veste-en--42/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/veste-unisexe-en-velours-de-chameau-brode-ethnique-veste-en-42/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/3ba69a47-046b-4514-88b8-60c8dfd7e846.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/6ff36c66-5629-48e5-ae96-2295e1f38e49.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -462,7 +537,7 @@
       <g:id>41</g:id>
       <g:title>Veste en velours unisexe à broderies ethniques - Veste bohème à col montant, motif suzani vintage, broderies turquoise,</g:title>
       <g:description>Veste en Velours Brodé Suzani Unisexe – Veste Bohème Ethnique Turquoise &amp; Cannelle La veste unisexe Suzani en velours brodé, très présente dans les garde-robes des hommes et des femmes, se distingue par sa texture de velours turquoise-émeraude profonde et ses broderies florales Suzani contrastées cannelle-cuivre. Il offre une élégance sans effort des combinaisons quotidiennes aux événements spéciaux, grâce à sa coupe à col montant (col dominant), ses bordures sur le devant et ses détails de broderie intenses sur les extrémités des manches. Points forts : • Utilisation/genre : unisexe (femmes/hommes), coupe décontractée (coupe régulière) • Conception : forme de veste bohème avec des motifs floraux traditionnels Suzani et ethniques, adaptée à une utilisation ouverte ou superposée. • Tissu et texture : broderie cannelle-cuivre en relief sur un fond de velours doux • Suggestion de combinaison : Compatible avec un t-shirt basique blanc/écru, un jean uni ou un pantalon en toile, une culotte et des bottes en lin. Détails techniques : • Tissu : Velours / Brodé Suzani • Couleur : Broderie Cannelle-Cuivre sur fond Turquoise / Vert Émeraude • Col/manches : col montant (col dominant)/manches l</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/veste-en-velours-unisexe-a-broderies-ethniques-veste-boheme--41/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/veste-en-velours-unisexe-a-broderies-ethniques-veste-boheme-41/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/e65a609a-7209-4070-83e1-46a16ef5936e.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4aeb19e2-91c7-4605-88a6-f45cc123ba81.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -614,7 +689,7 @@
       <g:id>39</g:id>
       <g:title>Veste en velours unisexe à broderie ethnique - Veste bohème à col montant, motif suzani vintage, broderie cannelle, cuiv</g:title>
       <g:description>Veste en velours unisexe brodée Suzani – Veste bohème ethnique cannelle-cuivre et bleu glacier La veste en velours unisexe brodée Suzani, qui affirme sa présence dans les garde-robes des femmes comme des hommes, se distingue par sa texture en velours cannelle-cuivré chaleureux et ses broderies florales bleu glacier contrastantes. Grâce à sa coupe à col montant (col officier) et aux riches détails de broderie sur les bordures des manches avant, elle offre une élégance naturelle, des tenues de tous les jours aux occasions spéciales.Caractéristiques principales : • Utilisation / Genre : Unisexe (Femme / Homme), coupe classique (regular-fit) • Design : Forme de veste bohème avec des motifs suzani traditionnels et des motifs floraux ethniques, adaptée à un port ouvert ou superposé • Tissu et texture : broderies en relief bleu glacier sur un fond en velours à la texture douce • Suggestion de tenue : se marie bien avec un t-shirt basique blanc/écru, un jean uni ou un pantalon en toile, des bas en lin et des bottines Détails techniques :• Tissu : Velours / Broderie Suzani • Couleur : Broderie bleu glacier sur fond cannelle-cuivre • Col / Manches : Col montant (col officier) / Manches longu</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/veste-en-velours-unisexe-a-broderie-ethnique-veste-boheme-a--39/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/veste-en-velours-unisexe-a-broderie-ethnique-veste-boheme-a-39/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/d1c8e560-16ad-408f-9c6a-d7a7e1ed4d18.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/8a61f059-054c-49c4-8615-79ec9716945c.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -766,7 +841,7 @@
       <g:id>37</g:id>
       <g:title>Veste en velours brodée ethnique pour femmes - Vintage Suzani à motifs col montant rose rouge broderie détaillée veste c</g:title>
       <g:description>Veste femme brodée traditionnelle Suzani – Veste bohème ethnique rose et rouge La veste traditionnelle brodée Suzani pour femme, qui ajoutera une touche authentique et originale à votre style, est candidate pour devenir la pièce la plus spéciale de votre garde-robe avec sa brise artisanale magistrale ! Avec sa broderie rouge vif et son ton rose romantique, il offre une élégance sans effort pour vos combinaisons quotidiennes et pour les occasions spéciales. Caractéristiques du produit en vedette : • Design &amp; Style : Coupe bohème, col montant (col mandarin) enrichi de motifs floraux traditionnels Suzani et ethniques. • Texture et tissu : broderie dense en relief sur un tissu tissé doux, léger et confortable. • Coupe : Coupe décontractée, silhouette vintage moderne qui s'adapte facilement à toutes les morphologies. • Détails : Protection contre le vent et allure stylée avec son col montant et ses bandes brodées sur le devant. Vêtements doublés/confortables. • Suggestion de combinaison : Il s'accorde parfaitement avec un jean, un t-shirt basique blanc uni, une jupe en lin ou des bottes. Détails techniques : • Type de tissu : coton tissé/brodé Suzani. • Couleur : broderie rouge vif sur</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/veste-en-velours-brodee-ethnique-pour-femmes-vintage-suzani--37/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/veste-en-velours-brodee-ethnique-pour-femmes-vintage-suzani-37/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/ac8071ee-e1ed-4b9c-a696-ee54b48d8330.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/8035eede-6236-417c-8295-e9f1d20be97d.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -1298,7 +1373,7 @@
       <g:id>30</g:id>
       <g:title>Veste Femme Velours Gris Foncé Brodé Fuchsia – Manteau Bohème Col Ethnique</g:title>
       <g:description>La veste en velours brodé fuchsia sur l'image que vous avez envoyée anime à elle seule les combinaisons simples avec sa forme col montant, ses motifs denses le long de la bordure avant et ses motifs botaniques sur les manches. Grâce à sa surface en velours à la texture douce et légèrement moirée, il s'adapte aussi bien au style urbain quotidien qu'aux vêtements superposés pour les grandes occasions par temps frais. Conception et fabrication : broderie dense de fleurs fuchsia, de feuilles et de plis sur le devant, le col, l'ourlet et les manches. Texture du tissu : surface extérieure en velours légèrement vieilli/moiré avec un toucher ferme et doux. Suggestion de combinaison : Un body basique noir ou anthracite, un tricot ou un chemisier avec un pantalon en tissu, une jupe ou un jean foncé offrent un look équilibré. Domaine d'utilisation : Vêtements d'extérieur idéaux pour les collections de boutique, les garde-robes bohèmes/ethniques et les alternatives de cadeaux originales par temps saisonnier et frais.</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/veste-femme-velours-gris-fonce-brode-fuchsia-manteau-boheme--30/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/veste-femme-velours-gris-fonce-brode-fuchsia-manteau-boheme-30/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/5320c96e-65e2-451c-b241-c5db19a82b93.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4d2c8493-1b11-40fc-87a9-8ca1ff0a5995.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
@@ -1755,7 +1830,7 @@
       <g:id>24</g:id>
       <g:title>Caftan en velours Ikat jaune moutarde | Vêtements d'extérieur longs à motifs ethniques</g:title>
       <g:description>Se démarquant avec des motifs ikat dans les tons jaune moutarde, gris anthracite, noir et bordeaux, ce long caftan en velours offre un look affirmé et intemporel. Grâce à sa coupe fluide, il crée un style une pièce fort ; Il a un large éventail d'utilisations, des événements spéciaux aux combinaisons urbaines. Coupe et forme : silhouette caftan longue, ouverte sur le devant et confortable Tissu et motif : motifs ikat vifs sur texture velours (la couleur et la structure du motif sont préservées). Suggestion de combinaison : Il peut être équilibré avec des sous-vêtements unis dans des tons noirs ou crème, un pantalon droit et des bijoux minimalistes.</g:description>
-      <g:link>https://www.sarkdokusu.com/fr/p/caftan-en-velours-ikat-jaune-moutarde-vetements-d-exterieur--24/</g:link>
+      <g:link>https://www.sarkdokusu.com/fr/p/caftan-en-velours-ikat-jaune-moutarde-vetements-d-exterieur-24/</g:link>
       <g:image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/9d8a5e30-d221-498f-be4c-cba7a43bffc7.jpg</g:image_link>
       <g:additional_image_link>https://fwfhlxjvfvmzgwdnfmbc.supabase.co/storage/v1/object/public/product-images/products/4e41ea63-2f41-4af2-b8f2-da2608f19461.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
