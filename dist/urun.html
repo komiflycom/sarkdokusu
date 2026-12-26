@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ürün | Şark Dokusu</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=fix5">
+<link rel="stylesheet" href="/storefront.css?v=hero2">
+<link rel="stylesheet" href="/heritage.css?v=9">
+<link rel="stylesheet" href="/pro.css?v=1">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" id="brand" href="/"><span class="brand-mark" aria-hidden="true"><img src="/logo.png" alt="" width="68" height="68"></span><span class="brand-text"><span class="brand-name">Şark Dokusu</span></span></a>
+  <nav class="site-nav" style="margin-inline-start:auto"><a class="btn" id="nav-home" href="/" style="text-decoration:none;padding:10px 16px">Ana sayfa</a></nav>
+</div></header>
+<main class="product-page"><div class="wrap">
+  <a class="pp-back" id="back" href="/">← Ana sayfaya dön</a>
+  <nav class="breadcrumb" id="crumb" aria-label="breadcrumb"></nav>
+  <div id="m" role="status">Yükleniyor…</div>
+  <section class="pp-related" id="related" hidden></section>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid"><div class="footer-brand"><span class="brand-name">Şark Dokusu</span></div></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Şark Dokusu</span></div>
+</div></footer>
+<script src="/config.js"></script>
+<script src="/ortak.js"></script>
+<script>
+(function () {
+  var T = {
+    tr: ['Ana sayfa', 'Ana sayfaya dön', 'Koleksiyon', 'Ürün kodu', 'WhatsApp ile sipariş ver', "WhatsApp'tan fiyat sor", 'Sepete ekle', 'Fiyat için WhatsApp’tan yazın', 'Stokta var', 'Tükendi', 'Benzer ürünler', 'Ürün bulunamadı.', 'Ürün yüklenemedi, sayfayı yenileyin.'],
+    en: ['Home', 'Back to home', 'Collection', 'Product code', 'Order via WhatsApp', 'Ask price on WhatsApp', 'Add to cart', 'Message us for the price', 'In stock', 'Sold out', 'Similar products', 'Product not found.', 'Could not load the product. Please refresh.'],
+    ar: ['الرئيسية', 'العودة إلى الرئيسية', 'المجموعة', 'رمز المنتج', 'اطلب عبر واتساب', 'اسأل عن السعر عبر واتساب', 'أضف إلى السلة', 'راسلنا لمعرفة السعر', 'متوفر', 'نفدت الكمية', 'منتجات مشابهة', 'المنتج غير موجود.', 'تعذر تحميل المنتج. حدّث الصفحة.'],
+    de: ['Startseite', 'Zur Startseite', 'Kollektion', 'Artikelnummer', 'Per WhatsApp bestellen', 'Preis per WhatsApp anfragen', 'In den Warenkorb', 'Preis auf Anfrage', 'Auf Lager', 'Ausverkauft', 'Ähnliche Produkte', 'Produkt nicht gefunden.', 'Produkt konnte nicht geladen werden.'],
+    fr: ['Accueil', "Retour à l'accueil", 'Collection', 'Référence', 'Commander via WhatsApp', 'Demander le prix sur WhatsApp', 'Ajouter au panier', 'Prix sur demande', 'En stock', 'Épuisé', 'Produits similaires', 'Produit introuvable.', 'Impossible de charger le produit.']
+  };
+  var q = new URLSearchParams(location.search), id = q.get('id'), l = T[q.get('lang')] ? q.get('lang') : 'tr', t = T[l];
+  var home = l === 'tr' ? '/' : '/' + l + '/';
+  var $ = function (i) { return document.getElementById(i); };
+  document.documentElement.lang = l;
+  if (l === 'ar') { document.documentElement.dir = 'rtl'; document.body.classList.add('is-rtl'); }
+  $('brand').href = $('nav-home').href = $('back').href = home;
+  $('nav-home').textContent = t[0];
+  $('back').textContent = (l === 'ar' ? '→ ' : '← ') + t[1];
+  $('year').textContent = new Date().getFullYear();
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(href, text, cls) { var a = el('a', cls, text); a.href = href; return a; }
+  function name(p) { return p['name_' + l] || p.name_tr || p.name || ''; }
+  function rateOf(s) { return l === 'tr' ? Number(window.SARK_TRY_RATE || (s.shipping_config || {}).try_rate) || 0 : 0; }
+  var settings = fetch(SARK_CONFIG.supabaseUrl + '/rest/v1/site_settings?id=eq.1&select=*', { headers: { apikey: SARK_CONFIG.supabaseKey } })
+    .then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { return a[0] || {}; }, function () { return {}; });
+
+  Promise.all([sarkVeri(), settings]).then(function (res) {
+    var list = res[0][0], cats = res[0][1], s = res[1], m = $('m');
+    var p = list.filter(function (x) { return String(x.id) === id; })[0];
+    m.textContent = '';
+    if (!p) { m.textContent = t[11]; return; }
+    var ad = name(p), imgs = sarkResimler(p), desc = p['desc_' + l] || p.desc_tr || p.description || '';
+    document.title = (p['seo_title_' + l] || ad + ' | Şark Dokusu');
+    document.querySelector('meta[name=description]').content = p['seo_description_' + l] || desc.slice(0, 155);
+    if (s.logo_url) document.querySelector('#brand img').src = SARK_CONFIG.logo || '/logo.png';
+
+    var cat = cats.filter(function (c) { return c.id === p.category_id; })[0];
+    var cr = $('crumb');
+    cr.appendChild(link(home, t[0])); cr.appendChild(document.createTextNode(' › '));
+    cr.appendChild(link(home + '#koleksiyon', t[2])); cr.appendChild(document.createTextNode(' › '));
+    if (cat) cr.appendChild(document.createTextNode((cat['name_' + l] || cat.name_tr || cat.name) + ' › '));
+    cr.appendChild(el('span', '', ad));
+
+    var grid = el('article', 'pp-grid'), gal = el('div', 'pp-gallery'), info = el('div', 'pp-info');
+    if (imgs.length) {
+      var main = el('img', 'pp-img'); main.src = imgs[0]; main.alt = p['image_alt_' + l] || ad; gal.appendChild(main);
+      if (imgs.length > 1) {
+        var strip = el('div', 'pp-thumbs');
+        imgs.forEach(function (src, i) {
+          var b = el('button', 'pp-thumb'), im = el('img'); b.type = 'button'; b.setAttribute('aria-current', String(i === 0));
+          b.setAttribute('aria-label', ad + ' ' + (i + 1) + '/' + imgs.length); im.src = src; im.alt = ''; b.appendChild(im); strip.appendChild(b);
+        });
+        gal.appendChild(strip);
+      }
+    }
+    info.appendChild(el('h1', '', ad));
+    info.appendChild(el('p', 'pp-code', t[3] + ': ' + sarkKod(p.id)));
+    var hidden = p.show_price === false || !(Number(p.price) > 0), rate = rateOf(s);
+    var money = new Intl.NumberFormat(rate ? 'tr-TR' : 'en-US', { style: 'currency', currency: rate ? 'TRY' : 'USD' });
+    var price = hidden ? '' : money.format(Number(p.price) * (rate || 1));
+    info.appendChild(el('p', 'pp-price' + (hidden ? ' price-ask' : ''), hidden ? t[7] : price));
+    var hasStock = p.stock !== null && p.stock !== undefined && p.stock !== '', out = hasStock && Number(p.stock) <= 0;
+    if (hasStock) info.appendChild(el('p', 'pp-stock', out ? t[9] : t[8]));
+    var act = el('div', 'pp-actions');
+    var number = String(s.whatsapp || SARK_CONFIG.whatsappNumber).replace(/\D/g, '');
+    var wa = link('https://wa.me/' + number + '?text=' + encodeURIComponent(ad + '\n' + t[3] + ': ' + sarkKod(p.id) + (price ? '\n' + price : '')), hidden ? t[5] : t[4], 'btn btn-wa');
+    wa.target = '_blank'; wa.rel = 'noopener';
+    act.appendChild(wa);
+    if (!out) { var add = el('button', 'btn', t[6]); add.type = 'button'; add.setAttribute('data-sepet', p.id); act.appendChild(add); }
+    act.appendChild(link(home, t[1], 'btn btn-outline'));
+    info.appendChild(act);
+    if (desc) info.appendChild(el('p', 'pp-desc', desc));
+    grid.appendChild(gal); grid.appendChild(info); m.appendChild(grid);
+    m.removeAttribute('role');
+
+    var rel = list.filter(function (x) { return x.id !== p.id && x.category_id === p.category_id; }).slice(0, 4);
+    if (!rel.length) return;
+    var box = $('related'); box.hidden = false; box.appendChild(el('h2', '', t[10]));
+    var ul = el('ul');
+    rel.forEach(function (x) {
+      var li = el('li'), a = link('/urun.html?id=' + encodeURIComponent(x.id) + '&lang=' + l), first = sarkResimler(x)[0];
+      if (first) { var im = el('img'); im.src = first; im.alt = ''; im.loading = 'lazy'; a.appendChild(im); }
+      a.appendChild(el('span', '', name(x))); li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }).catch(function () { $('m').textContent = t[12]; });
+})();
+</script>
+<script src="/sepet.js?v=2"></script>
+<script src="/site-footer.js?v=1"></script>
+</body>
+</html>
