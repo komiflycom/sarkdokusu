@@ -28,7 +28,9 @@ const vm = require('vm');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
-const SITE = (process.env.SITE_URL || 'https://www.sarkdokusu.com').replace(/\/+$/, '');
+let SITE = (process.env.SITE_URL || 'https://www.sarkdokusu.com').replace(/\/+$/, '');
+let BING_TOKEN = '';
+let CUSTOM_ROBOTS = '';
 const LANGS = ['tr', 'en', 'ar', 'de', 'fr'];
 const LOCALE = { tr: 'tr_TR', en: 'en_US', ar: 'ar_AR', de: 'de_DE', fr: 'fr_FR' };
 const LANG_NAME = { tr: 'Türkçe', en: 'English', ar: 'العربية', de: 'Deutsch', fr: 'Français' };
@@ -38,25 +40,10 @@ const SCHEMA_LANG = { tr: 'Turkish', en: 'English', ar: 'Arabic', de: 'German', 
    - HTML etiketi: kodu (yalnızca content="..." içindeki kısmı) gsc-token.txt dosyasına yazın
    - HTML dosyası: Google'ın verdiği google*.html dosyasını bu klasöre koyun, dist/ köküne kopyalanır */
 let GSC_TOKEN = process.env.GSC_TOKEN || '';
+let GOOGLE_ANALYTICS_ID = '';
+let GOOGLE_TAG_MANAGER_ID = '';
 try { if (!GSC_TOKEN) GSC_TOKEN = fs.readFileSync(path.join(__dirname, 'gsc-token.txt'), 'utf8').trim(); } catch (e) { /* dosya yok */ }
 GSC_TOKEN = GSC_TOKEN.replace(/^google-site-verification=/, '').replace(/[^A-Za-z0-9_\-]/g, '');
-
-/* Doğrulama meta etiketleri: panel (site_settings.seo_verification) + gsc-token.txt + index.html. */
-const VERIFY_NAMES = { google: 'google-site-verification', bing: 'msvalidate.01', yandex: 'yandex-verification', pinterest: 'p:domain_verify', facebook: 'facebook-domain-verification' };
-let VERIFY_TAGS = [];
-function buildVerifyTags(panel, template) {
-  const tags = [];
-  const add = (name, raw) => {
-    const code = String(raw || '').trim();
-    if (!/^[A-Za-z0-9_\-]{8,128}$/.test(code)) return;
-    const tag = '<meta name="' + name + '" content="' + code + '">';
-    if (tags.indexOf(tag) === -1) tags.push(tag);
-  };
-  Object.keys(VERIFY_NAMES).forEach((k) => add(VERIFY_NAMES[k], (panel || {})[k]));
-  add(VERIFY_NAMES.google, GSC_TOKEN);
-  (template.match(/<meta name="google-site-verification"[^>]*>/g) || []).forEach((m) => add(VERIFY_NAMES.google, (m.match(/content="([^"]*)"/) || [])[1]));
-  return tags;
-}
 
 const META_DESC = {
   tr: 'Şark Dokusu: özenle seçilmiş doğal ürünler, el emeği dokunuşlar ve sade bir koleksiyon. Üyelik gerekmez, WhatsApp üzerinden kolay sipariş.',
@@ -263,7 +250,10 @@ function headBlock(o) {
     o.keywords ? '<meta name="keywords" content="' + esc(o.keywords) + '">' : '',
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     '<meta name="theme-color" content="#f5efe6">',
-    VERIFY_TAGS.join('\n  '),
+    GSC_TOKEN ? '<meta name="google-site-verification" content="' + esc(GSC_TOKEN) + '">' : '',
+    BING_TOKEN ? '<meta name="msvalidate.01" content="' + esc(BING_TOKEN) + '">' : '',
+    GOOGLE_ANALYTICS_ID ? '<script async src="https://www.googletagmanager.com/gtag/js?id='+esc(GOOGLE_ANALYTICS_ID)+'"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\'js\',new Date());gtag(\'config\',\''+esc(GOOGLE_ANALYTICS_ID)+'\');</script>' : '',
+    GOOGLE_TAG_MANAGER_ID ? '<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\';j.async=true;j.src=\'https://www.googletagmanager.com/gtm.js?id=\'+i+dl;f.parentNode.insertBefore(j,f);})(window,document,\'script\',\'dataLayer\',\''+esc(GOOGLE_TAG_MANAGER_ID)+'\');</script>' : '',
     '<link rel="canonical" href="' + esc(o.canonical) + '">',
     hreflangLinks(o.alt),
     '<meta property="og:type" content="' + (o.ogType || 'website') + '">',
@@ -419,6 +409,15 @@ function socials(settings) {
   const DICT = loadDict();
   const data = await loadData(cfg);
   const settings = data.settings || {};
+  const configuredGsc=String(settings.google_site_verification||'').trim().replace(/^google-site-verification=/i,'').replace(/[^A-Za-z0-9_\-]/g,'');
+  if(configuredGsc) GSC_TOKEN=configuredGsc;
+  GOOGLE_ANALYTICS_ID=String(settings.google_analytics_id||'').trim();
+  GOOGLE_TAG_MANAGER_ID=String(settings.google_tag_manager_id||'').trim().replace(/[^A-Za-z0-9-]/g,'');
+  GOOGLE_ANALYTICS_ID=GOOGLE_ANALYTICS_ID.replace(/[^A-Za-z0-9-]/g,'');
+  BING_TOKEN=String(settings.bing_site_verification||'').trim().replace(/^<meta[^>]+content=[\"']([^\"']+)[\"'][^>]*>$/i,'$1').replace(/[^A-Za-z0-9_-]/g,'');
+  CUSTOM_ROBOTS=String(settings.robots_txt||'').trim();
+  const canonicalBase=String(settings.canonical_base_url||'').trim();
+  if(canonicalBase){try{const u=new URL(canonicalBase);if(u.protocol==='https:'||u.protocol==='http:') SITE=u.origin.replace(/\/+$/,'');}catch(e){console.warn('canonical_base_url geçersiz; SITE_URL kullanılacak.');}}
   const productsAll = (data.products || []).filter((p) => p && p.id != null);
   let catList = (data.categories || []).filter((c) => c && c.id != null && c.active !== false);
   if (!catList.length) { /* categories tablosu boşsa ürünlerin düz metin kategorilerinden türet (vitrin ile aynı davranış) */
@@ -440,10 +439,7 @@ function socials(settings) {
 
   ['CNAME', '.nojekyll'].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); });
   fs.readdirSync(ROOT).filter((f) => /^google[0-9a-f]+\.html$/i.test(f)).forEach((f) => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
-  const rawTemplate = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  VERIFY_TAGS = buildVerifyTags(settings.seo_verification, rawTemplate);
-  /* Şablondaki etiketler kaldırılır; headBlock tek kez ve tekrarsız ekler. */
-  const template = rawTemplate.replace(/[ \t]*<meta name="google-site-verification"[^>]*>\r?\n?/g, '');
+  const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const headerHtml = (template.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
   const footerHtml = (template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/) || [''])[0];
   const logo = url('/logo.png');
@@ -927,7 +923,7 @@ function socials(settings) {
   console.log('  Merchant feed: ' + SITE + '/merchant-feed.xml · ürün sayısı ' + JSON.stringify(feedCounts) + (feedSkipped.length ? ' · atlanan: ' + feedSkipped.join('; ') : ''));
 
   write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + sitemap.join('\n') + '\n</urlset>\n');
-  write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+  write('robots.txt', (CUSTOM_ROBOTS ? CUSTOM_ROBOTS.replace(/\s+$/,'')+'\n\n' : 'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin.js\n\n') + 'Sitemap: ' + SITE + '/sitemap.xml\n');
 
 
   /* Tarayıcı da derlemedeki kurun aynısını kullansın (sayfa ve XML fiyatı eşleşmeli) */

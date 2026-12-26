@@ -171,46 +171,6 @@
                 <textarea class="textarea" id="p-desc-fr" maxlength="4900" placeholder="Description en français…"></textarea>
               </div>
 
-              <div class="seo-box" id="social-box">
-                <h3 class="seo-box-title">Sosyal Medya</h3>
-                <p class="hint" id="social-warn" hidden style="color:#b3261e">Kayıt için önce 009_social_media.sql dosyasını Supabase SQL Editor'de çalıştırın.</p>
-                <button class="btn btn-outline btn-sm" id="p-social-ai" type="button">✨ Sosyal medya içeriği oluştur</button>
-                <span class="hint" id="p-social-status" role="status"></span>
-                <textarea class="textarea" id="p-social-all" readonly rows="18" aria-label="Instagram metni" style="unicode-bidi:plaintext"></textarea>
-                <p style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
-                  <button class="btn btn-sm" type="button" data-scopy="all">📋 Tümünü kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="tr">TR kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="en">EN kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="ar">AR kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="de">DE kopyala</button> <button class="btn btn-outline btn-sm" type="button" data-scopy="fr">FR kopyala</button> 
-                  <button class="btn btn-outline btn-sm" type="button" id="p-social-photo">📷 Fotoğrafı indir</button>
-                </p>
-                <p class="hint">Instagram bir gönderide en fazla 5 hashtag kabul eder; paylaşırken tek bir dilin düğmesini kullanın.</p>
-                <details><summary>Etiketleri düzenle</summary>
-                <div class="field" lang="tr" dir="ltr">
-                  <label for="p-sname-tr">Türkçe</label>
-                  <input class="input" id="p-sname-tr" type="text" maxlength="120" placeholder="Sosyal medya adı">
-                  <input class="input" id="p-stags-tr" type="text" maxlength="300" aria-label="Türkçe #" placeholder="5 hashtag" style="margin-top:6px">
-                </div>
-                <div class="field" lang="en" dir="ltr">
-                  <label for="p-sname-en">English</label>
-                  <input class="input" id="p-sname-en" type="text" maxlength="120" placeholder="Social media name">
-                  <input class="input" id="p-stags-en" type="text" maxlength="300" aria-label="English #" placeholder="5 hashtags" style="margin-top:6px">
-                </div>
-                <div class="field" lang="ar" dir="rtl">
-                  <label for="p-sname-ar">العربية</label>
-                  <input class="input" id="p-sname-ar" type="text" maxlength="120" placeholder="الاسم على وسائل التواصل">
-                  <input class="input" id="p-stags-ar" type="text" maxlength="300" aria-label="العربية #" placeholder="5 وسوم" style="margin-top:6px">
-                </div>
-                <div class="field" lang="de" dir="ltr">
-                  <label for="p-sname-de">Deutsch</label>
-                  <input class="input" id="p-sname-de" type="text" maxlength="120" placeholder="Name für Social Media">
-                  <input class="input" id="p-stags-de" type="text" maxlength="300" aria-label="Deutsch #" placeholder="5 Hashtags" style="margin-top:6px">
-                </div>
-                <div class="field" lang="fr" dir="ltr">
-                  <label for="p-sname-fr">Français</label>
-                  <input class="input" id="p-sname-fr" type="text" maxlength="120" placeholder="Nom pour les réseaux sociaux">
-                  <input class="input" id="p-stags-fr" type="text" maxlength="300" aria-label="Français #" placeholder="5 hashtags" style="margin-top:6px">
-                </div>
-              </details>
-              </div>
-
               <div class="seo-box" id="seo-box">
                 <h3 class="seo-box-title">SEO <span class="hint" style="font-weight:400">(seçili dil sekmesine göre gösterilir)</span></h3>
                 <div class="translate-row">
@@ -343,6 +303,17 @@
               </div>
               </div>
 
+              <section class="seo-box" id="social-content-box" style="margin-top:16px">
+                <h3 class="seo-box-title">Sosyal Medya İçerikleri</h3>
+                <p class="hint">Her dil için paylaşım başlığı ve ürüne özel 5 hashtag. Kaydedildiğinde ürünle birlikte saklanır.</p>
+                <div class="social-lang" id="social-lang-tr"><div class="field"><label for="p-social-title-tr">Paylaşım başlığı · TR</label><input class="input" id="p-social-title-tr" maxlength="160" placeholder="Sosyal medya ürün başlığı"></div><div class="field"><label for="p-social-tags-tr">5 hashtag · TR</label><textarea class="textarea" id="p-social-tags-tr" rows="2" placeholder="#Suzani #İpekDokuma ..."></textarea></div></div>
+                <div class="social-lang" id="social-lang-en" hidden><div class="field"><label for="p-social-title-en">Post title · EN</label><input class="input" id="p-social-title-en" maxlength="160"></div><div class="field"><label for="p-social-tags-en">5 hashtags · EN</label><textarea class="textarea" id="p-social-tags-en" rows="2"></textarea></div></div>
+                <div class="social-lang" id="social-lang-ar" hidden><div class="field"><label for="p-social-title-ar">عنوان المنشور · AR</label><input class="input" id="p-social-title-ar" maxlength="160" dir="rtl"></div><div class="field"><label for="p-social-tags-ar">5 وسوم · AR</label><textarea class="textarea" id="p-social-tags-ar" rows="2" dir="rtl"></textarea></div></div>
+                <div class="social-lang" id="social-lang-de" hidden><div class="field"><label for="p-social-title-de">Beitragstitel · DE</label><input class="input" id="p-social-title-de" maxlength="160"></div><div class="field"><label for="p-social-tags-de">5 Hashtags · DE</label><textarea class="textarea" id="p-social-tags-de" rows="2"></textarea></div></div>
+                <div class="social-lang" id="social-lang-fr" hidden><div class="field"><label for="p-social-title-fr">Titre de publication · FR</label><input class="input" id="p-social-title-fr" maxlength="160"></div><div class="field"><label for="p-social-tags-fr">5 hashtags · FR</label><textarea class="textarea" id="p-social-tags-fr" rows="2"></textarea></div></div>
+                <button class="btn btn-outline btn-sm" id="p-social-generate" type="button">✨ Sosyal medya içeriklerini oluştur</button>
+              </section>
+
               <div class="check-row" id="p-showprice-row">
                 <input type="checkbox" id="p-showprice" checked>
                 <label for="p-showprice">Fiyatı sitede göster <span class="hint">Kapalıysa fiyat yerine "Fiyat için WhatsApp'tan yazın" görünür; fiyatı girmek zorunda değilsiniz.</span></label>
@@ -401,6 +372,8 @@
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <span class="count" id="product-count">—</span>
                 <button class="btn btn-outline btn-sm" id="bulk-seo-btn" type="button" title="Tüm ürünlerin SEO başlık, açıklama, anahtar kelime, URL adı ve görsel alt metnini 5 dilde otomatik hazırlayıp kaydeder">✨ Tüm ürünleri çevir + SEO hazırla</button>
+                <label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="bulk-seo-translate" checked> Boş dilleri de çevir</label>
+                <label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="bulk-seo-refresh"> Dolu otomatik alanları da yenile</label>
                 <a class="btn btn-outline btn-sm" href="/veri.html">Veri Al (Katalog, XML)</a>
                 <button class="btn btn-outline btn-sm" id="export-xlsx-btn" type="button" title="Tüm ürünleri Excel dosyası olarak indir">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span id="export-xlsx-label">Excel'e aktar</span>
@@ -409,15 +382,7 @@
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
               <input class="input" type="search" id="admin-search" placeholder="Ürün ara: isim, kod (SD-0041) veya kategori" aria-label="Ürün ara">
-              <div id="bulk-panel" hidden style="margin:10px 0">
-              <progress id="bulk-progress" max="100" value="0" style="width:100%"></progress>
-              <p class="hint" id="bulk-stats" role="status"></p>
-              <p class="hint" id="bulk-state"></p>
-              <button class="btn btn-sm" type="button" id="bulk-pause">Duraklat</button>
-              <button class="btn btn-outline btn-sm" type="button" id="bulk-retry">Hatalıları tekrar dene</button>
-              <ul class="hint" id="bulk-errors" style="max-height:160px;overflow:auto"></ul>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
                 <label class="hint" style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="bulk-all"> Listelenenlerin tümünü seç</label>
                 <span class="count" id="bulk-count">0 seçili</span>
                 <select class="input" id="bulk-op" style="width:auto" aria-label="Toplu işlem">
@@ -530,7 +495,7 @@
             <button class="stab" data-stab="hero"     role="tab" type="button">Hero Bölümü</button>
             <button class="stab" data-stab="about"    role="tab" type="button">Hakkımızda</button>
             <button class="stab" data-stab="shipping" role="tab" type="button">Kargo &amp; Kur</button>
-            <button class="stab" data-stab="seo" role="tab" type="button">SEO Doğrulama</button>
+            <button class="stab" data-stab="search" role="tab" type="button">Arama Motorları &amp; SEO</button>
           </div>
 
           <section class="stab-panel is-active panel" id="stab-branding" aria-label="Logo ve Marka">
@@ -648,6 +613,19 @@
             </form>
           </section>
 
+          <section class="stab-panel panel" id="stab-search" hidden aria-label="Arama Motorları ve SEO">
+            <h2 class="panel-section-title">Arama Motorları ve SEO</h2>
+            <form id="search-settings-form" novalidate>
+              <div class="field"><label for="s-google-verification">Google Search Console doğrulama kodu</label><input class="input" id="s-google-verification" type="text" placeholder="google-site-verification=..." autocomplete="off"><span class="hint">Google'ın verdiği meta doğrulama kodunu tamamıyla yapıştırabilirsiniz. Kaydedildiğinde tüm statik sayfaların head alanına eklenir.</span></div>
+              <div class="field"><label for="s-google-analytics">Google Analytics Measurement ID</label><input class="input" id="s-google-analytics" placeholder="G-XXXXXXXXXX"></div>
+              <div class="field"><label for="s-google-tag-manager">Google Tag Manager ID</label><input class="input" id="s-google-tag-manager" placeholder="GTM-XXXXXXX"></div>
+              <div class="field"><label for="s-bing-verification">Bing Webmaster doğrulama kodu</label><input class="input" id="s-bing-verification" placeholder="Bing meta doğrulama kodu"></div>
+              <div class="field"><label for="s-canonical-base">Canonical ana site adresi</label><input class="input" id="s-canonical-base" placeholder="https://www.sarkdokusu.com"></div>
+              <div class="field"><label for="s-robots-txt">Robots.txt (isteğe bağlı)</label><textarea class="textarea" id="s-robots-txt" rows="4" placeholder="User-agent: *"></textarea></div>
+              <div class="form-actions"><button class="btn" id="search-settings-save" type="submit">Arama motoru ayarlarını kaydet</button></div>
+            </form>
+          </section>
+
           <section class="stab-panel panel" id="stab-shipping" hidden aria-label="Kargo ve Kur">
             <p class="hint">Bu değerler Google Merchant XML'ine yazılır. Kaydettikten sonra XML en geç yaklaşık 30 dakikada yenilenir.</p>
             <div class="field"><label for="ship-rate">1 USD kaç TL? (doldurursanız Türkçe site ve TR XML'i TL olur; boş = USD)</label>
@@ -662,25 +640,6 @@
               <button class="btn btn-outline" type="button" id="ship-add">Ülke ekle</button>
               <button class="btn" type="button" id="ship-save">Kargo ayarlarını kaydet</button>
             </div>
-          </section>
-
-          <section class="stab-panel panel" id="stab-seo" hidden aria-label="SEO Doğrulama">
-            <h2 class="panel-section-title">Arama Motoru Doğrulama Kodları</h2>
-            <p class="hint">"HTML etiketi" yöntemindeki kodu girin. DNS TXT kaydı buraya değil, alan adı sağlayıcınıza eklenir. Kayıt sitede yaklaşık 30 dakika içinde yayınlanır.</p>
-            <div id="seo-alert" role="status"></div>
-            <form id="seo-verify-form" novalidate>
-              <div class="field"><label for="v-google">Google Search Console</label>
-                <input class="input" id="v-google" maxlength="300" autocomplete="off" spellcheck="false" placeholder='&lt;meta name="google-site-verification" content="..."&gt; veya yalnızca kod'></div>
-              <div class="field"><label for="v-bing">Bing Webmaster Tools</label>
-                <input class="input" id="v-bing" maxlength="300" autocomplete="off" spellcheck="false" placeholder='&lt;meta name="msvalidate.01" content="..."&gt; veya yalnızca kod'></div>
-              <div class="field"><label for="v-yandex">Yandex Webmaster</label>
-                <input class="input" id="v-yandex" maxlength="300" autocomplete="off" spellcheck="false" placeholder='&lt;meta name="yandex-verification" content="..."&gt; veya yalnızca kod'></div>
-              <div class="field"><label for="v-pinterest">Pinterest</label>
-                <input class="input" id="v-pinterest" maxlength="300" autocomplete="off" spellcheck="false" placeholder='&lt;meta name="p:domain_verify" content="..."&gt; veya yalnızca kod'></div>
-              <div class="field"><label for="v-facebook">Meta (Facebook) alan adı</label>
-                <input class="input" id="v-facebook" maxlength="300" autocomplete="off" spellcheck="false" placeholder='&lt;meta name="facebook-domain-verification" content="..."&gt; veya yalnızca kod'></div>
-              <div class="form-actions"><button class="btn" type="submit" id="seo-save">Doğrulama kodlarını kaydet</button></div>
-            </form>
           </section>
 
           <section class="stab-panel panel" id="stab-contact" hidden aria-label="İletişim">
@@ -783,6 +742,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="config.js?v=fix4"></script>
-<script src="admin.js?v=insta1"></script>
+<script src="admin.js?v=ai1"></script>
 </body>
 </html>
